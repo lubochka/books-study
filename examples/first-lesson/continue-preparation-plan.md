@@ -6,6 +6,31 @@ This plan applies the general books-study method to the learning project introdu
 
 Use the books and continuation prompt linked from the [example overview](README.md). Required project instructions are available through the [local skill index](../../.agents/skills/README.md). No private repository access is required.
 
+## Current image-topic evidence and continuation
+
+The source update on 30 November 2026 substantially expands the explanations and adds a real C#/.NET training lab. The publication package is being synchronized to that update. The [coverage review](review.md) is the current record of what remains open.
+
+The lab trains five small models: a CNN, a regressor for one box, a pixel classifier, a supervised conditional generator and a GAN. Source-run evidence records CNN accuracy changing from 49% to 99%, mean box IoU of approximately 0.6584, mask Dice of 1.0 and supervised-generation Dice of approximately 0.9977. These are results on synthetic 8×8 rectangles. The same generating process is used for evaluation, geometry can repeat, and foreground/background brightness ranges do not overlap. They do not establish performance on catalog photographs.
+
+The GAN completed 18,000 training steps but produced unsatisfactory blotchy images. Preserve that result as an unsuccessful experiment; a completed run must not be relabeled a successful solution.
+
+### Prepare the next work from the remaining task requirements
+
+Unless the reader chooses a different goal, use the continuation prompt to address an open image-topic requirement before beginning another topic. Each bounded step must connect the real task, explanation depths, algorithm, code levels and observed result.
+
+| Task to complete | Existing foundation | Required continuation |
+| --- | --- | --- |
+| Choose product categories from photographs | CNN mechanism, architecture explanations and a trained small CNN. | Separate verified paths for LeNet, AlexNet, VGG, ResNet, Xception and transfer learning, with real-image preprocessing and evaluation. |
+| Locate products in a shared photograph | Learned box-head explanation, IoU/NMS and a regressor for one synthetic shape. | R-CNN, Fast R-CNN, Faster R-CNN and YOLO paths; multiple objects, annotation, misses, duplicates and task-appropriate evaluation. |
+| Preserve clothing contours and separate instances | Mask prediction, U-Net and instance-segmentation explanations; a simple trained pixel classifier. | U-Net and instance segmentation on appropriate photographs, with boundary checks and separate masks for separate items. |
+| Understand parts and pose | Capsule vectors and agreement explained with a small operation. | Routing, capsule-network training and a controlled pose/rotation experiment. |
+| Generate or transform an image | GAN mechanism, failed toy GAN and a supervised conditional generator. | Useful generation; full pix2pix, CycleGAN and StackGAN paths using their own data and conditioning contracts. |
+| Improve an observed error or resource limitation | Explanations and small calculations for augmentation, regularization, normalization, initialization and optimization. | Controlled comparisons on the same original task, with baseline, held-out data, benefits, tradeoffs and retained requirements. |
+
+Do not substitute one generic model for every architecture in a row. Keep each assigned method's disposition and levels visible. A successful full-project build does not establish that every standalone instructional snippet compiles.
+
+The imported source execution and a fresh execution in a reader's environment are different evidence records. Do not retrain merely to republish existing results. When the next task actually changes an implementation, verify the affected behavior and record its new outputs.
+
 ## 1. The result we want to create
 
 A reader arrives with a question from ordinary life: how to find an item in a photograph, understand a review, translate a message, choose a route or estimate materials. The learning book helps the reader understand the task progressively, examine ways to solve it, follow the algorithm and implement it in code at the chosen depth.
@@ -26,7 +51,7 @@ The initial public release remains a reusable system of skills, instructions and
 
 This public adaptation is English. Users may choose another language for their own learning materials. C#/.NET, school and university labels, named authors and a fixed number of illustrations belong to this example's profile; they are not universal requirements.
 
-The translated lesson preserves the actual scope and limitations of its source. Its illustrative code does not by itself establish that every future implementation level has been completed.
+The translated lesson preserves the actual scope and limitations of its source. It now includes an executed synthetic training lab as well as illustrative calculations. That lab does not establish that every named architecture or required implementation level has been completed.
 
 ## 2. What we connect, and why
 
