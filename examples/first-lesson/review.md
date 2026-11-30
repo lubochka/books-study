@@ -1,6 +1,6 @@
 # Review of the corrected image topic
 
-Updated on 30 November 2026 against the supplied source revision. The English lesson and lab are being synchronized to this review.
+Updated on 30 November 2026 against the supplied source revision. The English lesson and lab now reflect this source revision.
 
 ## Current result
 
@@ -56,3 +56,13 @@ The lesson includes the complete lab code, saved-result illustrations and final 
 4. Independent verification of each required programming level and review of the expanded lesson. Learning by real students has not been evaluated.
 
 These requirements remain required. They have not been reclassified as optional reading.
+
+## Checks of this English publication
+
+The updated translation preserves all 55 source headings, 15 expandable sections and 14 C# blocks. A final navigation section adds links to the books and continuation materials.
+
+The complete program embedded in the lesson matches the separate English Program.cs. A comparison with the source program, excluding comments and string-literal text, found no differences in the executable structure. Comments, console messages and diagram labels were translated.
+
+Git blob hashes of metrics.json, prediction.json and gan.json match the source exactly. The two translated result SVGs parse as XML, were rendered with Inkscape and visually inspected. Their labels fit, and the failed GAN outputs remain visible. The four unchanged teaching diagrams retain their earlier review; that is not described as a fresh check.
+
+Local links and the absence of private repository URLs and Cyrillic in changed public files were checked before publication. No build, training or model evaluation was repeated for this translation. The execution results above are preserved source evidence, not a new measurement in this environment.

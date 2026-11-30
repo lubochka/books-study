@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "trainingImages": 700,
+  "testImages": 200,
+  "epochs": 120,
+  "classificationAccuracyBefore": 0.49,
+  "classificationAccuracy": 0.99,
+  "meanBoxIoU": 0.6584440020062056,
+  "meanMaskDice": 1,
+  "conditionalGenerationDice": 0.9976666666666668
+}

@@ -33,13 +33,13 @@ Track the actual source edition. References to pages in the Russian editions mus
 
 ## Evidence that must be refreshed
 
-Earlier source reports described older versions of the lesson. They do not establish that the new English text is reviewed or that its demonstrations run. The source also recorded missing real photo data and generator output. Do not convert those gaps into success claims.
+Earlier source reports described older versions of the lesson. They do not establish that the new English text is reviewed or that its demonstrations run. The current source includes a completed synthetic training run and saved generator output. Preserve that evidence while keeping real-photo evaluation and the unsuccessful GAN outcome explicit.
 
-Review the English explanation, activities and rendered assets. If code is included as runnable, compile and run it in the declared environment and record the actual result. Keep an illustrative calculation, model inference and model training distinct. Do not claim effectiveness with real learners from editorial review alone.
+Review the English explanation, activities and rendered assets. For newly implemented or computationally changed code, compile and run the affected program in the declared environment and record the actual result. When translating an already executed source without changing its computations, preserve the original evidence and identify it as inherited; do not repeat training merely to publish. Keep an illustrative calculation, model inference and model training distinct. Do not claim effectiveness with real learners from editorial review alone.
 
 ## Current state
 
-The [English lesson and continuation package](../../examples/first-lesson/README.md) are published. The package includes the full translated lesson, four English SVG illustrations, an English continuation preparation plan, a reusable continuation prompt, book references and review notes. The translation preserves the source's instructional scope; it does not claim that its model implementations or all future code levels are complete.
+The [English lesson and continuation package](../../examples/first-lesson/README.md) are published. The package includes the expanded lesson, four teaching SVGs, a real C#/.NET training lab, two saved-output SVGs, unchanged numerical result files, the preparation plan, continuation prompt, references and review. The source lab was built and run; its execution is preserved without a publication rerun. Full named-architecture coverage, real-image validation and successful GAN generation remain open.
 
 ## Preserve the current curriculum and continuity decisions
 

@@ -8,7 +8,7 @@ Use the books and continuation prompt linked from the [example overview](README.
 
 ## Current image-topic evidence and continuation
 
-The source update on 30 November 2026 substantially expands the explanations and adds a real C#/.NET training lab. The publication package is being synchronized to that update. The [coverage review](review.md) is the current record of what remains open.
+The source update on 30 November 2026 substantially expands the explanations and adds a real C#/.NET training lab. The publication package includes that update and its preserved execution evidence. The [coverage review](review.md) is the current record of what remains open.
 
 The lab trains five small models: a CNN, a regressor for one box, a pixel classifier, a supervised conditional generator and a GAN. Source-run evidence records CNN accuracy changing from 49% to 99%, mean box IoU of approximately 0.6584, mask Dice of 1.0 and supervised-generation Dice of approximately 0.9977. These are results on synthetic 8×8 rectangles. The same generating process is used for evaluation, geometry can repeat, and foreground/background brightness ranges do not overlap. They do not establish performance on catalog photographs.
 

@@ -14,11 +14,11 @@ The O'Reilly online identifier, 9781492041405, differs from the print identifier
 
 ## What this public package contains
 
-The lesson is an English translation of the owner's supplied original learning material. The four SVGs are English adaptations of the original teaching illustrations supplied with that lesson. They are not scans or reproductions of book figures.
+The lesson is an English translation of the owner's supplied original learning material. The four teaching SVGs and two saved-result SVGs are English adaptations of the owner's supplied figures. They are not scans or reproductions of book figures. The latter two show actual recorded lab outputs, including the unsuccessful GAN outputs.
 
 The continuation plan translates the supplied architecture revision and reconciles its older stage numbering with the current public migration plan. The continuation prompt is prepared for this public package and uses local instructions.
 
-This pass translated the supplied lesson and plan; it did not reread all three books or establish a page-by-page citation map for the English editions. When preparing further lessons, inspect the actual supplied sources and record edition-aware evidence.
+The initial publication translated the supplied lesson and plan. This update translates the expanded lesson and imports its code and execution evidence; it does not reread all three books or establish a page-by-page citation map for the English editions. When preparing further lessons, inspect the actual supplied sources and record edition-aware evidence.
 
 ## Translation source records
 
@@ -26,7 +26,7 @@ These content identifiers record the inspected inputs for maintainers. The publi
 
 | Input | Inspected Git blob |
 | --- | --- |
-| Original image lesson | `cf8c5ee2c3da6dfbe9f6365c23e532656c237902` |
+| Original image lesson | `2c60a62b8d667d41466ebd38c3e82fd609d62747` |
 | Original continuation architecture plan | `5e866d3d3ffe544503613dc94f692afdc6f34ce5` |
 | Three image answers illustration | `dd4cad6081cda5cc4594e28c8857817f109909ae` |
 | Pixels and values illustration | `a923b4cd77b1769687eb9b8857426871aaf8fa6d` |
@@ -34,3 +34,21 @@ These content identifiers record the inspected inputs for maintainers. The publi
 | GAN training illustration | `ebfd87d2695729b45a9503a5814120ceaea9f57e` |
 
 Original project contributions are covered by the repository's [AGPL-3.0 license](../../LICENSE). Referenced books remain the property of their respective rights holders and are not included or relicensed. The local management skills have their own preserved attribution in [third-party notices](../../THIRD_PARTY_NOTICES.md).
+
+## Updated lab and evidence
+
+The inspected source revision is `aa354b10dc472750a278dfddf1d351db09b15006`. Its review blob is `79ff7c29ad1caff37633aaba50bb3b7836de9108`, and execution-record blob is `6869890ddf22fd2d00e6ed5815424f0978c9edd1`. These identify the inspected inputs without creating a private-link dependency.
+
+| Lab input | Source Git blob | Publication treatment |
+| --- | --- | --- |
+| `.gitignore` | `8af3a569c8f3063ab1287a175010fa6288e5ced1` | Copied without byte changes. |
+| `ImagesModels.csproj` | `8c702b77d638923b319fd276f3cd91a434914f34` | Copied without byte changes. |
+| `Program.cs` | `12b61ae7e8bf992e099b6034f2304a3a96fc140d` | English text adapted; computational or visual data preserved. |
+| `README.md` | `7ef1c20167e47af12e0230f0fcfa9a2e29b26933` | English text adapted; computational or visual data preserved. |
+| `verified/example.svg` | `b65ed971c5aaa32c2313d5c3d39f0a7082ba64a3` | English text adapted; computational or visual data preserved. |
+| `verified/gan.json` | `6a25cde284b136f328b19f9ab1c521aebb0d94d4` | Copied without byte changes. |
+| `verified/gan.svg` | `1a7e5497967bdc8c68369ed93f55e96434bfa2ad` | English text adapted; computational or visual data preserved. |
+| `verified/metrics.json` | `fb54a1e41e88212c948f03fb8cfe27d7551f67ef` | Copied without byte changes. |
+| `verified/prediction.json` | `81a4a2fe441a4981716b720c68fd09cf531021e6` | Copied without byte changes. |
+
+The three numerical JSON files retain their source Git blob hashes. Program changes are limited to comments and text messages/labels; executable structure was compared with the source. Captured SVG geometry and pixel values are preserved. Source-run provenance is retained; no new execution is claimed.

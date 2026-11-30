@@ -21,6 +21,14 @@ The GAN ran but did not produce satisfactory images. Its saved examples look lik
 
 ## Publication update
 
-The English translation and the lab's code, output images and JSON evidence are being synchronized to this source revision. This checkpoint records what the source review establishes. It does not claim a fresh execution in the publication environment.
+The [English lesson](LESSON.md) and [trainable project](examples/trainable/README.md) now include the corrected explanations, complete source code, output images and preserved JSON evidence. This update imports the recorded execution without repeating training or claiming a fresh run in the publication environment.
 
 Full topic acceptance remains open. Separate verified implementations of every assigned architecture, real-photo evaluation, successful generation and controlled comparisons of improvements remain required. Illustrative snippets are not all covered by the full project's successful build.
+
+## Inspect or reproduce the lab
+
+Read the [lab instructions](examples/trainable/README.md), [program](examples/trainable/Program.cs) and [project file](examples/trainable/ImagesModels.csproj). With .NET SDK 8 available, run the documented command from that project directory. Each new run trains the models again and writes to its result directory; it does not overwrite the preserved verified evidence.
+
+The recorded [metrics](examples/trainable/verified/metrics.json), [input and predictions](examples/trainable/verified/prediction.json), and [GAN outputs](examples/trainable/verified/gan.json) were copied without byte changes. See the [coverage review](review.md) for task-by-task limits.
+
+The expanded English lesson preserves 55 source headings, 15 expandable sections and 14 C# blocks. The full embedded program matches the standalone file. Two new result figures were rendered and visually inspected during publication. The separate instructional snippets are not all certified by the lab's source build.

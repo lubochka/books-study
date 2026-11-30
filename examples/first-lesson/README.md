@@ -4,12 +4,17 @@ Prepare product cards for a small shop: recognize an item, find it in a photogra
 
 ## Read and continue
 
-- [Read the English lesson](LESSON.md), including hints, worked answers and four English illustrations.
+- [Read the English lesson](LESSON.md), including expanded mechanisms, worked answers, four teaching diagrams and two figures showing recorded model outputs.
 - [Read the continuation preparation plan](continue-preparation-plan.md), the English adaptation of the supplied task-first architecture revision.
-- [Use the continuation prompt](continue-learning-prompt.md) to prepare another lesson from your own book files.
+- [Inspect and run the C# training lab](examples/trainable/README.md), with preserved source-run outputs.
+- [Use the continuation prompt](continue-learning-prompt.md) to address an open requirement using your own books.
 - [Inspect sources and editions](references.md) and [what was checked](review.md).
 
-The lesson is a faithful teaching adaptation. Its two short C# examples demonstrate individual calculations; they do not constitute complete image-recognition or generation systems. The continuation plan identifies the fuller implementation work.
+The lesson now explains classification architectures, learned boxes and masks, detection and segmentation methods, image transformations and training improvements. It includes 14 C# blocks, including the complete code of a small training lab.
+
+The lab trains a CNN, a regressor for one box, a pixel classifier, a supervised conditional generator and a GAN. Preserved source-run results show CNN accuracy of 49% before training and 99% afterwards, mean box IoU of approximately 0.6584, mask Dice of 1.0 and supervised-generation Dice of approximately 0.9977. These results concern synthetic 8×8 rectangles; they do not establish performance on photographs. The GAN ran but its generated images were unsatisfactory.
+
+**Full topic acceptance remains open.** Separate implementations and checks of every assigned architecture, real-photo evaluation and controlled comparisons remain required. Read the [coverage review](review.md) and [execution record](EXECUTION.md) for the exact boundary. Training was not repeated for this English publication.
 
 ## Continue learning with the books
 
@@ -25,16 +30,16 @@ The links use edition identifiers and contain no affiliate parameters. Publisher
 
 ## Run the prompt
 
-1. Read the lesson and decide what you want to understand or build next.
+1. Read the lesson and coverage review; choose an open image-topic requirement or explicitly select another goal.
 2. Put your legally obtained books in the ignored local workspace.
 3. Open [continue-learning-prompt.md](continue-learning-prompt.md). Fill in the book files, learning goal, prior knowledge, explanation depths and available tools.
-4. Give the whole prompt to an assistant with access to those local files and this repository. Ask it to prepare one next lesson.
+4. Give the whole prompt to an assistant with access to those local files and this repository. Ask it to close one named requirement or prepare the next lesson you selected.
 5. Inspect the delivered lesson, task-to-solution map and review. Unread sources and unexecuted code must remain explicit gaps.
 
 You may replace these books with others. Record the actual editions and rebuild the source map. The process starts from real tasks and uses the provided sources; it does not assume that any title covers everything.
 
 ## Publication scope
 
-This package publishes one translated lesson, its illustrations, the preparation plan and the continuation prompt. Later lessons are prepared in the user's local working area. Books, scans and extraction files are not included.
+This package publishes one expanded English lesson, its illustrations, the complete synthetic training lab and preserved outputs, the preparation plan and the continuation prompt. Later lessons are prepared in the user's local working area. Books, scans and extraction files are not included.
 
 The [general migration plan](../../docs/migration-plan.md) and [local project skills](../../.agents/skills/README.md) define the reusable workflow. The initial example does not claim that every planned book-processing skill or code level has been implemented.
