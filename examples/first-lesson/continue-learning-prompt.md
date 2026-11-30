@@ -67,7 +67,7 @@ Allow shared methods and alternative solutions. Record deliberately deferred mat
 
 Start with the real task and a concrete example. Introduce the need for a method before its name. Develop the same task through the selected explanation depths, with prerequisites and a substantive increase in understanding at each step.
 
-Use a small worked example to show the mechanism. Explain intermediate values, assumptions and limits. If you change the object or setting, introduce the change and explain why. A story, heading or named term must not replace the knowledge being taught.
+For every method at each declared explanation depth, connect the real task, prior knowledge, intermediate actions, worked example, interpretation of the result, independent changed case and corresponding code or other realization with evidence. Use a small worked example to show the mechanism. Explain intermediate values, assumptions and limits. If you change the object or setting, introduce the change and explain why. A story, heading or named term must not replace the knowledge being taught.
 
 Keep necessary explanations, hints and worked answers in the lesson. Put bibliography and purchase destinations in the overview or author references.
 
@@ -99,7 +99,7 @@ For a noncomputational task, provide its genuine reasoning, procedure or interpr
 
 For each improvement, show the observed limitation, hypothesis, proposed change, comparison cases, result and tradeoffs. Verify that other requirements remain satisfied. Do not claim that a larger or more complex model is automatically better.
 
-Give the learner a supported attempt, useful hints, a worked answer or assessment criteria, and a changed situation for another attempt. Explain why a wrong answer fails and what to try next. For open-ended work, judge the reasoning and evidence rather than enforcing one arbitrary answer.
+Start with a worked example that explains each step and its reason. Then let the learner complete selected steps with gradually reduced assistance, explain the reasoning in their own words, and solve a changed case. Provide useful hints, worked answers or assessment criteria. Explain why a wrong answer fails and what to try next. For open-ended work, judge the reasoning and evidence rather than enforcing one arbitrary answer.
 
 Use diagrams, games, creative work or everyday objects only when they serve the task. Check every included asset and make its labels and alternative text English.
 
@@ -109,7 +109,9 @@ Read one short draft passage for meaning before expanding. Review the final less
 
 Challenge at least these failures: an algorithm without a task; a level containing only names; a partial implementation presented as a full solution; an improvement without a baseline; a changed object without a transition; and a source gap hidden as a scope decision.
 
-Check calculations and actual outputs. Inspect local links, asset labels and source references. Report the inspected version and distinguish editorial review, rendering, compilation and execution. Do not claim learning gains from editorial review alone.
+Check each analogy's familiar situation, correspondence to the real quantities and actions, limits and a question that tests understanding. Compare methods on examples that expose their different behavior; continue beyond an identical first step when needed.
+
+Keep source-based claims, explicitly identified original teaching examples and observed run results distinct. Verify the source's scope, recalculate example values and require actual execution evidence for run claims. Check calculations and actual outputs. Inspect local links, asset labels and source references. Report the inspected version and distinguish editorial review, rendering, compilation and execution. Do not claim learning gains from editorial review alone.
 
 Deliver:
 
