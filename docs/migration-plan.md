@@ -25,38 +25,17 @@ The explicit English requirement for this public project takes precedence over t
 6. Depth, audience, prior knowledge, output language and optional programming language are inputs. The original eight depth labels, four illustrations, three game episodes and two workshops describe one example, not mandatory counts for every lesson.
 7. Preserve honest evidence. A file being present does not prove that it was rendered, compiled, run, used by learners or verified against every source page.
 
-## 3. Source baseline and what it teaches us
+## 3. A process that works with any books
 
-The current catalog lists six original Studies skills:
+Begin with what the learner wants to understand or be able to do. Inspect the supplied books, identify what each one explains, and record gaps or conflicting accounts. Use that understanding to choose a useful order of topics and prepare one manageable lesson.
 
-| Source skill | Public skill name | Migration step |
-| --- | --- | --- |
-| `studies-process-topic` | `books-study-process-topic` | Commit 05 |
-| `studies-readable-lessons` | `books-study-readable-lessons` | Commit 06 |
-| `studies-child-learning` | `books-study-child-learning` | Commit 08 |
-| `studies-learning-games` | `books-study-learning-games` | Commit 09 |
-| `studies-creative-projects` | `books-study-creative-projects` | Commit 10 |
-| `studies-unplugged-learning` | `books-study-unplugged-learning` | Commit 10 |
+The lesson should help a person follow an idea, try it and explain the result. The author chooses the form that fits the subject: a worked calculation, a comparison of sources, a demonstration, a discussion or another appropriate activity. A diagram, a game or a program is included when it helps the learner; none is a requirement for every subject.
 
-Four upstream Scibly skills are already recorded in Studies: content-editing, didactic-reduction, scenario-generation and storyboard. Preserve their MIT license and origin if copied. They are supporting references; the public project must work without access to a private repository or an uninstalled external skill.
+For example, if two books describe the same event differently, the author can help the learner compare their evidence and explain the difference. If the supplied sources do not support an answer, the author records the gap and narrows the lesson or seeks another source. The author does not invent support.
 
-Relevant source history:
+Before publication, check the lesson against its stated goal and the actual source material. A reader should understand what to do, why it matters and how to judge the answer without knowing the project's commit history.
 
-| Source commit | Reusable lesson for this migration |
-| --- | --- |
-| `23124e4a06caf5680e83b0455cb3e3ae4f0f9046` | Start with a recognizable situation and a connected explanation. |
-| `3da9b14cd2f47a5b58b057529415ad27f13fd163` | Check that simplifications preserve the meaning of labels, convolution and loss. |
-| `00429d514d842b8be63a7d52a9777877244e7cd8` | Keep references outside the learner's narrative. |
-| `7bf9fee4869396d809642e81a830a9def1330aed` | Embed necessary code explanations and worked answers in the lesson. |
-| `71deaa8f19cf57dd381b00142a2f929cf4601d05`, `08fb37db8e9ae3438489467d91f22028a1156eb7` | Make support, choices and another attempt part of learning activities. |
-| `f94cb99358c638862fea0ddb9fabc894b573096b` | Give game decisions consequences and an explanation. |
-| `dc7a67ebe088c370c2a662972d982dbb24ac5fb3` | Coordinate topic processing and require evidence for the actual lesson version. |
-| `5769b07fcddb21514023d83990e333cd111e5901`, `4b3b9564e521f0d20ad96a708e3ce1c7726ec3e9` | Include creative work and activities with simple physical materials. |
-| `d211227445caabdfeea24dfc7ae48ef86412da36`, `a16223ebc92c630e42ae99fafe1689460072a331` | Preserve the latest pixel-card and paper-card workshops and state the limits of their verification. |
-
-These are source-history references, not commits already made in books-study. Earlier entries were recovered from the source project's first-topic reference; the latest history and current README, SOURCES and EXECUTION were read directly. Re-read actual files at the pinned snapshot before copying them.
-
-Current limitations to carry into the migration: the old EXECUTION and REVIEW documents describe earlier material; compilation and execution of the C# demonstrations, real model inference and training are not established by those reports. A real labeled photo set and a real generator output were still recorded as incomplete. The latest README reports four illustrations, three game episodes, two workshops and two embedded C# examples. A new English review must check the actual translated files instead of inheriting old completion claims.
+This is the general method. The selected public example, its book titles, source versions and implementation choices belong in a separate example brief and must not determine the rules for other books.
 
 ## 4. Public layout
 
