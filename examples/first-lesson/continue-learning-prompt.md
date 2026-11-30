@@ -55,6 +55,8 @@ Group related tasks into future chapters. Do not create a chapter simply because
 
 Confirm which supplied files can be read. Inspect relevant contents and supporting passages, not only titles or chapter headings. Record the actual edition and source language. Use chapter, section or verified page references; never transfer page numbers between translations and English editions.
 
+Identify the exact variant of each method being taught. Separate a historical original, a source's teaching modification and your own task adaptation; record differences in layers, dimensions, outputs and assumptions before attributing the walkthrough to a named architecture.
+
 Inventory the methods, concepts, prerequisites, improvements and worked examples relevant to the selected task. Explain each item's role. Record disagreements and insufficient support. Use public primary sources only when additional research is needed and permitted, and identify them separately from the books.
 
 Keep copied passages and extraction work private. Write an original explanation. Use short necessary quotations only with appropriate attribution and permission; do not reproduce book pages, figures or exercises wholesale.
@@ -112,6 +114,8 @@ Use diagrams, games, creative work or everyday objects only when they serve the 
 Read one short draft passage for meaning before expanding. Review the final lesson in both directions: every included method serves a task, and every promised requirement has actual coverage at every declared level.
 
 Challenge at least these failures: an algorithm without a task; a level containing only names; a partial implementation presented as a full solution; an improvement without a baseline; a changed object without a transition; and a source gap hidden as a scope decision.
+
+When using a supplied numerical history to compare methods, state its purpose, initial values and coefficients. Keep that manual example distinct from existing program settings and from an observed training trajectory. Different methods may obtain different later gradients during actual training.
 
 Check each analogy's familiar situation, correspondence to the real quantities and actions, limits and a question that tests understanding. Compare methods on examples that expose their different behavior; continue beyond an identical first step when needed.
 
