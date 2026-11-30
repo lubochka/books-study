@@ -7,7 +7,7 @@ The assistant must read the local lesson and plan; pasting only their names is n
 ## Inputs to fill in
 
 - **Book files:** local paths to your copies, with titles, authors, editions and source languages where known.
-- **Learning goal:** what you want to understand or do next. Default: continue the image topic from the first example.
+- **Learning goal:** what you want to understand or do next. Default: close an open image-topic requirement from the coverage review before moving to another topic.
 - **Everyday situation and task:** describe a useful result, or ask the assistant to derive a small choice of tasks from your goal.
 - **Prior knowledge:** what you already understand, including which parts of the example you completed.
 - **Explanation depths:** choose the depths you want. Default: an intuitive explanation, a worked numerical explanation and a technical explanation with assumptions and limits.
@@ -15,17 +15,27 @@ The assistant must read the local lesson and plan; pasting only their names is n
 - **Available data and tools:** describe images, datasets, compute and installed software. Unknown availability must remain unknown.
 - **Output language:** English.
 - **Output location:** an ignored local folder such as `work/my-collection/lessons/my-next-task/`.
-- **Requested scope:** prepare one complete next lesson, or revise one named lesson. Do not generate the whole book in one pass.
+- **Requested scope:** revise the current image lesson to close one explicitly selected open requirement, or prepare one next lesson when requested. Do not generate the whole book in one pass.
 
 ## Assignment
 
-Prepare the next lesson from the supplied books, using the [English image lesson](LESSON.md) as an example of connected explanation and the [continuation preparation plan](continue-preparation-plan.md) as the architectural guide. Also read the [general migration plan](../../docs/migration-plan.md), [coverage template](../../templates/task-to-solution-map.md) and [project instructions](../../AGENTS.md).
+Prepare the requested lesson or correction from the supplied books, using the [English image lesson](LESSON.md) as an example of connected explanation and the [continuation preparation plan](continue-preparation-plan.md) as the architectural guide. Also read the [general migration plan](../../docs/migration-plan.md), [coverage template](../../templates/task-to-solution-map.md) and [project instructions](../../AGENTS.md).
 
 Load the local skills for [architecture](../../.agents/skills/books-study-architecture/SKILL.md), [planning](../../.agents/skills/books-study-planning/SKILL.md), [plan review](../../.agents/skills/books-study-plan-review/SKILL.md), [prompt design](../../.agents/skills/books-study-prompt-design/SKILL.md) and [human communication](../../.agents/skills/books-study-human-communication/SKILL.md), including the local glossary.
 
 The example is a teaching reference, not evidence that every algorithm in it has a complete runnable implementation. Preserve its good explanations and inspect its stated limits. Do not inherit an omission as an acceptable completion rule.
 
 Proceed with the supplied choices. Ask a focused question only when a missing decision prevents useful work. If books are unavailable, prepare the task brief and an explicit source-gap list; do not claim to have read or taught their contents.
+
+## Start from the current evidence
+
+Read [review.md](review.md), [EXECUTION.md](EXECUTION.md) and the [training lab](examples/trainable/README.md) before choosing the next task. The source now contains an executed C#/.NET lab with five trainable models and preserved numerical outputs. Do not repeat the obsolete claim that there is no model or .NET execution.
+
+Distinguish the lab's small CNN, single-box regressor, pixel classifier, supervised conditional generator and GAN from the named full architectures. The GAN ran but its generation quality was unsatisfactory. The high synthetic mask and generation scores do not establish performance on real photographs.
+
+Default continuation is one open image-topic requirement: identify its real task, required method, explanation depths, code levels, appropriate data and acceptance checks. Keep every other assigned method in the coverage record. A successful toy model must not silently close LeNet, ResNet, YOLO, U-Net or any other distinct architecture requirement.
+
+Preserve recorded JSON evidence unchanged when republishing it. Identify inherited execution separately from a fresh run. Do not retrain merely to publish an English translation; run new experiments when the implementation task requires them and record their actual results.
 
 ## 1. Begin with a result in the ordinary world
 
