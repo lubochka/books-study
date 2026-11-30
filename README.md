@@ -9,9 +9,10 @@ Bring one or more books, a learner profile and a goal. Start with situations peo
 - Read the [migration plan](docs/migration-plan.md) for the sequence of useful commits.
 - Use the [input templates](templates/README.md) and [task-to-solution map](templates/task-to-solution-map.md).
 - Read the [local project skills](.agents/skills/README.md) before maintaining the workflow.
-- See the [first example brief](docs/examples/first-example-brief.md) for the single lesson selected to demonstrate it.
+- Read the [English image lesson and continuation package](examples/first-lesson/README.md).
+- Use the [continuation prompt](examples/first-lesson/continue-learning-prompt.md) with your own books.
 
-The repository currently provides the foundation, migration plan, input and coverage templates, and five local skills for architecture, planning, review, prompt design and human communication. The book-processing skills, their operating prompts and the completed English example lesson are planned work.
+The repository currently provides the foundation, migration plan, input and coverage templates, and five local skills for architecture, planning, review, prompt design and human communication. The English image lesson, four translated illustrations, continuation preparation plan and a prompt for preparing further lessons are also available. The eight specialized book-processing skills and fuller implementations described in the migration plan remain planned work.
 
 ## Books are replaceable inputs
 

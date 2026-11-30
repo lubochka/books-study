@@ -21,7 +21,7 @@ The first three books are the source collection for this example. The fourth is 
 | Lesson source | Deep Learning Illustrated: A Visual, Interactive Guide to Artificial Intelligence — Jon Krohn, Grant Beyleveld, Aglaé Bassens | [InformIT](https://www.informit.com/store/deep-learning-illustrated-a-visual-interactive-guide-9780135116692) | [English print edition](https://www.amazon.com/dp/0135116694) |
 | Broader collection only | Quantum Computing for Everyone — Chris Bernhardt | [MIT Press](https://mitpress.mit.edu/9780262539531/quantum-computing-for-everyone/) | [English print edition](https://www.amazon.com/dp/0262539535) |
 
-Publisher records were inspected during planning. These are ISBN-based Amazon destinations; live Amazon product-page availability still needs verification before the example's release. No price or stock claim is made. The O'Reilly link identifies an online edition, which differs from the print identifier.
+Publisher records were checked on 2026-11-30. These are ISBN-based Amazon destinations. Direct Amazon retrieval was blocked, so live product-page availability and prices were not verified. The O'Reilly link identifies an online edition, which differs from the print identifier. See the public example's references for the edition records.
 
 ## How to adapt the example
 
@@ -39,7 +39,7 @@ Review the English explanation, activities and rendered assets. If code is inclu
 
 ## Current state
 
-This is a preparation brief and bibliography. The English example lesson has not yet been published.
+The [English lesson and continuation package](../../examples/first-lesson/README.md) are published. The package includes the full translated lesson, four English SVG illustrations, an English continuation preparation plan, a reusable continuation prompt, book references and review notes. The translation preserves the source's instructional scope; it does not claim that its model implementations or all future code levels are complete.
 
 ## Preserve the current curriculum and continuity decisions
 
