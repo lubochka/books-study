@@ -1,33 +1,29 @@
 # books-study
 
-Reusable skills for turning a locally supplied set of books into clear learning materials.
+Turn books into learning materials that people can understand, use and discuss.
+
+Bring one or more books and a learning goal. The planned workflow helps you find what the books teach, arrange a learning route, write a clear explanation, prepare suitable practice and review the result. It is designed for different subjects and audiences.
 
 ## Start here
 
-Read the [commit-by-commit migration plan](docs/migration-plan.md). It describes fourteen stages, from registering books and mapping their coverage to writing, illustrating, practicing and reviewing one lesson.
+- Read the [general migration plan](docs/migration-plan.md) for the sequence of useful commits.
+- See the [input templates](templates/README.md) for describing your books and learner.
+- Read the [first example brief](docs/examples/first-example-brief.md) for the single lesson selected to demonstrate the method.
 
-This public project is being prepared from Studies. The English migration plan and repository foundation are available. The reusable skills and the first English example lesson are planned work; they are not yet published.
+The repository foundation, plan and basic input templates are available. Reusable authoring skills and the completed English example lesson are planned work.
 
-## What this project will provide
+## Books are replaceable inputs
 
-- Book-independent skills, prompts and input templates.
-- A workflow that accounts for source coverage, prerequisites and learning outcomes.
-- Self-contained explanations with original diagrams, optional guided practice and creative activities.
-- Exactly one complete example: **Images: recognition and generation**.
-- English book references and purchase links, with source files supplied privately by each user.
+The public repository contains book descriptions and placeholders. Supply your own legally obtained source files locally. Changing the books changes their records and the source-dependent learning material, while the reusable instructions stay the same.
 
-Books are replaceable inputs. You can use a different subject, a different number of books and a different audience without rewriting the reusable skills.
+A history collection, language textbook or mathematics book may call for different forms of explanation and practice. Diagrams, games, code and hands-on activities are available choices when useful; they are not requirements for every lesson.
 
-## Public material and private inputs
+## Publication and licensing
 
-Public commits contain project instructions, bibliographic metadata and original or redistribution-authorized educational material. Keep source books, scans, OCR, extracts, local paths and credentials outside the public history. Read the [publication policy](docs/publication-policy.md) before every public commit.
+All material published here is English. Original project contributions use **AGPL-3.0-only**; see [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
-The first example will retain necessary explanations, diagrams, hints and worked answers on the lesson page. Bibliographic details and purchase links belong in author-facing references and the example overview.
+Keep books, scans, extracts, private paths and credentials outside public history. Follow the [publication policy](docs/publication-policy.md) before each public commit. Referenced books are not included or relicensed by this project.
 
-## License
+## Contributing
 
-Original project contributions are licensed under **GNU Affero General Public License, version 3 only** (`AGPL-3.0-only`). See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md). Referenced books are not included or licensed by this repository.
-
-## Development
-
-Use `main` and follow [AGENTS.md](AGENTS.md). Every migration commit should produce a concrete step in the processing of a book set and record what was actually checked.
+Work on main. Follow [AGENTS.md](AGENTS.md) and the [maintainer guide](docs/maintainer-guide.md). Describe what a change enables and how its result was checked.

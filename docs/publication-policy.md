@@ -22,7 +22,7 @@ Keep source editions and page systems distinct. Verify an English edition locato
 
 ## Release checks
 
-Only the first image lesson is a complete example for the initial migration. Keep necessary learning content self-contained; place bibliography and purchase links in SOURCES.md and the overview.
+Publish only the one complete lesson identified in the first example brief for the initial migration. Keep necessary learning content self-contained; place bibliography and purchase links in SOURCES.md and the overview.
 
 Review the actual final English files and assets. Report compilation, execution, inference or learner testing only when performed. Publication review records exact reviewed hashes or a commit and any remaining limitations.
 

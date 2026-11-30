@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "bookset_id": "replace-this-collection",
+  "title": "Your book collection",
+  "books": [
+    {
+      "book_id": "book-1",
+      "title": null,
+      "authors": [],
+      "source_language": null,
+      "edition": null,
+      "isbn": null,
+      "publisher_url": null,
+      "purchase_url": null,
+      "available_format": null,
+      "source_status": "not_supplied",
+      "redistribution_status": "not_authorized"
+    }
+  ]
+}

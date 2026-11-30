@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "bookset_id": "replace-this-collection",
+  "sources": {
+    "book-1": {
+      "path": "private/books/book-1.pdf",
+      "edition_confirmed": false
+    }
+  }
+}

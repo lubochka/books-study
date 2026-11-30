@@ -1,39 +1,43 @@
 # Working on books-study
 
-This is an English-language public project for reusable book-to-learning-material skills.
+The project publishes a reusable way to turn different book collections into learning materials. Read the current user request, the general migration plan and the relevant current files before changing them.
 
-## Scope and instructions
+## Required project skills
 
-Follow the current user request. Read docs/migration-plan.md and the current files before changing them. Distinguish planning, authoring, revision and publication. A plan is not evidence that its implementation is complete.
+Before architecture, planning, plan review, prompt preparation or human-facing explanation, load the mandatory skills named in the [maintainer guide](docs/maintainer-guide.md). They come from the user-designated llm_mvp_core skill directory. Read the actual applicable instructions; a link, a remembered summary or a filename is not evidence that a skill was read. Record any scope or access limitation honestly.
 
-All public prose, skills, prompts, diagrams, captions, alt text, exercises, code comments and new commit messages must be English. Preserve accurate names, code syntax and required license notices.
+Apply the user's current language, scope and time constraints. Requirements specific to the upstream model-training product do not become book-processing requirements.
 
-Work on main. Read the current branch state before writing and preserve concurrent edits. If direct writes are actually blocked, use the user's authorized pull-request fallback: merge it and delete its temporary branch after merging.
+## Explain the work in human terms
 
-Use at most five working rounds per request, at most five tool invocations per round, at most three minutes per round and ten minutes overall. Save every round with changes as a remote commit and show a concise progress summary. A direct GitHub write is a remote commit; do not claim a local push occurred.
+Begin with the person's goal, then describe what happens and what result they can inspect. Someone unfamiliar with the project must understand the plan without knowing file names, internal codes or commit hashes.
 
-## Book processing
+Keep exact paths and identifiers in supporting references. They must not replace explanations. In commit subjects and progress messages, name the action and purpose before any identifier.
 
-Read the applicable project SKILL.md files when they exist. Do not claim that planned skills are installed. Discover the actual files and keep dependencies resolvable without private-repository access.
+After a readability complaint, check one short corrected passage for meaning before expanding the rewrite. Review whether the change makes the document understandable; a marker scan alone cannot establish that.
 
-Treat book IDs, editions, subject, audience, prior knowledge and optional programming language as inputs. Do not hard-code the example's titles, paths, page offsets, book count or C# choice into reusable skills.
+## Keep the method independent of the example
 
-Map the source coverage before making a curriculum. Keep tasks, algorithms, model families, learning methods, metrics and tools distinct. Record gaps and uninspected material. Missing source access never permits invented chapter content.
+General skills and the main plan must work for different subjects, collection sizes, source formats, audiences and prior knowledge. Put selected book titles, source history, fixed activities, programming choices and example-specific limitations in the example brief.
 
-Keep printed pages, PDF indexes and language/edition mappings separate. A Russian-edition page reference is not an English-edition page reference.
+Use the public user's books and goal as inputs. Missing or unreadable sources, unknown editions and unsupported claims must remain explicit. Changing sources invalidates the affected evidence.
 
-## Lesson quality
+Diagrams, games, code, physical activities and child-oriented support are optional methods chosen for a learning purpose. A text-only lesson can be complete. Do not impose a technical subject's categories on other subjects.
 
-Start with a recognizable situation, explain one new idea at a time and verify analogy limits. Keep necessary explanations, diagrams, hints, worked answers and optional code explanations in the lesson. Keep source citations and shopping links in author-facing references and the example overview.
+The initial migration publishes exactly one completed example, identified in docs/examples/first-example-brief.md. A replacement walkthrough may check a small fragment but must not become a second completed example.
 
-Use guided practice, meaningful choices, feedback, retries and creative activities when they serve the requested audience. Do not impose the first example's number of levels, diagrams, games or workshops on another subject.
+## Language and workflow
 
-Publish exactly one complete example lesson in this migration: Images: recognition and generation. A replacement demonstration must not become a second full example.
+All public documentation, skills, prompts, captions, alt text, exercises, code comments and new commit messages are English. Preserve accurate names, exact syntax and required notices.
 
-## Public commits and evidence
+Use main. Read the current target state and preserve concurrent work. If direct writes are actually blocked, use the authorized pull-request fallback, merge it and delete the temporary branch afterwards.
 
-Before every public commit inspect the complete changed-file list and content under docs/publication-policy.md. Publish only original or redistribution-authorized material and include required notices immediately. Do not upload books, extracts, scans, private history, secrets or personal records.
+Use at most five rounds per request, five tool invocations per round, three minutes per round and ten minutes overall. Save each round that changes files as a remote commit and show a concise intermediate result. A direct GitHub write is a remote commit; do not claim a local push occurred.
 
-Preserve the AGPL-3.0-only license for original contributions and upstream notices for third-party files. The books are not relicensed by this project.
+## Content and verification
 
-Tie review results to actual file hashes or commits. Distinguish reading, rendering, visual inspection, compilation, execution, inference and training. Record missing tools or evidence honestly. A previous review does not verify a new lesson version.
+Keep necessary explanations, examples, hints and worked answers together. Keep bibliographic details and requested purchase links in the author references and example overview.
+
+Before every public commit inspect the content under docs/publication-policy.md. Preserve source permissions and notices. Keep books, extracts, private history, secrets and personal records out.
+
+Review the actual changed files. Distinguish reading, source checking, rendering, visual inspection, calculation, compilation and execution. Do not claim learner outcomes from editorial review. Do not treat a previous review as evidence for a new version.
