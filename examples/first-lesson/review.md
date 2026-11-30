@@ -48,6 +48,16 @@ The lesson preserves the sequence from one item to a shared photograph, boxes an
 
 The lesson includes the complete lab code, saved-result illustrations and final activities. Book and edition information remains in the separate references.
 
+## Mathematical foundations in the corrected opening
+
+The opening develops a product-listing task through familiar actions: locating a cell leads to matrix indices; recording three color components leads to an RGB vector and image tensor; comparing adjacent brightness values leads to a dot product and filter; comparing category scores leads to softmax; observing a changing loss leads to a derivative and gradient.
+
+The derivative example develops the ratios −3.8 and −3.98 before the limit −4. The associated update changes the weight from 1 to 1.4 and the loss from 2 to 0.72. The English text was checked for this numerical continuity. Section headings now state a question or depth of explanation. Concept introductions state meaning, purpose and actions, followed by an example and its result, under the local human-communication skill.
+
+The new `pixels-as-data.svg` preserves the source geometry and values, was rendered with Inkscape and visually inspected. Its highlighted cell and numerical grid agree. The previous four teaching diagrams are unchanged.
+
+The source review reports compilation and execution of the two new embedded C# examples under .NET 8, with exit code 0: cell access and normalization print `0` and `0.5019607843137255`; the filter prints `0` and `160`. The source correction contains no separate project, compiler log or raw stdout artifact for those snippets. This is attributed source-report evidence; this publication did not compile them again. It does not extend the build claim to every other snippet.
+
 ## Requirements still open
 
 1. Separate implementations and verified results for LeNet, AlexNet, VGG, ResNet, Xception and transfer learning; R-CNN, Fast/Faster R-CNN and YOLO; U-Net and instance segmentation; capsule networks; pix2pix, CycleGAN and StackGAN.
@@ -59,7 +69,7 @@ These requirements remain required. They have not been reclassified as optional 
 
 ## Checks of this English publication
 
-The updated translation preserves all 55 source headings, 15 expandable sections and 14 C# blocks. A final navigation section adds links to the books and continuation materials.
+The updated translation preserves all 60 source headings, 17 expandable sections and 16 C# blocks. A final navigation section adds links to the books and continuation materials.
 
 The complete program embedded in the lesson matches the separate English Program.cs. A comparison with the source program, excluding comments and string-literal text, found no differences in the executable structure. Comments, console messages and diagram labels were translated.
 
