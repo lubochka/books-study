@@ -4,17 +4,19 @@ Prepare product cards for a small shop: recognize an item, find it in a photogra
 
 ## Read and continue
 
-- [Read the English lesson](LESSON.md), including expanded mechanisms, worked answers, four teaching diagrams and two figures showing recorded model outputs.
+- [Read the English lesson](LESSON.md), including expanded mechanisms, worked answers, five teaching diagrams and two figures showing recorded model outputs.
 - [Read the continuation preparation plan](continue-preparation-plan.md), the English adaptation of the supplied task-first architecture revision.
 - [Inspect and run the C# training lab](examples/trainable/README.md), with preserved source-run outputs.
 - [Use the continuation prompt](continue-learning-prompt.md) to address an open requirement using your own books.
 - [Inspect sources and editions](references.md) and [what was checked](review.md).
 
-The lesson now explains classification architectures, learned boxes and masks, detection and segmentation methods, image transformations and training improvements. It includes 14 C# blocks, including the complete code of a small training lab.
+The lesson now explains classification architectures, learned boxes and masks, detection and segmentation methods, image transformations and training improvements. It includes 16 C# blocks, including the complete code of a small training lab.
 
 The lab trains a CNN, a regressor for one box, a pixel classifier, a supervised conditional generator and a GAN. Preserved source-run results show CNN accuracy of 49% before training and 99% afterwards, mean box IoU of approximately 0.6584, mask Dice of 1.0 and supervised-generation Dice of approximately 0.9977. These results concern synthetic 8×8 rectangles; they do not establish performance on photographs. The GAN ran but its generated images were unsatisfactory.
 
 **Full topic acceptance remains open.** Separate implementations and checks of every assigned architecture, real-photo evaluation and controlled comparisons remain required. Read the [coverage review](review.md) and [execution record](EXECUTION.md) for the exact boundary. Training was not repeated for this English publication.
+
+The corrected opening introduces matrices, vectors, tensors, dot products, probabilities and derivatives through familiar actions and worked calculations. Its question and depth headings follow the task as the explanation develops. The source review reports execution of the two new C# examples; see the execution record for the available evidence.
 
 ## Continue learning with the books
 

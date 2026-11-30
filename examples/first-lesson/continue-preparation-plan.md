@@ -49,7 +49,7 @@ The design therefore treats the subject, tasks, audience, depth, language, techn
 
 The initial public release remains a reusable system of skills, instructions and templates plus **one prepared English example about images**. The wider curriculum must account for all selected tasks, but publishing one example does not establish that the other chapters are ready.
 
-This public adaptation is English. Users may choose another language for their own learning materials. C#/.NET, school and university labels, named authors and a fixed number of illustrations belong to this example's profile; they are not universal requirements.
+This public adaptation is English. Users may choose another language for their own learning materials. C#/.NET, selected explanation depths, named authors and a chosen set of illustrations belong to this example's profile; they are not universal requirements.
 
 The translated lesson preserves the actual scope and limitations of its source. It now includes an executed synthetic training lab as well as illustrative calculations. That lab does not establish that every named architecture or required implementation level has been completed.
 
@@ -77,7 +77,7 @@ A prerequisite also needs a purpose. For example, a computational graph helps ex
 
 ### 3.1. Explanation depth
 
-Define levels by added knowledge and prerequisites. Age or university-year labels may be useful profile labels, but they do not prove that the reader knows the required mathematics. They are not a compulsory structure for every book.
+Define levels by the knowledge they add and the prerequisites they use. Choose headings that identify the question or the deeper reasoning being developed.
 
 For each included method, develop the explanation through these steps:
 
@@ -89,7 +89,7 @@ For each included method, develop the explanation through these steps:
 
 Split difficult transitions into smaller steps. An introductory explanation must preserve its assigned meaning in simple language. It must not become a long story about a program's usefulness. A deeper explanation develops the earlier solution rather than jumping to an unrelated subject.
 
-This example may retain middle-school, high-school, technical-preparation and later university sections. Each section still needs manageable steps. A label cannot justify an abrupt jump from a familiar scene to a gradient formula.
+The current image example uses question and depth headings. Each section develops manageable steps from a familiar action through its meaning to notation and a worked calculation. For example, changes in loss lead to a derivative through a table, ratios of changes and their limit.
 
 ### 3.2. Code complexity
 
@@ -248,3 +248,11 @@ The reviewer compares requirements, architecture, stages and actual results. Inc
 - A partial demonstration counted as a completed level.
 
 Save authorized changes to main while preserving concurrent work. Report what was translated, inspected, calculated or executed separately. This plan is a preparation artifact. It does not establish that all chapters, processing skills or programming levels are implemented, nor does editorial review establish learning gains with real students.
+
+## Introduce meaning and mathematical reasoning from the first task
+
+Apply the [local human-communication skill](../../.agents/skills/books-study-human-communication/SKILL.md) when planning, writing and reviewing. Introduce a concept through what it is, why the task needs it and the actions performed with it. Continue with a concrete example, an observable result and the next question. Compare alternatives by explaining each one's properties and contribution to the task.
+
+Mathematics develops alongside the first practical explanation. Start from an operation within the learner's prior knowledge, explain its meaning, introduce the name and notation, and work through a small calculation. In this example, cell coordinates introduce matrix indices, color components introduce vectors and tensors, brightness comparisons introduce dot products, scores introduce softmax, and changes in loss introduce derivatives and gradients. Other subjects select their own necessary concepts and familiar starting actions.
+
+Review each transition for the knowledge it requires. Preserve exact mathematical conditions, valid distinctions and the limitations of a result. A topic remains incomplete when a promised explanation, implementation or task outcome lacks evidence.

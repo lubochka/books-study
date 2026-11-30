@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="730" viewBox="0 0 1120 730" role="img" aria-labelledby="title description">
+<title id="title">A pixel grid and the corresponding numerical data</title>
+<desc id="description">A five-by-five black-and-white silhouette and a table containing exactly the same pixel values. Column 1, row 2 is highlighted in both. A separate blue pixel below illustrates the RGB vector [32, 96, 192].</desc>
+<rect width="1120" height="730" fill="#f5f7fb"/>
+<style>text{font-family:DejaVu Sans,sans-serif;fill:#17253b} .title{font-size:26px;font-weight:700} .sub{font-size:18px} .small{font-size:15px} .label{font-size:19px;font-weight:600} .num{font-size:22px;font-family:DejaVu Sans Mono,monospace}</style>
+<text x="36" y="43" class="title" >One picture: a pixel grid and its numerical data</text>
+<text x="36" y="75" class="sub" >A pixel is an image cell. Coordinates locate it; its number gives brightness.</text>
+<rect x="28" y="103" width="526" height="413" rx="14" fill="white" stroke="#cbd5e1"/>
+<rect x="566" y="103" width="526" height="413" rx="14" fill="white" stroke="#cbd5e1"/>
+<text x="50" y="137" class="label" >Pixel grid: a simplified silhouette</text>
+<text x="588" y="137" class="label" >The same cells: a table of values</text>
+<text x="257" y="169" class="small" text-anchor="middle">x →</text>
+<text x="64" y="317" class="small" >y ↓</text>
+<text x="157" y="187" class="small" text-anchor="middle">0</text>
+<text x="207" y="187" class="small" text-anchor="middle">1</text>
+<text x="257" y="187" class="small" text-anchor="middle">2</text>
+<text x="307" y="187" class="small" text-anchor="middle">3</text>
+<text x="357" y="187" class="small" text-anchor="middle">4</text>
+<text x="114" y="223" class="small" text-anchor="middle">0</text>
+<rect x="132" y="192" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<rect x="182" y="192" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<rect x="232" y="192" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<rect x="282" y="192" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<rect x="332" y="192" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="114" y="273" class="small" text-anchor="middle">1</text>
+<rect x="132" y="242" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<rect x="182" y="242" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<rect x="232" y="242" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<rect x="282" y="242" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<rect x="332" y="242" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<text x="114" y="323" class="small" text-anchor="middle">2</text>
+<rect x="132" y="292" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<rect x="182" y="292" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<rect x="232" y="292" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<rect x="282" y="292" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<rect x="332" y="292" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="114" y="373" class="small" text-anchor="middle">3</text>
+<rect x="132" y="342" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<rect x="182" y="342" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<rect x="232" y="342" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<rect x="282" y="342" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<rect x="332" y="342" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="114" y="423" class="small" text-anchor="middle">4</text>
+<rect x="132" y="392" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<rect x="182" y="392" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<rect x="232" y="392" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<rect x="282" y="392" width="50" height="50" fill="#000000" stroke="#94a3b8"/>
+<rect x="332" y="392" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<rect x="182" y="292" width="50" height="50" fill="none" stroke="#db5727" stroke-width="4"/>
+<text x="257" y="472" class="small" text-anchor="middle">Selected cell: x = 1, y = 2</text>
+<text x="795" y="169" class="small" text-anchor="middle">x →</text>
+<text x="602" y="317" class="small" >y ↓</text>
+<text x="695" y="187" class="small" text-anchor="middle">0</text>
+<text x="745" y="187" class="small" text-anchor="middle">1</text>
+<text x="795" y="187" class="small" text-anchor="middle">2</text>
+<text x="845" y="187" class="small" text-anchor="middle">3</text>
+<text x="895" y="187" class="small" text-anchor="middle">4</text>
+<text x="652" y="223" class="small" text-anchor="middle">0</text>
+<rect x="670" y="192" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="695" y="224" class="num" text-anchor="middle">255</text>
+<rect x="720" y="192" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="745" y="224" class="num" text-anchor="middle">0</text>
+<rect x="770" y="192" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="795" y="224" class="num" text-anchor="middle">255</text>
+<rect x="820" y="192" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="845" y="224" class="num" text-anchor="middle">0</text>
+<rect x="870" y="192" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="895" y="224" class="num" text-anchor="middle">255</text>
+<text x="652" y="273" class="small" text-anchor="middle">1</text>
+<rect x="670" y="242" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="695" y="274" class="num" text-anchor="middle">0</text>
+<rect x="720" y="242" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="745" y="274" class="num" text-anchor="middle">0</text>
+<rect x="770" y="242" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="795" y="274" class="num" text-anchor="middle">0</text>
+<rect x="820" y="242" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="845" y="274" class="num" text-anchor="middle">0</text>
+<rect x="870" y="242" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="895" y="274" class="num" text-anchor="middle">0</text>
+<text x="652" y="323" class="small" text-anchor="middle">2</text>
+<rect x="670" y="292" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="695" y="324" class="num" text-anchor="middle">255</text>
+<rect x="720" y="292" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="745" y="324" class="num" text-anchor="middle">0</text>
+<rect x="770" y="292" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="795" y="324" class="num" text-anchor="middle">0</text>
+<rect x="820" y="292" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="845" y="324" class="num" text-anchor="middle">0</text>
+<rect x="870" y="292" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="895" y="324" class="num" text-anchor="middle">255</text>
+<text x="652" y="373" class="small" text-anchor="middle">3</text>
+<rect x="670" y="342" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="695" y="374" class="num" text-anchor="middle">255</text>
+<rect x="720" y="342" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="745" y="374" class="num" text-anchor="middle">0</text>
+<rect x="770" y="342" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="795" y="374" class="num" text-anchor="middle">0</text>
+<rect x="820" y="342" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="845" y="374" class="num" text-anchor="middle">0</text>
+<rect x="870" y="342" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="895" y="374" class="num" text-anchor="middle">255</text>
+<text x="652" y="423" class="small" text-anchor="middle">4</text>
+<rect x="670" y="392" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="695" y="424" class="num" text-anchor="middle">255</text>
+<rect x="720" y="392" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="745" y="424" class="num" text-anchor="middle">0</text>
+<rect x="770" y="392" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="795" y="424" class="num" text-anchor="middle">0</text>
+<rect x="820" y="392" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="845" y="424" class="num" text-anchor="middle">0</text>
+<rect x="870" y="392" width="50" height="50" fill="#ffffff" stroke="#94a3b8"/>
+<text x="895" y="424" class="num" text-anchor="middle">255</text>
+<rect x="720" y="292" width="50" height="50" fill="none" stroke="#db5727" stroke-width="4"/>
+<text x="795" y="472" class="small" text-anchor="middle">Selected cell: x = 1, y = 2</text>
+<text x="50" y="499" class="small" >0 is black; 255 is white. Values between them give shades of gray.</text>
+<text x="588" y="499" class="small" >5 × 5 = 25 pixels; one number per pixel.</text>
+<path d="M454 310 L523 310 M513 302 L523 310 L513 318" fill="none" stroke="#3d628f" stroke-width="3"/>
+<text x="489" y="290" class="small" text-anchor="middle">encode</text>
+<rect x="28" y="536" width="1064" height="169" rx="14" fill="white" stroke="#cbd5e1"/>
+<text x="50" y="570" class="label" >RGB color uses three numbers for each pixel</text>
+<rect x="54" y="592" width="72" height="72" fill="rgb(32,96,192)" stroke="#17253b"/>
+<text x="151" y="611" class="sub" >Separate color-pixel example: R = 32, G = 96, B = 192</text>
+<text x="151" y="644" class="num" >RGB(32, 96, 192) → [32, 96, 192]</text>
+<text x="50" y="687" class="small" >The numbers preserve color and position. The model will calculate the T-shirt category.</text>
+</svg>

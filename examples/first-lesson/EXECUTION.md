@@ -31,4 +31,10 @@ Read the [lab instructions](examples/trainable/README.md), [program](examples/tr
 
 The recorded [metrics](examples/trainable/verified/metrics.json), [input and predictions](examples/trainable/verified/prediction.json), and [GAN outputs](examples/trainable/verified/gan.json) were copied without byte changes. See the [coverage review](review.md) for task-by-task limits.
 
-The expanded English lesson preserves 55 source headings, 15 expandable sections and 14 C# blocks. The full embedded program matches the standalone file. Two new result figures were rendered and visually inspected during publication. The separate instructional snippets are not all certified by the lab's source build.
+The expanded English lesson preserves 60 source headings, 17 expandable sections and 16 C# blocks. The full embedded program matches the standalone file. Two new result figures were rendered and visually inspected during publication. The separate instructional snippets are not all certified by the lab's source build.
+
+## Two new mathematical examples
+
+The correction identified by source revision `ee9c814b4834273a744c8944b76f2551dc8753f6` adds two embedded C# examples. Its review reports .NET 8 compilation and execution with exit code 0. Cell access and normalization produce `0` and `0.5019607843137255`; the neighboring-brightness filter produces `0` and `160`. No standalone project, compiler log or raw stdout file for these snippets accompanies that revision. This record preserves the source report and makes no claim of a new compilation here.
+
+The other fourteen C# blocks, including the complete training program, retain their previous code. The new pixel-to-table illustration was rendered and visually inspected during this update. The lab measurements above are unchanged.

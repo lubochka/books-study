@@ -12,7 +12,7 @@ Bring one or more books, a learner profile and a goal. Start with situations peo
 - Read the [English image lesson and continuation package](examples/first-lesson/README.md).
 - Use the [continuation prompt](examples/first-lesson/continue-learning-prompt.md) with your own books.
 
-The repository currently provides the foundation, migration plan, input and coverage templates, and five local skills for architecture, planning, review, prompt design and human communication. The expanded English image lesson, four teaching diagrams, a C#/.NET training lab with preserved results and two output figures, a continuation preparation plan and a continuation prompt are also available. Full acceptance of the image topic remains open: separate named-architecture implementations and real-photo evaluation still need work. The eight specialized book-processing skills remain planned work.
+The repository currently provides the foundation, migration plan, input and coverage templates, and five local skills for architecture, planning, review, prompt design and human communication. The expanded English image lesson, five teaching diagrams, a C#/.NET training lab with preserved results and two output figures, a continuation preparation plan and a continuation prompt are also available. Full acceptance of the image topic remains open: separate named-architecture implementations and real-photo evaluation still need work. The eight specialized book-processing skills remain planned work.
 
 ## Books are replaceable inputs
 

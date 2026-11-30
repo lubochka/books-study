@@ -1,80 +1,205 @@
 # Images: find an item, remove its background, imagine something new
 
-We will return to one job: turn photographs into useful product listings, then prepare separate illustrations for presentation. The job has several outputs. A category selects the catalog section; a box locates an item among its neighbors; a mask separates it from the background; a generator proposes a new image. Each output needs its own data, training method and evaluation.
+The shop's website needs product listings: the correct catalog section and a separate photograph of each item against a white background. We will begin with a photograph of a T-shirt. To suggest its category, the program must connect the colors and positions of pixels to an answer. Familiar actions will help us immediately: reading a table, locating a cell by its coordinates, multiplying, adding and comparing proportions.
 
-Start with the task explanations in ordinary language. The more detailed sections show intermediate values, model mechanisms and code. School and university labels indicate explanation depth; they do not mean that you must study all the mathematics before understanding why a model is useful.
+As we solve the task, these actions will lead us to matrices, vectors, probabilities and derivatives. We will introduce mathematical notation together with its meaning and a small calculation. The more detailed sections will then develop the networks' structure and their implementations.
 
-**Current scope:** the source project includes an executed synthetic C#/.NET training experiment, described later in this lesson. Full acceptance of the topic remains open. The saved source results are not a claim that training was rerun for this English translation.
+## From a photograph to data and a model's answer
 
-## Middle school: what do we want to do with a picture?
+### Image cells and a matrix of numbers
 
-Every product on a shop's website needs its own listing: a category name and a photograph of the item against a white background. Software can help prepare those listings, but we need to give it several different tasks. We will begin with a photograph of one item, then consider a shared photograph with products lying beside one another.
+Imagine the T-shirt photograph as a mosaic on squared paper. Each cell holds one color, and together the cells form an image. In a digital image, each such position is called a **pixel**. The squared-paper analogy helps us follow where the values belong. The lines in our diagram show the cell boundaries.
 
-A computer receives an image as a grid of numbers: each small element of the picture—a **pixel**—has values describing its color. From these numbers, a model must produce an answer useful for our task.
+For a black-and-white teaching picture, one number per cell is enough: 0 means black and 255 means white. Intermediate values can represent shades of gray. This common eight-bit representation has 256 possible values, including zero. Here, the numbers describe color.
 
-### Name the item and show where it is
+![The same silhouette shown as cells and a numerical table, with a separate RGB color-pixel example](assets/pixels-as-data.svg)
 
-The first photograph contains only a T-shirt. To suggest a catalog section, the program must choose a category from a predefined set, such as “T-shirt,” “dress” or “bag.” This choice is called **classification**.
+*The two upper grids contain the same image. The highlighted cell is in column x = 1 and row y = 2; its value is 0. The color pixel below is a separate example of RGB representation.*
 
-During training, the model is shown photographs together with their correct categories. It calculates answers, compares them with the correct ones, and changes its internal numerical settings—its **parameters**. These determine how it processes combinations of colors, lines and shapes.
+A rectangular table of numbers is called a **matrix**. Our picture has five rows and five columns, so it is a 5 × 5 matrix. Let us call it I. The notation **I[y, x]** means: take the value in row y and column x. In this example, counting starts at zero, so I[2, 1] = 0 and I[0, 0] = 255. We usually write a point's coordinates in the order (x, y), while accessing the table in the order [row, column]; we need to state that order explicitly.
 
-After training, a new photograph arrives without its correct label. Calculations using the learned parameters produce category scores. Consider an invented example: T-shirt—0.7; dress—0.2; bag—0.1. The T-shirt score is highest, so the application suggests that label. The answer can be wrong. So far, we have followed the path from examples to a result; we will unpack the calculations on pixels below.
+Each value in the photograph now has a mathematical address. We can select a rectangular region, compare neighboring values or change a chosen area. Rearranging the numbers preserves the collection of brightness values but can produce a different picture: the positions of the values are also part of the data.
 
-Now consider a shared photograph: a blue T-shirt and a bag lie beside each other on a wooden table. The website needs two listings, so one answer for the whole photograph is insufficient. Even the labels “T-shirt” and “bag” do not tell us which part of the photograph to use for each product. We must find each item and describe its position.
+An ordinary color photograph needs more information. In **RGB** representation, one pixel has three values: its red, green and blue channels. For example, (32, 96, 192) represents a shade of blue in this representation. An ordered collection of numbers is called a **vector**; this vector has three components. All three describe the same spatial position.
 
-This task is called **object detection**. For each item it finds, the model outputs a category and a rectangular bounding box. The application receives two records: one for the T-shirt and one for the bag.
+Imagine three tables of equal size: one for red values, one for green and one for blue. A program can conveniently store them as a single array with three axes: **row, column, channel**. In deep learning, such a multidimensional numerical array is called a **tensor**. A 5 × 5 color picture contains 25 pixels and 5 × 5 × 3 = 75 channel values. The channel axis selects a pixel's red, green or blue component.
 
-A box is described by numbers. Suppose our teaching image is 100 pixels wide and 100 pixels high. The upper-left corner of the bag's box is at (60, 20), and the lower-right corner is at (90, 80). The first coordinate measures position from left to right; the second measures position from top to bottom. With these four numbers, the application can draw a box or crop a rectangular area containing the bag. It uses the T-shirt's own coordinates for that item.
+### Why turn an existing photograph into a numerical array?
 
-We have moved from choosing a category for an entire photograph to locating individual products within it. We can now prepare an image for each listing.
+A JPEG or PNG file already contains digital data. Before calculation, the program **decodes** the file to obtain pixels in the required format. It can then resize the image, arrange its channels in the required order and transform the range of values. A numerical array gives the algorithm access to every color and position on which it will operate.
 
-### Why a box is not enough to remove the background
+For example, dividing a channel value by 255 converts the range 0…255 to 0…1: 0 becomes 0, 255 becomes 1, and 128 becomes approximately 0.502. This representation preserves the color information within the precision of the numbers while changing the scale used in calculations. Models have different preparation rules: later, Xception will give us an example using the range −1 to 1.
 
-Start with the T-shirt in that same shared photograph. The application uses its box to crop a rectangular area. The T-shirt remains, but so do pieces of the wooden table beside the sleeves and around the edges. The box helped us locate the item; a white background also requires us to determine which pixels belong to the T-shirt and which belong to the table.
+The matrix preserves both values and positions. A trained algorithm uses them to calculate features and category scores. The image representation becomes the input to recognition.
 
-For this, we build a **mask**: a map of the selected region that follows the item's shape. In a simple version, every pixel in the original crop has a corresponding number: **1** for the T-shirt and **0** for the background. Dividing an image into regions in this way is called **segmentation**.
+<details>
+<summary>A small C# example: access a cell and change the scale</summary>
 
-The application visits each mask position. If the value is 1, it keeps the photograph's original color. If it is 0, it uses white. A mask error can therefore erase part of a sleeve or leave a strip of the old background. A box has a few coordinates; a mask contains a separate decision for every pixel.
+```csharp
+int[,] image =
+{
+    { 255,   0, 255,   0, 255 },
+    {   0,   0,   0,   0,   0 },
+    { 255,   0,   0,   0, 255 },
+    { 255,   0,   0,   0, 255 },
+    { 255,   0,   0,   0, 255 }
+};
+Console.WriteLine(image[2, 1]);       // 0: row 2, column 1
+Console.WriteLine(128 / 255.0);       // approximately 0.502
+```
+
+Here, the numbers in the table define the picture, and division defines a preparation step. Training will change the weights used to process these data.
+
+</details>
+
+### How an algorithm detects a difference between neighbors
+
+To move from colors toward shape, let us detect an abrupt change in brightness. Take a separate teaching fragment of a row: **32, 32, 192**. The first two values are similar; the second and third have a noticeable jump.
+
+One rule for two neighbors is to multiply the left value by −1 and the right value by 1, then add. For the pair (32, 32), the result is −32 + 32 = 0. For (32, 192), it is −32 + 192 = 160. The rule responds to a brightness change in the chosen direction.
+
+The two coefficients (−1, 1) are the **weights** of this small filter. Multiplying corresponding components of two vectors and then adding the products is called a **dot product**:
+
+**(−1, 1) · (32, 192) = −1 × 32 + 1 × 192 = 160.**
+
+Moving the same filter along the row produces a new row of responses: (0, 160). For a whole photograph, a filter can cover a rectangular window, such as 3 × 3, and move in two directions. Each position produces a number; together, the numbers form a **feature map**. This local processing underlies convolutional neural networks, or **CNNs**. Neural-network software commonly calls the operation convolution.
+
+We can already name the algorithm's actions: select a region, multiply its values by the weights, add, record the answer and move the window. The same set of weights is used in many places. A single shared filter can therefore detect an edge at different positions in the photograph.
+
+Our example filter's response describes a brightness transition. A network contains many filters and layers: later layers combine the responses and calculate more complex features. Some operations are followed by a simple nonlinear rule, such as keeping positive values and replacing negative ones with zero—**ReLU**. This expands the relationships that a chain of layers can express.
+
+We chose the weights ourselves to make the calculation easy to check. During CNN training, filter values and other weights change through examples. The model adjusts combinations that help distinguish the required categories.
+
+<details>
+<summary>C#: apply the same filter at two positions</summary>
+
+```csharp
+double[] row = { 32, 32, 192 };
+double[] filter = { -1, 1 };
+for (int x = 0; x < row.Length - 1; x++)
+{
+    double response = filter[0] * row[x] + filter[1] * row[x + 1];
+    Console.WriteLine(response); // first 0, then 160
+}
+```
+
+If the last brightness value becomes 32, both responses become zero. Reversing the transition, for example by using the pair (192, 32), gives −160. The sign also carries information; the chosen layer's rules determine whether to preserve it or replace it with zero.
+
+</details>
+
+### From features to category probabilities
+
+For the shop, we need to choose among “T-shirt,” “dress” and “bag.” The classifier's final part combines features using learned weights and calculates one score per category. These initial scores can take negative values, and their sum can take any value.
+
+To express the answer as a **probabilistic model for choosing one category**, we often use **softmax**. First, each initial score z is transformed into the positive number eᶻ. It is then divided by the sum of those numbers for all categories. The number e is approximately 2.718. The exponential eᶻ is defined for fractional z as well; increasing z by one multiplies the result by e. Familiar powers give e⁰ = 1, e¹ ≈ 2.718 and e² ≈ 7.389.
+
+Consider hypothetical initial scores (2, 1, 0). The first operation gives approximately (7.389, 2.718, 1), whose sum is 11.107. Division gives:
+
+| Category | Initial score | After exponentiation | Share of the total |
+| --- | ---: | ---: | ---: |
+| T-shirt | 2 | 7.389 | 0.665, or approximately 66.5% |
+| Dress | 1 | 2.718 | 0.245, or approximately 24.5% |
+| Bag | 0 | 1 | 0.090, or approximately 9.0% |
+
+The final column adds up to 1, or 100%, allowing for rounding. A compact general form of the same operation is $p_i = \frac{e^{z_i}}{\sum_j e^{z_j}}$. The index i selects the category we want; the symbol Σ means “add across all listed categories.” For the first row, this is 7.389 / 11.107. The formula lets us repeat the calculation for three, ten or a thousand categories.
+
+These numbers show the probabilities that **the model assigns** to the categories in this task. If it outputs 0.7 for T-shirt, it estimates that category's probability as 70%; we investigate the reliability of that estimate using new labeled examples.
+
+For estimates that agree well with observations, a large collection of suitable evaluation cases with predictions near 0.7 should have a correct-answer proportion near 70%. A particular group of one hundred cases can have a different proportion. Such observations on evaluation data establish how reliable the estimates are.
+
+In our example, the application suggests “T-shirt” because it has the highest probability. The probabilities result from the earlier calculations on pixels. Selecting the maximum then turns that computed answer into a label.
+
+This task assumes one category for the selected item. A photograph containing both a T-shirt and a bag calls for an output allowing multiple labels or separately detected objects. The probabilities then follow the rules of that new task.
+
+### How error leads to a derivative
+
+A person has labeled the photograph “T-shirt,” while the model assigns that category a small probability. To improve the answer, we need to measure the error and understand how it depends on the weights. A rule that turns the model's answer and the correct annotation into an error value is called a **loss function**. For classification, a suitable choice measures error using the probability of the correct category; below, we will examine the negative logarithm of that probability in detail.
+
+First, we will explore a weight change through one short calculation. This is a separate teaching model of a single connection: input 2, weight w, answer **2w**, desired answer 4. The small model lets us follow precisely how a parameter affects the result.
+
+Choose the loss **L(w) = ½(2w − 4)²**. The expression in parentheses is the answer's error. Squaring makes it nonnegative and increases larger deviations more strongly; the factor ½ simplifies the later calculation. L depends on w: it is a function whose values we can calculate in a table.
+
+| Weight w | Answer 2w | Answer error 2w − 4 | Loss L(w) |
+| --- | ---: | ---: | ---: |
+| 1 | 2 | −2 | 2 |
+| 1.1 | 2.2 | −1.8 | 1.62 |
+| 1.4 | 2.8 | −1.2 | 0.72 |
+| 2 | 4 | 0 | 0 |
+| 3 | 6 | 2 | 2 |
+
+Moving from w = 1 to w = 1.1 increases the weight by 0.1 and changes the loss by −0.38. The ratio of changes is **−0.38 / 0.1 = −3.8**. It describes the average rate at which loss changes over this small interval. A step of 0.01 gives −3.98; with still smaller steps, the value approaches −4.
+
+The value that this ratio approaches as the step becomes smaller is called the **derivative** at the selected point, when that limit exists. For our function at w = 1, the derivative is −4. Its sign tells us that a small increase in the weight will reduce the loss; its magnitude describes how sensitive the loss is to that change near this point. The derivative describes behavior close to the current weight. We choose the next step size with that local behavior in mind.
+
+We can follow the calculation using expansion of a square. Introduce a small change h: replace 1 with 1 + h. The loss becomes ½(−2 + 2h)² = 2 − 4h + 2h². For h ≠ 0, subtract the previous loss, 2, and divide by h: the result is **−4 + 2h**. As h approaches zero, the expression approaches −4. The letter h denotes the size of the trial change; expanding the square and simplifying the expression reveal the derivative.
+
+For a small learning step, subtract the derivative multiplied by 0.1: **new weight = 1 − 0.1 × (−4) = 1.4**. The loss becomes 0.72, down from 2. The factor 0.1 controls the step size. The parameter change is therefore chosen from the way error depends on that parameter.
+
+A network has many weights. For each one, we can ask how the loss changes when that particular weight changes slightly while the others remain fixed. The corresponding quantity is a **partial derivative**. The vector of these quantities is the **gradient**. Backpropagation computes it through the network's chain of operations. Training repeats the calculation of an answer, loss, gradient and parameter update.
+
+Matrices, vectors and derivatives thus contribute to one practical job: represent a photograph, calculate an answer and learn to reduce errors. We can now explore each part more deeply with its purpose already in view.
+
+### Locate each item in a shared photograph
+
+Now consider a shared photograph: a blue T-shirt and a bag lie beside each other on a wooden table. The website needs two listings. To select the part of the photograph for each product, we need each item's category and position.
+
+This task is called **object detection**. A detector calculates image features and uses them to obtain category scores and numbers describing boxes. During training, it compares both categories and boxes with human annotations. It learns to identify the bag and adjust the parameters that determine its predicted position.
+
+There are several ways to organize these calculations. R-CNN first proposes possible regions and examines each separately. Fast R-CNN calculates features for the whole photograph once and reuses them for the regions. Faster R-CNN also learns to produce the proposals themselves. YOLO predicts boxes and categories directly from shared features. These differences matter, for example, when processing many photographs or a camera frame takes too long.
+
+Suppose a teaching image is 100 pixels wide and 100 pixels high. The bag's upper-left box corner is (60, 20), and its lower-right corner is (90, 80). The first coordinate describes position from left to right; the second runs from top to bottom. The box's width is 90 − 60 = 30, and its height is 80 − 20 = 60. We can write the four coordinates as the vector (60, 20, 90, 80), which the application uses to draw a box or crop a region. Annotation and program must use the same convention for including the right and bottom boundaries.
+
+Coordinates describe position; a category probability concerns what has been detected. These are different parts of the answer. The T-shirt has its own record containing a box and category.
+
+### A mask as a matrix of decisions for individual pixels
+
+The application uses the T-shirt's box to crop a rectangle. Pieces of the table remain beside the sleeves. Replacing the background with white requires an answer at each position: item or background.
+
+This separation is called **segmentation**. The model outputs a matrix of scores for pixels belonging to the item. U-Net first gathers features from larger regions while reducing the size of intermediate grids, then restores their spatial detail. Saved feature maps from early layers help refine the edges. During training, each position's score is compared with the annotated mask, and the errors change the weights.
+
+Suppose three teaching positions have scores (0.9, 0.6, 0.2). A threshold of 0.5 produces the **mask** (1, 1, 0): preserve the first two positions and treat the third as background. A whole photograph has a rectangular matrix of these values. Here, 1 and 0 encode region membership, whereas the original matrix's numbers encoded color. When using an array, state both its shape and the meaning of its values: color, probability or region membership.
+
+Background replacement has a short mathematical form: **new color = m × original color + (1 − m) × white**, where m is the mask value. If m = 1, the original color remains; if m = 0, white remains. For RGB, perform the operation separately for each of the three channels.
+
+For one gray channel whose original value is 80: with m = 1, the result is 1 × 80 + 0 × 255 = 80; with m = 0, it is 0 × 80 + 1 × 255 = 255. A fractional m = 0.25 gives 211.25, blending the two colors. In blending, m is a color coefficient. In segmentation, p expresses an estimate of class membership. When choosing an operation, identify which of these quantities it uses.
 
 ![Three answers for the same T-shirt: a category, a rectangular bounding box, and a selection following the item itself](assets/image-answers.svg)
 
-*This teaching illustration uses one item to compare the results. The category helps choose a catalog section; the box locates the area containing the item; the mask replaces the background around it. Look beside the sleeves: that space lies inside the box but does not belong to the T-shirt.*
+*One photograph can produce a vector of category probabilities, a vector of box coordinates and a matrix of pixel scores. The required action determines the answer's shape and meaning.*
 
-After replacing the background, the photographer checks the edges: has the entire sleeve been preserved, and is any wood still visible beside the fabric? The listing now has both a suggested category and a photograph of the T-shirt against white. Each of the three tasks supplied its own part of the required result.
+After replacing the background, the photographer checks the edges: has the sleeve been preserved, and does any wood remain beside the fabric? If the photograph contains two identical T-shirts, two product listings require separate instances. Mask R-CNN first finds the items, then obtains a mask for each selected region. Different everyday tasks lead to different mathematical outputs.
 
-### Prepare a photograph for the storefront
+### Check what changes when the task changes
 
-A photographer sends a picture of a backpack on a wooden table. The website needs that same backpack against a white background. Your task is to explain which part of the photograph the program should preserve.
-
-Look again at the three T-shirt answers above. One names the item, another surrounds it with a rectangle, and the third selects the item itself. Which kind of answer will help with the backpack? Think about the space around its handle and straps: will the wooden table remain there?
+For the next product, a photographer sends a picture of a backpack on a table. Its category has already been identified. Its box corners are (20, 10) and (70, 90), and a pixel near the handle has a predicted membership score of 0.4. What are the box's width and height? Will this pixel be preserved with a threshold of 0.5? What selection is needed to remove the table visible through the opening beside the handle?
 
 <details>
-<summary>A small hint</summary>
+<summary>A hint</summary>
 
-Imagine cutting the backpack out of a paper photograph. Where should the scissors go so that no table remains beside the handle?
+Width and height come from differences between coordinates. A threshold turns a score into a decision for one position. Then compare the rectangle with the handle's shape.
 
 </details>
 
 <details>
-<summary>Read the explanation and try again</summary>
+<summary>Worked answer</summary>
 
-A selection following the backpack's shape—a mask—will help here. It indicates which parts to preserve when replacing the background.
-
-If you chose a box, follow its corners: it will contain both the backpack and part of the table. A box is useful for locating an item, but it is insufficient for this job. The name “backpack” helps choose a shop category without defining a region of the photograph.
-
-Now the photographer asks only for a label beneath the picture. Choose the answer again. This time a category is enough: the goal has changed, so a different result is appropriate.
+The width is 50 and the height is 80. The score 0.4 is below the threshold, so the position is assigned to the background. This algorithmic decision still needs checking against the original photograph and annotation. The rectangle includes some table beside the handle, so a mask is needed. If the task changes to adding a label beneath the picture, the category provides the information required for that label.
 
 </details>
 
-### What if the image we need does not exist yet?
+### Create a new image by calculating new pixels
 
-A designer has a different task. They want to imagine a bag with an unusual pattern and see how it might look. There is no photograph of such a bag yet. Naming an existing object or separating it from its background is insufficient: we need to create a new picture.
+A designer wants to imagine a bag with an unusual pattern. The image will be created by a **generator**: an algorithm that calculates an array of pixels for a new picture.
 
-Producing a new image is called **generation**. The designer can describe the desired result, obtain several images, compare them, and choose an idea to develop further. Such a picture helps people discuss a future item. It does not establish that the bag has already been manufactured or looks exactly that way in reality.
+Its input can be a vector of random numbers z. Using learned weights, the generator transforms z into intermediate arrays and then into an image. The notation **G(z) = I** means: apply generator G's calculations to vector z and obtain image I. A 32 × 32 color picture requires 32 × 32 × 3 = 3072 output channel values. Changing z while keeping weights fixed changes the picture; changing the weights is part of training.
 
-An existing image can also be changed. For example, we might keep the person in a photograph but create a snowy garden around them, or turn a sketch into a more detailed drawing. In these cases, we decide in advance which parts may be newly invented. An unexpected detail can work well on a greeting card. An invented pocket in a photograph of a bag for sale changes the product itself.
+How can we learn from a collection of bag images while feeding the generator random vectors? One approach is a **GAN**, which trains two networks. The generator creates images; the discriminator receives real and generated examples and learns to assess which group they belong to. The discriminator has correct labels describing their origin. On its own step, the generator receives a signal through the discriminator's computations that indicates how to change pixels so that generated examples are assessed as real. The gradient continues to the generator's weights and indicates how to change them for the chosen objective. This training can be unstable, so we examine the actual images and their diversity.
 
-## High school: how does a program recognize a T-shirt?
+When an outline supplies the desired structure, pix2pix passes that outline to the generator and learns from corresponding “outline–image” pairs, combining a matching loss with the discriminator's assessment. When two independent style collections are available, CycleGAN learns transformations in both directions and adds a loss for returning to the original picture. When text provides the condition, StackGAN uses a numerical representation of the description: its first stage creates a small sketch, and its second stage refines it. In each case, we can trace which data provide the condition and where the training error comes from.
+
+These images help people discuss a new design. A listing for an existing bag needs an image preserving its real properties: an attractive invented fastening would misrepresent the product. We therefore judge a model's mathematical error alongside what the person intended to do with the answer.
+
+## Learning from examples and checking new photographs
 
 ### How examples help
 
@@ -155,7 +280,7 @@ Revise the rule or add a missing example. If you work with a friend, ask them to
 
 You are inventing the rule here; we are not training a neural network yet. The cards help show which examples are needed to test an idea. Finish this sentence: **“I changed … because on the card …”** Keep both the successful solution and the case that helped you improve it.
 
-## Preparing for technical study: how a photograph enters a program
+## Prepare data for a particular model
 
 ### A picture consists of small elements
 
@@ -196,11 +321,11 @@ You now have your own picture and a record from which it can be reconstructed. C
 
 ### Prepare input for the Xception example
 
-The book example uses a pretrained **Xception** network trained on ImageNet. The version considered takes an image 299 pixels high and 299 pixels wide, with red, green and blue channels. Its shape is **299 × 299 × 3**. That means 268,203 channel values, not that many separate color pixels.
+The book example uses a pretrained **Xception** network trained on ImageNet. The version considered takes an image 299 pixels high and 299 pixels wide, with red, green and blue channels. Its shape is **299 × 299 × 3**. That means 89,401 pixels and 268,203 channel values: three values per pixel.
 
 First, convert the photograph to the required dimensions and RGB. Cropping can remove part of an item; stretching can change its shape. Preparation must match the selected model's requirements.
 
-Then transform the original values from 0–255 to −1–1. An illustrative calculation makes the transformation explicit: **new value = original / 127.5 − 1**. RGB (0, 128, 255) becomes approximately (−1, 0.00392, 1). The value 128 does not become exactly zero because the original range's midpoint is 127.5. Changing the numerical representation of colors is not training.
+Then transform the original values from 0–255 to −1–1. An illustrative calculation makes the transformation explicit: **new value = original / 127.5 − 1**. RGB (0, 128, 255) becomes approximately (−1, 0.00392, 1). The original range's midpoint is 127.5, so 128 maps to approximately 0.00392. This prepares the input while preserving the model's parameters.
 
 Images are supplied in batches. For one photograph, the batch shape is **1 × 299 × 299 × 3**; the first number counts the photographs. Small batches allow processing a collection that does not fit entirely in memory. Batch size and channel-value range address different issues.
 
@@ -214,7 +339,7 @@ To examine how an answer is read, use a different teaching setup: a classifier h
 
 To interpret the answer correctly, the application must know the category order. If the first number represents a T-shirt, it must not accidentally label it “trousers.” Even a correctly working model would then appear to make a mistake.
 
-The scores themselves also require care. A value of 0.7 does not establish that this particular answer is correct with a probability of 70%. It is a model output whose meaning and reliability need checking. Finding the largest number is only the final small step: the model has already done the work of computing those scores from the photograph.
+The value 0.7 expresses the probability that the model assigns to a category in this task. Its reliability is evaluated on new labeled examples. Finding the largest number is the final small step: the model has already computed those scores from the photograph.
 
 <details>
 <summary>A small C# example: choose a label from supplied scores</summary>
@@ -242,7 +367,7 @@ The variable `best` holds the position of the highest score found so far. The lo
 
 </details>
 
-## First university year: what changes during training?
+## In more detail: how parameters affect error
 
 We can now represent a photograph as numbers and read a model's answer. Let us look between input and output: what needs to change to make the next attempt more successful?
 
@@ -285,9 +410,9 @@ New features are computed from the available numbers. Consider an illustrative e
 
 For x₁ = 1, x₂ = 4, w₁ = −1, w₂ = 1 and b = 0, the result is h = 3. Brightness values of 1 and 1 would produce zero. This combination detects a difference between neighbors. A real network computes many features, passes them to subsequent layers and produces category scores. **Representation learning** means that useful combinations are selected from data.
 
-The final layer first produces numerical category scores. For a task with one correct category, **softmax** is often applied: transform each score z into the positive number eᶻ, then divide by the sum of those numbers across all categories. Here e is a constant approximately equal to 2.718. The resulting values are positive and sum to one. For example, scores 2 and 1 produce approximately 7.389 and 2.718; dividing by their sum gives 0.731 and 0.269. Normalization does not establish that these probabilities are reliable on new photographs.
+The final layer first produces numerical category scores. For a task with one correct category, **softmax** is often applied: transform each score z into the positive number eᶻ, then divide by the sum of those numbers across all categories. Here e is a constant approximately equal to 2.718. The resulting values are positive and sum to one. For example, scores 2 and 1 produce approximately 7.389 and 2.718; dividing by their sum gives 0.731 and 0.269. The reliability of these probabilities is evaluated on new labeled photographs.
 
-Take the value for the correct category and call it p. A common loss for classification with one correct class is **L = −ln(p)**. The notation ln means the natural logarithm: ln(p) is the number a such that eᵃ = p. At p = 1, the loss is zero; as p decreases, the loss grows. At p = 0.2, it is about 1.609; at p = 0.7, it is about 0.357. These are teaching values. Loss expresses the training objective, not measured accuracy on new photographs.
+Take the value for the correct category and call it p. A common loss for classification with one correct class is **L = −ln(p)**. The notation ln means the natural logarithm: ln(p) is the number a such that eᵃ = p. At p = 1, the loss is zero; as p decreases, the loss grows. At p = 0.2, it is about 1.609; at p = 0.7, it is about 0.357. These are teaching values. Loss defines the training objective. Accuracy on new photographs is measured in a separate evaluation.
 
 To choose changes, calculate the **gradient**: derivatives of the loss with respect to the parameters, indicating the direction of local increase. Backpropagation obtains these derivatives through the network's sequence of operations. In simple gradient descent, a parameter changes against the computed gradient. Other update rules may also use the history of changes. Thus comparison with the correct answer affects particular weights.
 
@@ -328,7 +453,7 @@ Here, the program updates one parameter of a teaching function. Recognizing a ph
 
 </details>
 
-## Second university year: why consider neighboring pixels together?
+## In more detail: convolutions and network design
 
 ### From a small region to a whole item
 
@@ -344,11 +469,11 @@ That does not mean every calculation can be given a name such as “find a colla
 
 ### Calculate a filter at two positions
 
-Take an image with two identical rows: **1, 1, 4**. A 2 × 2 filter contains weights **−1, 1** in both rows. These values are chosen for explanation; they are not results from running a neural network.
+Take an image with two identical rows: **1, 1, 4**. A 2 × 2 filter contains weights **−1, 1** in both rows. The author has supplied these values for a step-by-step calculation.
 
 In the left window, all four values are 1. Multiply each by the weight at the same position and add: **−1 + 1 − 1 + 1 = 0**. Move the window one pixel to the right. Each row now contains 1 and 4: **−1 + 4 − 1 + 4 = 6**.
 
-The feature map is **(0, 6)**. The response 6 indicates a transition from darker on the left to lighter on the right. It is neither an object count nor a probability. The same four weights were applied at two positions. No padding was added; the stride is one and the bias is zero.
+The feature map is **(0, 6)**. The response 6 indicates a transition from darker on the left to lighter on the right. Its value measures the weighted change in brightness within the selected window. The same four weights were applied at two positions. The padding width is zero, the stride is one and the bias is zero.
 
 Replace both fours with ones, and the second window also gives zero. This checks the relationship between the image and calculation. In a CNN, filter weights are selected through training. Several filters produce several maps; subsequent layers combine their responses, and the final part computes category scores.
 
@@ -364,7 +489,7 @@ Next, combine each map's values by taking their mean: (0 + 6) / 2 = 3 and (1 + 2
 
 Usually, a final layer multiplies these features by its own weights to obtain category scores. To complete our small calculation, use an identity transformation: the two scores are 3 and 1.75. Their softmax values are approximately 0.777 and 0.223. If the first category is correct, the loss −ln(0.777) is about 0.252.
 
-We can now follow the entire chain: pixels → two filters → nonlinearity → aggregation → scores → loss. All weights here were chosen for explanation. These values do not prove that the small construction recognizes a T-shirt; it would need to learn from suitable examples.
+We can now follow the entire chain: pixels → two filters → nonlinearity → aggregation → scores → loss. All weights here were chosen for explanation. To recognize T-shirts, this construction is trained on suitable examples and its answers are evaluated.
 
 ### How a pretrained model can help
 
@@ -386,9 +511,9 @@ Our small example already obtained an answer from feature maps. For the catalog,
 
 Start with **LeNet**: several convolutional layers extract local features, reducing the grid combines information from a wider region, and the final part chooses a category. This family's original task involved small images of handwritten characters. For our catalog, it provides a useful small teaching construction: simple silhouettes can reveal the whole training path. Distinguishing small silhouettes does not establish recognition of items in complex photographs.
 
-Color photographs of varied objects require learning more features and combining them more deeply. **AlexNet** alternates convolutions, ReLU and spatial-size reduction, followed by fully connected layers that combine the features into an answer. ReLU retains positive values and zeroes negative ones; dropout in the final part temporarily disables some activations during training. The network should therefore avoid building its entire answer on one conveniently memorized combination. These are concrete operations, not properties established merely by the name AlexNet.
+Color photographs of varied objects require learning more features and combining them more deeply. **AlexNet** alternates convolutions, ReLU and spatial-size reduction, followed by fully connected layers that combine the features into an answer. ReLU retains positive values and zeroes negative ones; dropout in the final part temporarily disables some activations during training. This encourages the network to distribute useful information across combinations of features. These operations define how AlexNet processes its features.
 
-**VGG** makes the construction more uniform: repeat small 3 × 3 convolutions, then reduce the grid. Two such layers with stride 1 let one output value depend on a 5 × 5 region of the original image. Nonlinearity between the layers means this is not simply one large linear convolution. With C input and output channels, one 5 × 5 convolution requires 25C² weights and two 3 × 3 convolutions require 18C², excluding biases. Intermediate maps also consume memory. For the catalog, this builds features progressively from edges to clothing parts, but model size and latency still need measurement.
+**VGG** makes the construction more uniform: repeat small 3 × 3 convolutions, then reduce the grid. Two such layers with stride 1 let one output value depend on a 5 × 5 region of the original image. The nonlinearity between the layers expands the relationships they can express. With C input and output channels, one 5 × 5 convolution requires 25C² weights and two 3 × 3 convolutions require 18C², excluding biases. Intermediate maps also consume memory. For the catalog, this builds features progressively from edges to clothing parts; model size and latency are measured on the chosen setup.
 
 Adding layers alone does not guarantee better recognition. In **ResNet**, a block learns a correction to existing features. If the block input is x and its transformation is F(x), the result is **x + F(x)**. The direct path preserves the earlier representation; the second path can refine it. Backpropagation also has a direct path for the derivative. This helps train deep networks, but cannot eliminate poor data or an unsuitable learning step.
 
@@ -407,7 +532,7 @@ This checks a residual block's operation. Its correction was supplied for the ca
 
 Return to **Xception**, for which we prepared 299 × 299 input. In an ordinary convolution, each output channel combines neighboring positions and all input channels at once. A **depthwise separable convolution** splits this into two steps: a separate spatial filter processes each channel, then a 1 × 1 convolution mixes channels at each position. Xception connects such transformations using residual connections as well.
 
-For a teaching layer with three input channels, eight output channels and a 3 × 3 kernel, ordinary convolution has 3 × 3 × 3 × 8 = **216 weights**. The separated version, with one spatial filter per channel, has 3 × 3 × 3 + 3 × 8 = **51 weights**. This compares particular operations without biases; it does not promise that the whole Xception model is always faster than every other model.
+For a teaching layer with three input channels, eight output channels and a 3 × 3 kernel, ordinary convolution has 3 × 3 × 3 × 8 = **216 weights**. The separated version, with one spatial filter per channel, has 3 × 3 × 3 + 3 × 8 = **51 weights**. This compares particular operations without biases. The speed of complete models is measured separately on the selected device.
 
 ```csharp
 int kernel = 3, inputs = 3, outputs = 8;
@@ -477,7 +602,7 @@ When candidate search itself becomes slow, **Faster R-CNN** gives that work to a
 
 If an employee points a camera at a table and wants to see products immediately, delay is especially noticeable. **YOLO** predicts locations and categories directly from shared features, without a separate stage that classifies proposed regions. In its first version, the image is conceptually divided into a grid. A cell is responsible for an object whose center falls inside it. For each cell, the model predicts several boxes, confidence scores and categories. The design fixes the number of boxes per cell; the model does not choose an arbitrary number of outputs.
 
-A YOLO box may extend far beyond its responsible cell: the cell defines responsibility, not the object's boundaries. Weak and duplicate predictions are removed afterward. Two small items very close together can cause difficulties for the first version's coarse grid. Later versions changed the design, so always check output format, input preparation and limitations for the particular model. The name YOLO does not define one universal array format.
+A YOLO cell defines responsibility for a prediction. The predicted box defines the object's boundaries and may extend far beyond that cell. Weak and duplicate predictions are removed afterward. Two small items very close together can cause difficulties for the first version's coarse grid. Later versions changed the design, so check output format, input preparation and limitations for the particular model. Each version has its own output contract.
 
 All four approaches help produce separate listings from a shared photograph. Their differences answer concrete questions: where candidates come from, how often features are computed, how positions are refined and how long processing takes. An architecture's name alone cannot tell us which approach works best on this shop's photographs. We need the same evaluation photographs and timing on the chosen device.
 
@@ -503,7 +628,7 @@ Console.WriteLine(IoU(new double[] { 0, 0, 10, 10 },
                      new double[] { 2, 0, 12, 10 })); // 0.666...
 ```
 
-**Non-maximum suppression**, or NMS, keeps the highest-scoring box and removes overly similar candidates of the same category, then repeats with the remaining boxes. With an IoU threshold of `0.5` and scores `0.9` and `0.8` for these two boxes, the first remains. However, two genuinely different overlapping products can also have a high IoU. The threshold is therefore a setting to evaluate, not proof that a second item does not exist.
+**Non-maximum suppression**, or NMS, keeps the highest-scoring box and removes overly similar candidates of the same category, then repeats with the remaining boxes. With an IoU threshold of `0.5` and scores `0.9` and `0.8` for these two boxes, the first remains. Two different overlapping products can also have a high IoU. Choose the threshold using evaluation photographs that include such overlapping items.
 
 Evaluate a detector against human-annotated boxes in held-out photographs. A prediction counts as a found item only if its category is correct and its box overlaps sufficiently under a rule chosen in advance. Two predictions cannot both receive credit for the same annotated item: a duplicate counts as an extra answer. Suppose there are ten items and the model returns eight predictions, seven correct. Detection precision is `7/8`, while recall is `7/10`. The first quantity relates to unnecessary work for the employee; the second relates to missed products. Comparisons across score thresholds use a precision–recall curve and its summary measure, AP. Mean average precision, mAP, averages AP over categories and, in some protocols, several IoU thresholds.
 
@@ -562,7 +687,7 @@ To preserve an accurate boundary, extracting a region must not shift its feature
 
 ### Check that the sleeves have not disappeared
 
-Suppose the correct mask contains 100 item pixels. The model retains 90 pixels, of which 80 genuinely belong to the item. It has erased 20 required pixels and retained 10 background pixels. Mask IoU is `80/(100+90−80) ≈ 0.727`. Another common measure, **Dice**, doubles the overlapping area and divides by the sum of the two areas: `2×80/(100+90) ≈ 0.842`. Both measures require counting pixels, not bounding-box areas.
+Suppose the correct mask contains 100 item pixels. The model retains 90 pixels, of which 80 genuinely belong to the item. It has erased 20 required pixels and retained 10 background pixels. Mask IoU is `80/(100+90−80) ≈ 0.727`. Another common measure, **Dice**, doubles the overlapping area and divides by the sum of the two areas: `2×80/(100+90) ≈ 0.842`. Both measures are calculated from the mask pixels.
 
 One average score does not show where an error occurred. A thin bag strap may occupy few pixels, yet losing it can make the listing unusable. Overlay the mask on the original photograph and check sleeves, handles and edges separately. If measuring boundary quality, define the tolerated pixel distance in advance. After resizing photographs, the same numerical distance has a different meaning.
 
@@ -577,7 +702,7 @@ No. The combined-region score answers whether clothing was separated from the ta
 
 We now understand the whole job for a shared photograph: features help find individual items, corrections refine boxes, masks select outlines, and evaluation exposes omissions and damaged edges. A different task arises when the shop has no suitable image at all: it must be created.
 
-## Third university year: how can a model learn to create an image?
+## In more detail: how a generator learns
 
 ### From random numbers to a drawing
 
@@ -622,7 +747,7 @@ This joint training of two models is called a **generative adversarial network**
 
 A prepared generator receives one set of numbers and produces an apple drawing. It then receives another set and produces a different apple. Its parameters remain unchanged. Did it learn anything between the two drawings?
 
-**Explanation.** The input changed, while the learned computation remained the same. These are two uses of one model. A new image does not itself imply new training. After training, the generator can produce these drawings on its own: the discriminator helped it learn, but need not participate in every subsequent image creation.
+**Explanation.** The input changed, while the learned computation remained the same. These are two uses of one model. Both images were produced with the same set of learned parameters. After training, the generator can produce these drawings on its own. The discriminator helped it learn; the trained generator carries out the image-creation step.
 
 </details>
 
@@ -694,7 +819,7 @@ In our example, a blue bag with long handles might look beautiful but fail the r
 
 **Explain the choice.** An outline specifies the arrangement of details; text describes attributes in words; unpaired collections specify styles without exact correspondence between individual examples. Pix2pix, CycleGAN and StackGAN therefore require different data and different checks. Sharing the word GAN does not make them interchangeable.
 
-## Fourth university year: how do we know the system helps with real work?
+## Evaluate the system's usefulness in practice
 
 Return to the shop. The model handled its training photographs well. Now we need to evaluate new products. If the evaluation set contains almost identical photographs of the same items, performance may look better than it will on a truly unfamiliar collection.
 
@@ -708,7 +833,7 @@ Time matters too. Preparing the catalog overnight may allow slow processing. Whe
 
 ### Calculate performance and find a trap
 
-If categories are correct for 18 of 20 new photographs, the proportion of correct answers is **18 / 20 = 0.9**, or 90%. This is the result of that evaluation, not a guarantee for future photographs.
+If categories are correct for 18 of 20 new photographs, the proportion of correct answers is **18 / 20 = 0.9**, or 90%. This is the result on the selected twenty photographs. Measure accuracy again on the next evaluation sample.
 
 Consider another invented set: 90 T-shirts and 10 dresses. An “always T-shirt” program also achieves 90%, although it recognizes no dresses. Examine which actual categories were confused with which predicted categories, and check every required class. A table of these combinations is called a **confusion matrix**.
 
@@ -762,9 +887,9 @@ If values inside a deep network have inconvenient scales, **batch normalization*
 
 Before training, weights know nothing about T-shirts, but their initial scale already affects signal flow. Identical zero weights in hidden neurons can make them do identical work; excessive random weights can inflate values. **Xavier, or Glorot, initialization** chooses scale using the layer's input and output counts. A common normal-distribution version has variance 2 / (fan_in + fan_out). **He initialization** for ReLU uses variance 2 / fan_in. Here fan_in counts the input values contributing to one output; convolution includes filter area and input channels.
 
-With 100 inputs and 100 outputs, Xavier gives variance 0.01 and standard deviation 0.1; He gives variance 0.02 and standard deviation approximately 0.1414. These describe the scale of random sampling, not identical weights all equal to 0.1. Appropriate initialization helps training begin; it does not provide ready-made clothing features.
+With 100 inputs and 100 outputs, Xavier gives variance 0.01 and standard deviation 0.1; He gives variance 0.02 and standard deviation approximately 0.1414. These describe the distributions from which different initial weight values are sampled. Appropriate initialization helps training begin; clothing features develop through learning from examples.
 
-We already have the loss gradient, showing local sensitivity to a parameter. An **optimizer** determines how this signal produces the next parameter value. Every method below serves the same job: training the catalog classifier. They change the training update, not the meaning of the model's answer.
+We already have the loss gradient, showing local sensitivity to a parameter. An **optimizer** determines how this signal produces the next parameter value. Every method below serves the same job: training the catalog classifier. They set the magnitude and direction of parameter updates while preserving the selected classification task.
 
 With **SGD**, choose a random example or small batch, calculate its gradient g, and update w ← w − ηg. A batch approximates the direction for the full dataset, so updates may fluctuate. The learning rate η sets their overall scale.
 
@@ -778,7 +903,7 @@ Different parameters can have substantially different gradient scales. **AdaGrad
 
 ### Trace different updates in a small program
 
-To see optimizer differences without a large photograph collection, return to our familiar example: input 2, target 4, model output 2w and loss ½(2w − 4)². Its gradient is 2(2w − 4). This task checks weight updates; it does not measure photograph-recognition performance.
+To see optimizer differences without a large photograph collection, return to our familiar example: input 2, target 4, model output 2w and loss ½(2w − 4)². Its gradient is 2(2w − 4). This task shows how a weight update is calculated. Recognition performance is assessed in a separate evaluation on photographs.
 
 The following function maintains its own accumulators for one parameter. Run each method with fresh zero accumulators and initial weight 1. AdaDelta here uses the original ratio of scales without an additional η multiplier; this explicitly sets the scale differently.
 
@@ -847,7 +972,7 @@ If loss oscillates, one option to test is reducing η. If training slows near a 
 
 For the first run, use 8×8 images. A bright horizontal or vertical rectangle lies against a dark background, with slightly varying brightness at every pixel. These synthetic images make it quick to check whether parameters actually learned a relationship between inputs and answers.
 
-A small convolutional network receives 64 brightness values, computes two maps using 3×3 filters, passes them through ReLU and produces a category score. Training changes both the nine values in each filter and the final layer's weights. On 200 new noisy images in the recorded source run, accuracy rose from 0.49 to 0.99. This is a result for rectangles, not clothing photographs.
+A small convolutional network receives 64 brightness values, computes two maps using 3×3 filters, passes them through ReLU and produces a category score. Training changes both the nine values in each filter and the final layer's weights. On 200 new noisy images in the recorded source run, accuracy rose from 0.49 to 0.99. These measurements were obtained on synthetic rectangles.
 
 A different small network learns the box. Its target contains four coordinates divided by 8. During evaluation, it receives only the image. Annotated coordinates are used after prediction to measure box overlap. Mean IoU was 0.658: boxes locate the shape but do not yet match it precisely. Each image contains one shape. This output is insufficient for a photograph with two products.
 
@@ -876,7 +1001,7 @@ The model computed the red box; its per-pixel predictions produced the middle im
 
 ![Four actual outputs of the small GAN after 18000 steps](examples/trainable/verified/gan.svg)
 
-The GAN produced similar blotchy shapes rather than good rectangles. The small difference between two outputs and the visual result warrant investigating unsuccessful training. Successful program execution does not mean successful generation. Neither the discriminator's score nor the step count replaces inspecting drawings.
+The GAN produced similar blotchy shapes. The small difference between two outputs and their visual appearance warrant investigating unsuccessful training. To evaluate generation, examine the resulting drawings, their shapes and their diversity.
 
 <details>
 <summary>Complete C# example with training, prediction and evaluation</summary>
@@ -1130,7 +1255,7 @@ The classifier genuinely trains convolutional filters. The box regressor handles
 
 ## Check the entire product-catalog workflow
 
-Imagine a new collection arriving at the shop tomorrow. A folder contains photographs of individual items, shared photographs of several products and a designer's drawings. We need separate listings with correct categories and clean white backgrounds; drawings will support discussion of future designs. Examine decisions one at a time: success in the first action does not establish success in the others.
+Imagine a new collection arriving at the shop tomorrow. A folder contains photographs of individual items, shared photographs of several products and a designer's drawings. We need separate listings with correct categories and clean white backgrounds; drawings will support discussion of future designs. Examine the decisions one at a time and check the result of each action.
 
 **1. The model correctly names a T-shirt. Can we immediately crop it from a shared photograph?** Consider what information is missing. A category answer describes an image or detected region; it does not specify the item's position. Cropping needs a predicted rectangle. Even an exact rectangle retains background between sleeve and body, requiring a mask to replace it.
 

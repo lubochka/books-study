@@ -39,7 +39,7 @@ Review the English explanation, activities and rendered assets. For newly implem
 
 ## Current state
 
-The [English lesson and continuation package](../../examples/first-lesson/README.md) are published. The package includes the expanded lesson, four teaching SVGs, a real C#/.NET training lab, two saved-output SVGs, unchanged numerical result files, the preparation plan, continuation prompt, references and review. The source lab was built and run; its execution is preserved without a publication rerun. Full named-architecture coverage, real-image validation and successful GAN generation remain open.
+The [English lesson and continuation package](../../examples/first-lesson/README.md) are published. The package includes the expanded lesson, five teaching SVGs, a real C#/.NET training lab, two saved-output SVGs, unchanged numerical result files, the preparation plan, continuation prompt, references and review. The source lab was built and run; its execution is preserved without a publication rerun. Full named-architecture coverage, real-image validation and successful GAN generation remain open.
 
 ## Preserve the current curriculum and continuity decisions
 

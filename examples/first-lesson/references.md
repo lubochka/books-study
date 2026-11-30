@@ -14,7 +14,7 @@ The O'Reilly online identifier, 9781492041405, differs from the print identifier
 
 ## What this public package contains
 
-The lesson is an English translation of the owner's supplied original learning material. The four teaching SVGs and two saved-result SVGs are English adaptations of the owner's supplied figures. They are not scans or reproductions of book figures. The latter two show actual recorded lab outputs, including the unsuccessful GAN outputs.
+The lesson is an English translation of the owner's supplied original learning material. The five teaching SVGs and two saved-result SVGs are English adaptations of the owner's supplied figures. They are not scans or reproductions of book figures. The latter two show actual recorded lab outputs, including the unsuccessful GAN outputs.
 
 The continuation plan translates the supplied architecture revision and reconciles its older stage numbering with the current public migration plan. The continuation prompt is prepared for this public package and uses local instructions.
 
@@ -26,7 +26,7 @@ These content identifiers record the inspected inputs for maintainers. The publi
 
 | Input | Inspected Git blob |
 | --- | --- |
-| Original image lesson | `2c60a62b8d667d41466ebd38c3e82fd609d62747` |
+| Original image lesson | `abdfa83e2304327cb5af1ad51a40368f0e306195` |
 | Original continuation architecture plan | `5e866d3d3ffe544503613dc94f692afdc6f34ce5` |
 | Three image answers illustration | `dd4cad6081cda5cc4594e28c8857817f109909ae` |
 | Pixels and values illustration | `a923b4cd77b1769687eb9b8857426871aaf8fa6d` |
@@ -52,3 +52,9 @@ The inspected source revision is `aa354b10dc472750a278dfddf1d351db09b15006`. Its
 | `verified/prediction.json` | `81a4a2fe441a4981716b720c68fd09cf531021e6` | Copied without byte changes. |
 
 The three numerical JSON files retain their source Git blob hashes. Program changes are limited to comments and text messages/labels; executable structure was compared with the source. Captured SVG geometry and pixel values are preserved. Source-run provenance is retained; no new execution is claimed.
+
+## Mathematical opening and communication correction
+
+The additional source correction is `ee9c814b4834273a744c8944b76f2551dc8753f6`. The inspected lesson blob is `abdfa83e2304327cb5af1ad51a40368f0e306195`; the new pixel-to-table illustration blob is `c6dc6e38c2d5f4550b61255009068d33f56a151e`; the updated source review blob is `31909cc022eb50fcca7758f6f34fdc5c67dcc118`. The source references blob is `1bb6571d58e596c4b4f1618c78a408244bb60962`.
+
+This correction supplies the early mathematical explanations, affirmative concept introductions and two additional embedded C# examples. The local communication rule is a project editorial requirement; it is not presented as evidence of learning gains. The English illustration was rendered and inspected. Execution of the new snippets is attributed to the source review, with the available evidence described in [EXECUTION.md](EXECUTION.md). The earlier lab revision and its numerical results remain unchanged.
