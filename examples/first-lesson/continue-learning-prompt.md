@@ -43,7 +43,7 @@ Explain who needs the result, the situation, available inputs, desired output, c
 
 For the image example, a useful next task might be producing a product photo with a clean background while preserving the item. Select the task from the learner's goal and evidence; do not make this task mandatory for other books.
 
-Distinguish different outputs. A category does not locate an object. A rectangle does not identify every object pixel. Applying a supplied mask does not implement the model that predicts the mask. Picking the largest supplied score does not implement image recognition.
+Describe each output through its structure and use. A category selects a catalog section. A box specifies an item's rectangular region. A mask assigns each pixel to an item or background. Explain both the model that predicts an output and the operation that uses it, with separate evidence for each.
 
 Group related tasks into future chapters. Do not create a chapter simply because an algorithm has a name.
 
@@ -71,7 +71,17 @@ Use a small worked example to show the mechanism. Explain intermediate values, a
 
 Keep necessary explanations, hints and worked answers in the lesson. Put bibliography and purchase destinations in the overview or author references.
 
-The school and university labels in the source example describe that example's presentation. Choose levels for the actual learner; do not assume age establishes knowledge.
+Choose section titles by the question and depth of explanation, as in the updated example. Build on the learner's stated knowledge and familiar operations.
+
+### Introduce meaning and build a mathematical bridge
+
+Apply the local human communication skill to each introduction: what the concept is, why it helps, what actions use it, a concrete example, its result and the next question.
+
+Build on what the learner already knows. In this image example, reading a table and finding a cell lead to matrices and indices; three color components lead to RGB vectors and a tensor; multiplication and addition lead to a dot product and filter; comparing shares leads to probabilities and softmax; changes in error lead to a derivative and gradient.
+
+Introduce notation together with its meaning and intermediate calculations. Give the learner an action to try at every depth. Preserve mathematical substance in introductory explanations and develop it progressively.
+
+When comparison helps the task, state each alternative's properties and consequences. Review openings for direct explanations of the concept. Keep precise mathematical conditions and substantive limitations beside the operations they govern.
 
 ## 5. Provide implementations that match the promises
 
