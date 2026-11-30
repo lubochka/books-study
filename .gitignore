@@ -1,0 +1,39 @@
+# Private source material and working copies
+/private/
+/local-sources.json
+/local-sources.*.json
+!/templates/local-sources.example.json
+**/.env
+**/.env.*
+**/credentials.*
+**/secrets.*
+**/*.pem
+**/*.key
+
+# Source books, scans and extraction products
+*.pdf
+*.epub
+*.mobi
+*.azw
+*.azw3
+*.djvu
+*.djv
+*.cbz
+*.cbr
+*.zip
+*.7z
+*.rar
+**/ocr/
+**/extracts/
+**/extracted-text/
+**/book-scans/
+**/source-books/
+
+# Generated build and cache files
+**/bin/
+**/obj/
+**/node_modules/
+**/__pycache__/
+**/.venv/
+.DS_Store
+Thumbs.db
