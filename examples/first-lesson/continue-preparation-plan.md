@@ -20,34 +20,45 @@ Unless the reader chooses a different goal, use the continuation prompt to addre
 
 | Task to complete | Existing foundation | Required continuation |
 | --- | --- | --- |
-| Choose product categories from photographs | CNN mechanism, architecture explanations and a trained small CNN. | Separate verified paths for LeNet, AlexNet, VGG, ResNet, Xception and transfer learning, with real-image preprocessing and evaluation. |
+| Choose product categories from photographs | CNN mechanism, worked LeNet-like/AlexNet-like teaching variants, other architecture explanations and a trained small CNN. | Separate verified paths for LeNet, AlexNet, VGG, ResNet, Xception and transfer learning, with real-image preprocessing and evaluation. |
 | Locate products in a shared photograph | Learned box-head explanation, IoU/NMS and a regressor for one synthetic shape. | R-CNN, Fast R-CNN, Faster R-CNN and YOLO paths; multiple objects, annotation, misses, duplicates and task-appropriate evaluation. |
 | Preserve clothing contours and separate instances | Mask prediction, U-Net and instance-segmentation explanations; a simple trained pixel classifier. | U-Net and instance segmentation on appropriate photographs, with boundary checks and separate masks for separate items. |
-| Understand parts and pose | Capsule vectors and agreement explained with a small operation. | Routing, capsule-network training and a controlled pose/rotation experiment. |
-| Generate or transform an image | GAN mechanism, failed toy GAN and a supervised conditional generator. | Useful generation; full pix2pix, CycleGAN and StackGAN paths using their own data and conditioning contracts. |
+| Understand parts and pose | Capsule vectors and one complete numerical routing cycle, with a changed-proposal exercise. | Complete routing code, capsule-network training and a controlled pose/rotation experiment. |
+| Generate or transform an image | GAN mechanism, worked StackGAN condition/KL calculations, failed toy GAN and a supervised conditional generator. | Useful generation; full pix2pix, CycleGAN and StackGAN paths using their own data and conditioning contracts. |
 | Improve an observed error or resource limitation | Explanations and small calculations for augmentation, regularization, normalization, initialization and optimization. | Controlled comparisons on the same original task, with baseline, held-out data, benefits, tradeoffs and retained requirements. |
 
 Do not substitute one generic model for every architecture in a row. Keep each assigned method's disposition and levels visible. A successful full-project build does not establish that every standalone instructional snippet compiles.
 
 The imported source execution and a fresh execution in a reader's environment are different evidence records. Do not retrain merely to republish existing results. When the next task actually changes an implementation, verify the affected behavior and record its new outputs.
 
-## Explanatory work identified by the latest validation
+## Current explanatory coverage and next commits
 
-Read the [detailed explanation validation](explanation-validation.md) alongside the coverage review. Both explanatory depth and method-specific implementation remain acceptance requirements. Use the local [lesson-validation skill](../../.agents/skills/books-study-validate-lesson/SKILL.md), [child-learning guidance](../../.agents/skills/books-study-child-learning/SKILL.md) and [learning-evidence notes](../../docs/skills/learning-evidence.md).
+Read the [newest explanation validation](explanation-validation.md) and its [current remaining tasks](explanation-validation.md#current-remaining-tasks). The preceding audit is preserved as history. Use the local [lesson-validation skill](../../.agents/skills/books-study-validate-lesson/SKILL.md), [child-learning guidance](../../.agents/skills/books-study-child-learning/SKILL.md) and [learning-evidence notes](../../docs/skills/learning-evidence.md).
 
-The following are planned continuation commits, not completed work. Select a bounded task from them; keep the other requirements visible.
+### Work now present in the lesson
+
+| Earlier work item | Result now available | Remaining boundary |
+| --- | --- | --- |
+| Trace classification architectures through a worked input | Full shape paths and selected parameter counts for LeNet-like and AlexNet-like teaching constructions, with changed-input questions. | These specified modifications do not establish every original architecture or a separate executed model. |
+| Explain one capsule routing cycle | Proposals, softmax coefficients, sums, squash, agreement updates and the beginning of the next cycle; an independent changed proposal. | Complete routing code, learned capsule behavior and task evaluation remain required. |
+| Explain how a text condition guides generation | Mean, standard deviation, sampled condition, two-stage role and simple KL calculations. | Full StackGAN implementation, training and generated-image checks remain required. |
+| Compare adaptive optimizer histories | Three shared teaching gradients, accumulated values, update tables and a changed-sign exercise. | The chosen histories/settings are manual examples; training comparisons need their own runs. |
+| Explain training improvements through concrete operations | Annotation reflection, L1/L2, dropout means, normalization, initial scales and epoch decisions. | Their benefit on the catalog task has not been measured. |
+
+### Planned continuation commits
+
+Each row below is future work with its own acceptance evidence. Choose a bounded step without removing the other obligations.
 
 | Planned commit | Real task and required work | Acceptance evidence |
 | --- | --- | --- |
-| Trace classification architectures through a worked input | Categorize a product: show LeNet and AlexNet layer actions and changing shapes on consistent, explicitly educational inputs. | Intermediate values or shapes, reasons for the operations, meaningful architectural differences and a changed case. |
-| Explain one capsule routing cycle | Understand how parts support recognizing a whole: calculate proposals, routing weights, sums and agreement updates. | Every intermediate quantity and its task meaning, followed by an independent variation. |
-| Explain how a text condition guides generation | Create a design from a description: verify the StackGAN condition formula and develop mean, spread and sampled deviation. | Inspected primary support, a small calculation and a clear connection to both generation stages. |
-| Compare adaptive optimizer histories | Improve a training update: use the same gradient sequence for AdaGrad, RMSProp, AdaDelta and Adam. | Several steps, accumulated quantities, method differences and a changed sequence; broader superiority is not inferred from one case. |
-| Check each proposed training improvement | Address an observed catalog error or resource limit through a specific mechanism. | Baseline problem, worked mechanism, fair comparison, benefit, tradeoffs and retained task requirements. |
-| Align explanations, practice and code depths | Help the learner follow each method from familiar actions to application; clarify what repeated explanations add. | A method-by-depth map with prerequisites, mechanism, worked result, independent case and corresponding code evidence. |
-| Complete the assigned architecture paths | Produce the required classification, detection, segmentation or generation result on suitable photographs. | Separate implementation evidence for each assigned method and level, appropriate data and actual task outcomes. |
+| Trace detectors through one consistent photograph | Locate products: develop R-CNN, Fast R-CNN, Faster R-CNN and YOLO intermediate representations and their selected output formats. | Traceable region/proposal/features/box/category steps, method differences, changed case and error checks. |
+| Explain region alignment for separate object masks | Preserve each item's contour: develop RoIAlign in its detection and instance-segmentation task. | Exact coordinate conventions, sampled/interpolated values, mask connection and a checkable changed region. |
+| Define each original architecture and its teaching variant | Recognize products with the selected architecture: specify the required original structure and the differences from the illustrated modification. | Source-supported variant contract, dimensions/operations, required depths, implementation choice and explicit remaining gaps. |
+| Implement the assigned method and code levels | Produce classification, detection, segmentation or conditional generation with the required method on appropriate data. | Complete task paths at the assigned levels, recorded runs and useful outputs, including failures. Capsule routing requires its own implementation. |
+| Compare improvements on the original task | Address a measured error or resource limitation through one justified change. | Common data/split conditions, baseline, independent evaluation, benefits, tradeoffs and retained requirements. |
+| Review continuity and independent application | Help the learner use every assigned method across the promised depths. | Prerequisite, action, worked result, changed case and corresponding code/evidence mapping; repaired transitions and exercises. |
 
-These commits use the general direction from the task to reasoning, algorithm, code and evidence. The synthetic lab retains the scope of its own data and does not close named-architecture or real-photo requirements.
+The sequence continues from real tasks through explanations, algorithms, code and observed outcomes. The synthetic lab retains the scope of its own data. Existing source-run evidence is preserved; new execution is required for new implementation claims.
 
 ## 1. The result we want to create
 

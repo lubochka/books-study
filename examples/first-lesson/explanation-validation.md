@@ -1,4 +1,85 @@
-# Validation of the image lesson: content, depth and continuity
+# Follow-up validation: from short descriptions to worked mechanisms
+
+Source review date: 30 November 2026. The lesson examined in this follow-up is source revision `7ed76875b5300a22fcd847a812db51d5d5aed3cb`, Git blob `e0be214cb0da1226db4df3c64871991f67b565d1`. Its starting version was blob `014ef3a2a8b116e39533d675166d28bf86ef5993`. The final source report is revision `8f167bcbec27b0b59e9d63b0089b7de5a351d427`, review blob `87e388f3ecfd77d8737672ac6a38d83bde4d57a3`.
+
+This section translates the new source review. The checks attributed to that review retain their original scope. Checks of the English publication are recorded separately in the [coverage review](review.md).
+
+## Current result
+
+Four substantial groups of explanations identified by the previous audit now have worked expansions: the teaching variants of LeNet and AlexNet, capsule routing, preparation of the StackGAN condition and successive updates by adaptive optimizers. Examples also develop augmentation, L1/L2, dropout, batch normalization, the initial weight scale, learning-rate scheduling and early stopping.
+
+These passages now contain actions, intermediate values and calculations. Full acceptance of the image topic across every required method and programming level remains open. Runs of particular architectures and some detailed mechanisms are still assigned work.
+
+## How the explanation depths develop
+
+The new passages build from a familiar task and known operation to a precise representation, a step-by-step calculation, a mathematical relationship and a changed case. The reader can continue to the appropriate depth. Questions and worked answers are included in the lesson. Audience age labels do not set a ceiling on the mathematical content.
+
+| Method and original task | Starting knowledge and actions | New worked calculation | Independent application | Programming scope |
+| --- | --- | --- | --- | --- |
+| LeNet-like network: recognize small silhouettes | Pixels, filters, ReLU and category selection; two convolutions, downsampling, flattening and a fully connected output. | `28 → 26 → 24 → 12`; 9,216 flattened inputs; 320 and 1,179,776 parameters in the discussed layers. | Change the input to `32 × 32` and obtain 12,544 flattened inputs. | The principal layers of the teaching variant are explained. A separate complete run is still missing. |
+| AlexNet-like network: move to color photographs | The same operations on a larger input; stride, channels, normalization and final layers. | The book's variant: `224 → 54 → 26 → 22 → 10 → 8 → 6 → 4 → 1`; the reason for rounding down. | Change the first stride from 4 to 1 and obtain spatial size 214. | Implement and evaluate the selected variant on appropriate photographs. |
+| Capsules: reconcile detected parts | Vectors, matrices, softmax and dot products; proposals, coefficients, a weighted sum, squash and agreement updates. | A complete first routing cycle and the beginning of the next: `0.5 → 0.622459`; output-vector length `0.607816`. | Replace the opposing proposal with an agreeing proposal and obtain equal coefficients. | The existing `Agreement` example retains its partial scope. Complete routing code is still missing. |
+| StackGAN: obtain variations from a description | A text vector; center, scale and deviation; the relationship between the two stages. | `(2, −1) + (0.5, 0.2) ⊙ (1, −1) = (2.5, −1.2)`; the meaning of KL and the simple values 0 and 0.5. | Halve the scales and explain the result. | The full generator and its training were not run. |
+| AdaGrad: account for the accumulated scale of gradients | A derivative and a weight update. | Squared-gradient sums 4, 8 and 12; three updates. | Change the sign of the third gradient. | The formulas agree with the existing C# explanation; the new settings and numbers form a separate manual example. |
+| RMSProp: reduce the influence of older history | An average with decaying weights. | Accumulator values 2, 3 and 3.5; three updates. | Explain the difference from a continuously growing sum. | The same manual-example boundary applies. |
+| AdaDelta: relate gradient and update scales | Two accumulators and the order in which they are used. | Three changes: `−0.141069`, `−0.162825`, `+0.179366`. | Trace the effect of a sign change on squared quantities. | The same manual-example boundary applies. |
+| Adam: retain direction and scale | Averages of `g` and `g²`; correction for zero initialization. | `m`: 1, 1.5, −0.25; correction using `1 − 0.5ᵗ`; third update `+0.014215`. | With third gradient `g = +2`, obtain a different `m` and update `−0.099502`. | The same manual-example boundary applies. |
+
+The gradient sequence `2, 2, −2` is supplied to compare update rules. During actual training, the methods reach different weights and can consequently receive different gradients. The teaching memory coefficients of 0.5 and epsilon of 0.01 are explicitly distinguished from the earlier code settings.
+
+## Added examples of training improvements
+
+| Improvement | Concrete example and criterion |
+| --- | --- |
+| Augmentation | Reflecting an image of width 10 moves `x = 2` to 7. The annotation must move to the corresponding cell. Whether the transformation is suitable depends on the required answer. |
+| L1/L2 | Shared starting values produce new weights 2.015 and 2.01. For a small weight of 0.2 and a zero task-loss gradient, they produce 0.195 and 0.199. The example specifies an ordinary gradient update. |
+| Dropout | Four equally likely masks for two activations preserve the mean `(2, 4)`. The two meanings of a mask are distinguished through their operations. |
+| Batch normalization | Values `(2, 4)` give mean 3 and variance 1. With `γ = 2` and `β = 1`, the result is approximately `(−1, 3)`. The following learned transformation is explained. |
+| Xavier/He | Increasing the number of inputs from 100 to 400 changes the standard deviations. The new example gives 0.06325 and 0.07071. |
+| Learning-rate schedule | Under the stated rule, the step size changes from 0.1 to 0.05 after the fourth epoch. Its subsequent effect requires an observed experiment. |
+| Early stopping | A log of five hypothetical epochs, with patience of two epochs, stops after the fifth and selects the third epoch's weights. A changed score of 0.51 resets the wait. |
+
+These calculations explain what the operations do. They do not measure an improvement in recognition quality. Each method still requires comparable runs against the baseline within the same task.
+
+## Architecture versions and continuity
+
+The distinction between historical architectures and the book's teaching modifications is explicit. The lesson identifies the LeNet-like and AlexNet-like variants being traced. Their three-category output is the author's adaptation to the catalog task. The complete original LeNet-5 or AlexNet is not claimed to have been explained or verified through a modified network's dimensions.
+
+The new material appears where the preceding task needs it: color photographs extend the silhouette example; VGG addresses the combination of small filters; routing develops the already introduced agreement between vectors; three optimizer steps continue the weight-update explanation; and the epoch log explains a decision made after those updates.
+
+The analogies identify their correspondences: item parts map to vectors and proposals; a center and neighborhood on a map help introduce the mean and spread of a condition; memory refers to a particular accumulator. Vector components are not assigned literal coordinates or object properties without evidence from training.
+
+## Checks recorded by the source review
+
+Three parallel readings prepared the architecture, capsule and optimizer material. The combined revision was read alongside neighboring paragraphs. The [author references](references.md) identify the book passages, primary papers and actual reading scope.
+
+The source reviewers calculated network dimensions, parameter counts, routing and optimizer updates with Python. Key additional values were recalculated during integration. Their structural comparison recorded:
+
+- All seven image insertions matched the preceding source version.
+- All C# blocks matched the preceding source version.
+- The source lesson contained 29 opening and 29 closing expandable-section tags.
+- The source learner text contained no ordinary external links.
+- New questions had separate expandable worked answers.
+
+The English package retains its existing public continuation footer, whose links serve navigation. Counts and comparisons for the final English file belong to the current publication check.
+
+This source pass performed no new C# execution, model training, SVG visual inspection or learner evaluation. Earlier results retain their recorded versions and scope. Translation of this report does not create a fresh run or a new reading of the books and papers.
+
+## Current remaining tasks
+
+1. Trace the detectors R-CNN, Fast R-CNN, Faster R-CNN and YOLO through concrete intermediate representations and an output format in one consistent example. Explain RoIAlign in detail within its assigned task.
+2. For each required original architecture, establish its exact structure, required explanation depth, differences from the teaching modification, implementation and checks. A new shape walkthrough covers its specified variant.
+3. Prepare and run the assigned programming levels for capsules, conditional GANs and recognition architectures on appropriate data. Preserve the results, including unsuccessful outcomes.
+4. Compare training improvements under consistent conditions and assess their value on independent data.
+5. Continue checking transitions and application exercises throughout the topic, while keeping editorial review distinct from demonstrated learner understanding.
+
+## Historical validation before this continuation
+
+The following report concerns the preceding version. Its requests for added walkthroughs, routing, condition preparation and optimizer steps should be read in light of the new tables above. Those explanations have been expanded to the specified teaching scope; their programming and broader architecture obligations remain open.
+
+---
+
+### Earlier report: content, depth and continuity
 
 Date of the source review: 30 November 2026.
 
@@ -8,7 +89,7 @@ This document translates and adapts the supplied validation report. The source r
 
 The findings below refine the earlier general assessments of explanatory coverage. Earlier execution and illustration records retain their original scope in the [coverage review](review.md) and [execution record](EXECUTION.md). Translating this report does not constitute another reading of the books or a new execution of the programs.
 
-## Scope and method of the source review
+### Scope and method of the source review
 
 Three reviewers read the explanatory prose in sequence across three areas: the opening and data; classification, detection and segmentation; and generation and training improvements. The coordinating editor read the identified passages, the surrounding text needed to assess them, and both concluding activities. The large embedded training program did not receive another complete code audit. The reviewers did not render the illustrations or rerun the models or C# programs. They recalculated selected numerical examples and formulas.
 
@@ -16,7 +97,7 @@ They compared the lesson with its source lesson plan, the C001–C019 method reg
 
 The new book check was selective. The inspected passages came from the supplied Russian editions: Grigorev, pages 282, 284 and 293; Weidman, pages 156 and 159; and Krohn, pages 71, 73, 198, 204, 218, 219, 223, 226, 228, 230, 231, 235, 236, 320, 322, 324 and 328. These are original review locators, not verified page numbers for the English editions. The reviewers read limited passages, not entire chapters or every part of these pages. They also checked the primary abstracts for [pix2pix](https://arxiv.org/abs/1611.07004), [CycleGAN](https://arxiv.org/abs/1703.10593), [StackGAN](https://arxiv.org/abs/1612.03242) and [Adam](https://arxiv.org/abs/1412.6980). The details of Xception, capsules, RoIAlign and all the optimizers did not receive a complete fresh reading of their original papers.
 
-## Coverage of tasks and algorithms
+### Coverage of tasks and algorithms
 
 “Explained” in this table describes the inspected prose. Execution and performance on photographs require their own evidence. A row covering several related ideas leaves each named method's required implementation and depth obligations visible.
 
@@ -48,7 +129,7 @@ The new book check was selective. The inspected passages came from the supplied 
 | AdaGrad, RMSProp, AdaDelta and Adam | Scale and memory. | Formulas and shared code for an initial step. | Partial. Use a sequence of gradients and explain each method's accumulated quantities. |
 | Learning-rate schedules and early stopping | Adjusting the step or choosing when to finish. | Conditions of use are described. | Add a small training sequence and a decision the learner can verify. |
 
-## Sources, teaching examples and measured results
+### Sources, teaching examples and measured results
 
 The checked book mechanisms and calculations are broadly consistent with the lesson. A selective audit leaves unexamined details open. Krohn presents several architectures as overviews; deeper additions need support from their own primary sources.
 
@@ -62,7 +143,7 @@ The source references were corrected where an older sentence had classified all 
 
 The source reviewers recalculated the following values: `0` and `160` for the first filter; `softmax(2,1,0) ≈ (0.66524, 0.24473, 0.09003)`; derivative `−4` and loss `0.72` after setting the weight to `1.4`; 268,203 Xception input values; 216 versus 51 weights; IoU `80/120`; Dice `160/190`; GAN losses `0.579818` and `1.203973`; `L1 = 0.133333`; cycle error `0.075`; and the initial optimizer step. The second-step weights for SGD, Momentum and Nesterov are respectively `1.64`, `2.0` and `1.856`.
 
-## Local problems found and corrections made
+### Local problems found and corrections made
 
 | Passage or problem | Correction |
 | --- | --- |
@@ -78,7 +159,7 @@ The source reviewers recalculated the following values: `0` and `160` for the fi
 
 The large C# blocks and program files were unchanged by these corrections. New numerical reasoning was checked arithmetically. The correction does not claim a new C# execution.
 
-## Continuity and analogies
+### Continuity and analogies
 
 Useful foundations include a mosaic or squared paper for an addressable grid; a window for a local region and shared filter; a correction for a residual block; the whole item and its boundary for U-Net's scales; and a sketch followed by refinement for StackGAN's stages. These comparisons work where the corresponding elements are connected to actual data and calculations.
 
@@ -86,7 +167,7 @@ For capsules, “parts propose the position of the whole” provides a starting 
 
 The prose returns several times to pixels, parameters and loss. One transition was repaired. Further editing should organize these returns around the new depth being added while preserving the exercises. The overall route from catalog work to sketches and restoration can be followed.
 
-## Specific next tasks for completing explanatory coverage
+### Specific next tasks for completing explanatory coverage
 
 1. For LeNet and AlexNet, trace one consistent input through the important layers, showing array shapes and the purpose of each operation.
 2. For capsules, work through one cycle of proposals, weights, summation and agreement updates with small, explicitly educational numbers.
@@ -96,7 +177,7 @@ The prose returns several times to pixels, parameters and loss. One transition w
 6. Align repeated explanations with the depth map and expand short overviews to the promised level. A method name identifies a topic; coverage requires its actual explanation.
 7. Complete the remaining implementations of particular architectures and checks on photographs. The separate synthetic lab retains the evidential scope of its own task and data.
 
-## Teaching guidance carried into the public workflow
+### Teaching guidance carried into the public workflow
 
 The source review added MIT Teaching + Learning Lab material on worked examples, the available abstract of *Teaching by Analogy: From Theory to Practice*, selected points from *How People Learn II*, and a renewed check of the official IES/WWC practice guide. The public [learning-evidence notes](../../docs/skills/learning-evidence.md) retain the sources and the limits of what was read.
 

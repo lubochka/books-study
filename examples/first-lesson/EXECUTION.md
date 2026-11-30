@@ -31,7 +31,7 @@ Read the [lab instructions](examples/trainable/README.md), [program](examples/tr
 
 The recorded [metrics](examples/trainable/verified/metrics.json), [input and predictions](examples/trainable/verified/prediction.json), and [GAN outputs](examples/trainable/verified/gan.json) were copied without byte changes. See the [coverage review](review.md) for task-by-task limits.
 
-The expanded English lesson preserves 60 source headings, 23 expandable sections and 16 C# blocks. The full embedded program matches the standalone file. Two result figures were rendered and visually inspected during the earlier lab publication. The separate instructional snippets are not all certified by the lab's source build.
+The expanded English lesson contains 72 headings, including its public continuation heading, 29 expandable sections and 16 C# blocks. The full embedded program matches the standalone file. Two result figures were rendered and visually inspected during the earlier lab publication. The separate instructional snippets are not all certified by the lab's source build.
 
 ## Two new mathematical examples
 
@@ -48,3 +48,5 @@ The [detailed explanation validation](explanation-validation.md), based on sourc
 Source lesson revision `7ed76875b5300a22fcd847a812db51d5d5aed3cb` and review revision `8f167bcbec27b0b59e9d63b0089b7de5a351d427` add worked layer dimensions, capsule routing, StackGAN conditioning, adaptive-optimizer histories and training-improvement calculations. These are explanatory and numerical additions. The source review reports recalculation with Python and preservation of the existing C# blocks and seven image insertions.
 
 The supplied continuation contains no new C# execution, model training, real-photo evaluation, visual inspection of SVGs or learner study. The manual optimizer history uses explicitly chosen gradients and coefficients; it is a separate calculation from the earlier C# demonstration and from an observed training trajectory. Existing lab measurements keep their original versions and conditions.
+
+The English transfer preserves all sixteen C# blocks, all seven image insertions and the existing lab files. Its new arithmetic was checked directly, with no compilation or training rerun. See the [current remaining tasks](explanation-validation.md#current-remaining-tasks) for detector walkthroughs, exact architecture requirements and the outstanding programming levels.

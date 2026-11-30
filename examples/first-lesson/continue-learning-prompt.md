@@ -35,7 +35,7 @@ Read [review.md](review.md), the [detailed explanation validation](explanation-v
 
 Distinguish the lab's small CNN, single-box regressor, pixel classifier, supervised conditional generator and GAN from the named full architectures. The GAN ran but its generation quality was unsatisfactory. The high synthetic mask and generation scores do not establish performance on real photographs.
 
-Explanatory coverage also remains uneven: complete layer walkthroughs, capsule routing, StackGAN condition preparation and multi-step adaptive-optimizer examples are tracked in the detailed validation. Choose an explanation gap or an implementation gap explicitly, and preserve all other obligations.
+The lesson now includes layer walkthroughs for specified teaching variants, a small routing cycle, StackGAN condition sampling and multi-step adaptive-optimizer examples. Read the newest section of the detailed validation before selecting work. Current gaps include consistent detector walkthroughs, RoIAlign, exact original-architecture scope and implementations. Preserve the distinction between a worked teaching construction and a verified full original method.
 
 Default continuation is one open image-topic requirement: identify its real task, required method, explanation depths, code levels, appropriate data and acceptance checks. Keep every other assigned method in the coverage record. A successful toy model must not silently close LeNet, ResNet, YOLO, U-Net or any other distinct architecture requirement.
 
