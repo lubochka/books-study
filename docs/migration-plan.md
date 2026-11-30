@@ -29,11 +29,29 @@ For a noncomputational subject, identify its real reasoning, evidence or procedu
 
 Use the [task-to-solution map](../templates/task-to-solution-map.md) from planning through publication.
 
+## Transfer a topic into a lesson through small substantive steps
+
+For each required task and method, the lesson brief records:
+
+- The real-world purpose, input, required output and conditions.
+- The learner's known actions and the next substantive idea.
+- The algorithm's intermediate actions and representations at each explanation depth.
+- A bridge from a familiar action to a calculation, notation and general meaning where mathematics is needed.
+- A worked example and a changed case that uses the same reasoning.
+- The corresponding code levels, integrated result and evidence for each claim.
+- The question or limitation that leads naturally to the next fragment.
+
+Introduce mechanisms from the first declared depth. Establish prerequisites from the learner profile and taught material. In a computing lesson, arithmetic, tables, coordinates and proportions can open a route to vectors, matrices, probability and derivatives. The author makes the necessary intermediate steps explicit. In another subject, choose its own familiar actions and formal representations.
+
+Start a concept with its meaning, purpose and actions. Follow with an example and a connected next question. Compare alternatives through their properties and use. Exact mathematical negation and domain conditions retain their explanatory role. Keep references in author-facing material and embed the necessary figures, calculations and worked explanations in the lesson.
+
+The review examines both substantive coverage and the continuity of reading. Each paragraph must follow from a goal, question or result already introduced; every changed object or setting receives a clear transition. A small step adds knowledge while keeping the assigned task's outcomes and conditions visible.
+
 ## How the commits work
 
 Each step adds a reusable capability and produces a reviewable result for a collection. The commit subjects below describe the planned migration sequence, not a claim that all steps are already implemented. After the workflow exists, a new collection reuses these capabilities and records its own processing stages.
 
-The repository foundation, local management skills and input/coverage templates are already available. Book-processing skills, their operating prompts and the completed example remain to be implemented. Read the [maintainer guide](maintainer-guide.md) before that work.
+The repository foundation, local management skills, input/coverage templates and first-example working files are present. The numbered sequence continues to govern the remaining book-processing skills, operating prompts and acceptance of the completed example. File presence and imported results are recorded separately from completion of those stages. Read the [maintainer guide](maintainer-guide.md) before that work.
 
 ### Commit 1 — Establish a public, self-contained workspace
 
@@ -47,7 +65,7 @@ Provide the English introduction, AGPL-3.0 license, publication rules and local 
 
 ### Commit 2 — Describe people, tasks and available books
 
-Add `books-study-intake`. Record the learner's starting knowledge, everyday contexts, desired outcomes, constraints, intended depths and available sources. Accept different numbers and types of sources; a source set need not contain a book. Add the planned project brief, real-world task register and general source catalog alongside the existing book metadata template. Keep actual file mappings private.
+Add `books-study-intake`. Record the learner's starting knowledge, familiar operations, everyday contexts, desired outcomes, constraints, intended depths and available sources. Use actual prerequisites to design the first steps; a school-age label does not establish an absence of mathematical knowledge. Accept different numbers and types of sources; a source set need not contain a book. Add the planned project brief, real-world task register and general source catalog alongside the existing book metadata template. Keep actual file mappings private.
 
 **Useful result:** a collection brief names whom the material serves and which concrete results matter. Initial task choices may be refined as sources are inspected.
 
@@ -71,7 +89,7 @@ Use this inventory to discover omitted tasks and prerequisites. Record overlaps,
 
 Add `books-study-plan-curriculum` and `prompts/plan-learning-project.md`. Provide `prompts/process-bookset.md` as a collection entry point to the same task-first instructions, without a separate planning model. Group tasks by shared purpose, decisions and prerequisites. Introduce methods when the tasks require them. Use the source inventory to check completeness without copying its order into the course.
 
-Declare explanation depths and expected understanding. For computational work, declare code complexity levels and how they correspond to the explanations. Plan where each task requirement will be explained, implemented and checked. Add the planned tabular export at `templates/task-method-level-code-map.csv` using the same meanings as the existing human-readable coverage template.
+Declare explanation depths and expected understanding. For each method, identify the concrete mechanism introduced at the first depth and the additional representations, calculations and formal ideas developed later. For computational work, declare code complexity levels and how they correspond to the explanations. Plan where each task requirement will be explained, implemented and checked. Add the planned tabular export at `templates/task-method-level-code-map.csv` using the same meanings as the existing human-readable coverage template.
 
 **Useful result:** a learning route with task-based chapters and a planned coverage map.
 
@@ -83,7 +101,7 @@ Declare explanation depths and expected understanding. For computational work, d
 
 Add `books-study-process-topic` and `prompts/process-topic.md`. Select a manageable task or tightly related group. State its input, desired result, constraints, failure cases, prerequisites and success criteria. Choose source-supported approaches and alternatives.
 
-Use the coverage template to assign each explanatory unit, algorithm and improvement a role. Specify the worked examples, code levels where applicable, practice and verification. Identify which demonstrations are partial and where the complete solution will be assembled. Preserve whether the request is to plan, write or revise.
+Use the coverage template to assign each explanatory unit, algorithm and improvement a role. Specify the worked examples, code levels where applicable, practice and verification. Include the known-operation-to-formal-idea bridge and the causal transition between adjacent fragments. Preserve the full assigned result while dividing difficult reasoning into smaller steps. Identify which demonstrations are partial and where the complete solution will be assembled. Preserve whether the request is to plan, write or revise.
 
 **Useful result:** an author can produce the lesson without guessing what completeness means.
 
@@ -93,9 +111,9 @@ Use the coverage template to assign each explanatory unit, algorithm and improve
 
 ### Commit 6 — Explain the solution at several depths
 
-Add `books-study-readable-lessons`. Begin with the real situation and a concrete task. Explain a simple approach, then develop the reasoning and formal detail required by the learner. Introduce each concept and algorithm through the problem it helps solve.
+Add `books-study-readable-lessons`. Begin with the real situation and a concrete task. Explain the approach through input, intermediate actions and output from the first substantive fragment. Develop formal detail through familiar operations, small calculations and interpreted notation. Introduce each concept and algorithm through the problem it helps solve.
 
-Write and inspect one short connected passage before expanding. Keep necessary examples, explanations and worked answers together. State the limits of analogies and simplifications. Explain improvements through a limitation the reader has already encountered.
+Write and inspect one short connected passage before expanding. Keep necessary examples, explanations and worked answers together. Explain the useful correspondence of an analogy and its domain of application. Introduce concepts through what they mean and do, following the local human-communication skill. Explain improvements through a limitation the reader has already encountered.
 
 Keep each transition connected to a goal, question or limitation of the preceding result. Keep the object and setting stable while they explain the idea; introduce a change and its purpose. A heading, story or named term cannot replace missing knowledge.
 
@@ -135,11 +153,11 @@ Choose activities that test the required understanding, decisions and constraint
 
 Add `books-study-review-publication`. Review the actual lesson, source map, code or procedures, activities and task-to-solution map. Trace every explanation, method and improvement upward to a task. Trace every task requirement downward to actual coverage at each promised level.
 
-Check missing prerequisites, unsupported claims, inaccurate simplifications and incomplete implementations. Verify output types actually used: recalculate answers, inspect reasoning, execute programs, or render and view assets. Treat a changed explanation, source or implementation as invalidating the affected earlier evidence.
+Check the learner's actual prerequisites, the introductory mechanism, mathematical bridges, causal transitions, source support and the implementation of each promised method. Read the opening as a route into the subject's formal reasoning, then verify that later depths extend the same solution. Verify output types actually used: recalculate answers, inspect reasoning, execute programs, or render and view assets. Treat a changed explanation, source or implementation as invalidating the affected earlier evidence.
 
 **Useful result:** a corrected lesson with a readable account of verified outcomes and remaining gaps.
 
-**Check:** include a counterexample where a method solves one requirement but misses another. A link or successful small demonstration cannot pass the complete task. Editorial and technical review do not prove learning gains with real students.
+**Check:** include a counterexample where a method solves one requirement but misses another; check a beginner's calculation and a deeper application of the same idea. Read consecutive paragraphs without their headings to inspect continuity. A link or successful small demonstration cannot pass the complete task. Editorial and technical review do not prove learning gains with real students.
 
 **Commit message:** `Review task coverage and correct the lesson`
 
@@ -157,11 +175,11 @@ Keep bibliographic and purchase information in the overview and author reference
 
 ### Commit 11 — Apply the method to the selected first lesson
 
-Use the [separate example brief](examples/first-example-brief.md). Translate and adapt the selected lesson into English, including captions, activities, answers and relevant code comments. Rebuild its task-to-solution map and fill the promised explanation and implementation levels.
+Use the [separate example brief](examples/first-example-brief.md). Select the current substantive source version and translate and adapt the lesson into English, including captions, activities, answers and relevant code comments. Preserve its early mathematical entry points and connected task progression. Record the source version and distinguish inherited execution records from checks performed on the adapted files. Rebuild its task-to-solution map and fill the promised explanation and implementation levels. Carry forward trained teaching implementations and their recorded successful or unsuccessful outputs with the actual experiment conditions. Track named architectures, representative real-input tasks and comparative improvements separately; each receives its own evidence and remaining work.
 
 **Useful result:** exactly one completed public example demonstrates the reusable process, with permitted assets and the requested Amazon destinations for English book editions.
 
-**Check:** review the English version itself. Earlier checks of a source lesson do not verify the adaptation. Remaining data, execution or source gaps stay visible and block the affected completion claims.
+**Check:** review the English version itself, including terminology, calculations, figures, transitions and correspondence to code. Match imported execution evidence to the implementation and data version; run the appropriate checks for changed code or execution conditions. Earlier checks of a source lesson do not verify the adaptation. Remaining data, execution or source gaps stay visible and block the affected completion claims.
 
 **Commit message:** `Publish the first worked example`
 
@@ -169,7 +187,7 @@ Use the [separate example brief](examples/first-example-brief.md). Translate and
 
 Use a small original or openly licensed sample from a different subject and collection size. Walk through intake, source mapping, task-based chapters and a lesson brief. Trace a small fragment through explanation, realization, practice and review.
 
-Include a noncomputational task, a missing-source case and a case with an unsupported task requirement. Change inputs and dependent material while leaving reusable instructions intact.
+Include a noncomputational task, a missing-source case and a case with an unsupported task requirement. For a quantitative example, trace a familiar operation into a formal idea at the first depth and show how a later depth develops it. Change inputs and dependent material while leaving reusable instructions intact.
 
 **Useful result:** a short replacement walkthrough explains how another reader supplies books and follows the process.
 
