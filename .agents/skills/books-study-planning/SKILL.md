@@ -31,6 +31,16 @@ For other subjects, use the equivalent progression through observations, evidenc
 
 Plan each transition around a question raised by the previous result. Identify the continuing object, data and goal; explain any change of setting. Require concept introductions to state purpose, structure and action, followed by an example, using [human communication](../books-study-human-communication/SKILL.md). Comparisons describe the properties and consequences of each option.
 
+## Plan evidence for each method and explanation depth
+
+For every task–method–depth combination, plan the real task, required prior knowledge, intermediate actions, a fully worked example, an explanation of its result, a changed case for independent application, and the corresponding code or other realization with evidence. Give each missing link a concrete work item. A method name or formula establishes presence; coverage requires the planned reasoning and actions.
+
+Sequence assistance: demonstrate the steps and their reasons, let the learner complete selected steps, then ask for an independent changed case and a self-explanation. For an analogy, plan the familiar situation, explicit correspondences, limits and a question that checks transfer to the real mechanism.
+
+Choose comparisons that reveal the methods' different behavior. If the first step is identical, plan subsequent steps with intermediate states. For every improvement, connect the observed problem, proposed mechanism and a fair check of benefit.
+
+Keep source-supported claims, original teaching examples and observed execution results distinct in the evidence plan. Identify the inspected edition or version, recalculate invented examples and require actual runs for execution claims. Preserve remaining gaps in both explanatory depth and implementation.
+
 ## Carry current evidence into a migration
 
 Pin the actual source version and assign each retained result its own scope: explanation, calculation, implementation, observed run and task-level performance. Preserve executed demonstrations and unsuccessful experiments with their conditions. Record inherited execution evidence as inherited; a new environment or translation receives its own verification when execution is claimed there.
