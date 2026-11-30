@@ -48,7 +48,7 @@ The result is a map of the collection with edition-aware references and an hones
 
 ### Commit 4 — Build a useful learning route
 
-Add a planning skill that turns the source map and learner's goal into an understandable sequence. Decide what needs to come first, which ideas belong together, and which topics should be optional or left for later. Preserve meaningful disagreements between sources.
+Add a planning skill that turns the source map and learner's goal into an understandable sequence. Create the book-collection prompt at `prompts/process-bookset.md` to guide this work through intake, source reading and planning. Decide what needs to come first, which ideas belong together, and which topics should be optional or left for later. Preserve meaningful disagreements between sources.
 
 The result explains what a learner should be able to understand or do at each stage and why that stage belongs there. Check each proposed outcome against the books or an explicitly recorded need for another source. Record the reason for deliberate omissions.
 
@@ -56,7 +56,7 @@ The result explains what a learner should be able to understand or do at each st
 
 ### Commit 5 — Give one lesson a clear purpose
 
-Add a topic-preparation skill. Select a manageable part of the learning route and state its purpose in ordinary language: what should the learner be able to explain, compare, solve, make or perform afterwards?
+Add a topic-preparation skill and its authoring prompt at `prompts/process-topic.md`. Select a manageable part of the learning route and state its purpose in ordinary language: what should the learner be able to explain, compare, solve, make or perform afterwards?
 
 Prepare the lesson brief: the starting knowledge, relevant sources, the explanation to develop, a suitable activity and a way to judge its result. An existing lesson may be revised through the same brief; starting from a blank page is not required.
 
@@ -96,7 +96,7 @@ The result is a corrected lesson and a concise account of what was checked. Tie 
 
 ### Commit 9 — Prepare the result for sharing
 
-Extend the review skill with publication checks and provide the publication prompt. Finish the bibliography, source-edition notes, permissions and asset credits. Include the intended learning material and any supporting files it genuinely needs.
+Extend the review skill with publication checks and provide the publication prompt at `prompts/publish-lesson.md`. Finish the bibliography, source-edition notes, permissions and asset credits. Include the intended learning material and any supporting files it genuinely needs.
 
 The result is a coherent package ready for the requested form of sharing. Check that references resolve, the current review describes the current material, and the public contents contain only permitted material. If the input and referenced editions differ, verify the relationship instead of transferring page numbers automatically.
 
