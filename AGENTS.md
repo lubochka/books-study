@@ -26,6 +26,16 @@ Noncomputational work uses its genuine methods, evidence and procedures. Record 
 
 Each improvement must identify the baseline limitation, affected task requirement, proposed change, expected benefit, tradeoffs and comparison evidence. Do not equate extra complexity with improvement.
 
+## Introduce knowledge through meaning and action
+
+Lesson writing, explanation review and support for younger learners must apply the [human communication skill](.agents/skills/books-study-human-communication/SKILL.md).
+
+Introduce what a concept is, why it is useful and what a person or program does with it. Follow with a concrete example, its result and the next question. For comparisons, describe each option's properties and contribution to the task.
+
+Build introductory mathematics on familiar operations. Connect tables and coordinates to matrices and indices, color components to vectors and tensors, weighted sums to filters, shares to probability, and changes in error to derivatives and gradients. Include notation, intermediate calculations and an action the learner can try.
+
+Choose headings by the question and depth of explanation. Preserve precise mathematical conditions and meaningful method limits alongside the relevant operation. Review section openings for a substantive introduction rather than an anticipatory rebuttal of an unexpressed misconception.
+
 ## Keep the method independent of the example
 
 Reusable instructions must accept different subjects, collection sizes, formats, audiences and prior knowledge. Put selected books, purchase links, fixed activities, programming-language choices and example-specific limits in the [example brief](docs/examples/first-example-brief.md).
