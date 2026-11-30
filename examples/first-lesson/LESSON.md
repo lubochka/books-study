@@ -191,7 +191,7 @@ The width is 50 and the height is 80. The score 0.4 is below the threshold, so t
 
 A designer wants to imagine a bag with an unusual pattern. The image will be created by a **generator**: an algorithm that calculates an array of pixels for a new picture.
 
-Its input can be a vector of random numbers z. Using learned weights, the generator transforms z into intermediate arrays and then into an image. The notation **G(z) = I** means: apply generator G's calculations to vector z and obtain image I. A 32 × 32 color picture requires 32 × 32 × 3 = 3072 output channel values. Changing z while keeping weights fixed changes the picture; changing the weights is part of training.
+Its input can be a vector of random numbers z. Using learned weights, the generator transforms z into intermediate arrays and then into an image. The notation **G(z) = I** means: apply generator G's calculations to vector z and obtain image I. A 32 × 32 color picture requires 32 × 32 × 3 = 3072 output channel values. With weights fixed, we can supply several values of z and compare the resulting pictures. Their actual diversity depends on the learned transformation: different inputs may produce similar results. Changing the weights is part of training.
 
 How can we learn from a collection of bag images while feeding the generator random vectors? One approach is a **GAN**, which trains two networks. The generator creates images; the discriminator receives real and generated examples and learns to assess which group they belong to. The discriminator has correct labels describing their origin. On its own step, the generator receives a signal through the discriminator's computations that indicates how to change pixels so that generated examples are assessed as real. The gradient continues to the generator's weights and indicates how to change them for the chosen objective. This training can be unstable, so we examine the actual images and their diversity.
 
@@ -207,7 +207,7 @@ Try explaining how to distinguish a T-shirt to someone who has never seen one. �
 
 We can show many photographs and identify what each contains: a T-shirt here, a dress there, trousers in another. A photograph together with the correct answer becomes a **labeled example**. Its correct category is called a **label**. These examples are used to train a program to find patterns that help it choose a category. The trainable part of the program that receives an image and calculates an answer is called a **model**.
 
-The quality of the examples matters. Suppose we photographed every T-shirt on a white table and every dress on a red carpet. The model might rely on background color: it conveniently matches the answers in our examples. Everything could look good on those photographs. Put a T-shirt on the red carpet, however, and an error appears.
+The quality of the examples matters. Suppose we photographed every T-shirt on a white table and every dress on a red carpet. The model might rely on background color: it conveniently matches the answers in our examples. Everything could look good on those photographs. On a photograph of a T-shirt against red, such a rule may lead to an error.
 
 Different viewpoints, lighting conditions and backgrounds are therefore useful. If we want the model to handle crumpled T-shirts, our examples should include them. Diversity still does not guarantee success: we must check the result.
 
@@ -239,11 +239,11 @@ If the program answers identically for this pair, that does not prove the backgr
 
 One classification example is a pair: an image and its correct category. The category is the target against which we compare the model's answer. Detection also needs correct boxes; segmentation needs masks. The label “bag” alone cannot directly tell us whether its handle was selected correctly: the data contains no such annotation.
 
-If all T-shirts have white backgrounds and all dresses have black ones, background color helps guess the label. Training loss can decrease even though the relationship we need has not been learned. A dress against white exposes the problem. We need diverse data so that the useful relationship survives changes in background, lighting and position.
+If all T-shirts have white backgrounds and all dresses have black ones, background color helps guess the label. Training loss can decrease even though the relationship we need has not been learned. A dress against white helps us check how much the answer depends on the background. We need diverse data so that the useful relationship survives changes in background, lighting and position.
 
 ### Learning and using what has been learned are different actions
 
-During **training**, the model receives examples and calculates answers. The training algorithm compares those answers with the correct ones and changes the model. We will return to exactly what it changes.
+During **training**, the model receives examples and calculates answers. The training algorithm compares those answers with the correct ones and changes the model. As we traced in the example with one weight, the relationship between loss and parameters helps us choose their update.
 
 When the prepared model is used in the shop, it receives a new photograph, calculates scores and returns an answer. This is **using the model**, also called **inference**. The arrival of another photograph does not by itself mean that the model has been trained again.
 
@@ -283,6 +283,8 @@ You are inventing the rule here; we are not training a neural network yet. The c
 ## Prepare data for a particular model
 
 ### A picture consists of small elements
+
+We will now apply the familiar image representation to a prepared model's requirements: align the array dimensions, channel order and numerical range. First, use a small drawing to check how the representation preserves each pixel's position and color.
 
 We see the whole T-shirt in a photograph. After reading the file, a program can represent the image as small elements arranged in rows and columns. Each element is called a **pixel**.
 
@@ -649,7 +651,7 @@ The model has now produced the T-shirt's box. But the rectangular crop still con
 
 A training pair contains a photograph and a mask drawn by a person. For every pixel, we know whether it belongs to the item. The network outputs a score `p` between 0 and 1 at each position. To obtain a final mask, compare it with a chosen threshold, such as `0.5`. Training uses the scores themselves to retain information about the size of the error.
 
-If the correct pixel label is 1, the loss is `−ln(p)`; if it is 0, the loss is `−ln(1 − p)`. This repeats our familiar comparison between a prediction and its target at every position. For two pixels with labels `[1; 0]` and predictions `[0.8; 0.3]`, the mean loss is `(-ln(0.8) − ln(0.7))/2 ≈ 0.290`. Gradients from many positions change the shared convolutional filters. The model thus learns to use neighboring colors, outlines and larger parts of the item, rather than memorizing an independent rule for every location.
+If the correct pixel label is 1, the loss is `−ln(p)`; if it is 0, the loss is `−ln(1 − p)`. This repeats our familiar comparison between a prediction and its target at every position. For two pixels with labels `[1; 0]` and predictions `[0.8; 0.3]`, the mean loss is `(-ln(0.8) − ln(0.7))/2 ≈ 0.290`. Gradients from many positions change the shared convolutional filters. The same computations are applied to different regions of the image and can identify neighboring colors, outlines and parts of the item. To check which relationships the model has actually learned, use new photographs with changes in the item's position and background.
 
 ```csharp
 double[] predicted = { 0.8, 0.3 };
@@ -671,7 +673,7 @@ Deciding “item or background” benefits from seeing both the T-shirt's overal
 
 The expanding path then gradually increases resolution and refines features with convolutions. This is the **decoder**. At each corresponding scale, it also receives saved encoder maps. These skip connections return spatial details that may have been lost during downsampling. Classical U-Net concatenates the maps along the channel dimension; it does not simply add their values.
 
-In a teaching configuration, the grid might pass through `32×32 → 16×16 → 8×8`, then return to `16×16` and `32×32`. At the `16×16` stage, suppose the decoder has 32 channels and the saved encoder map has another 32. Concatenation produces `16×16×64`; subsequent trainable convolutions use both parts. A final convolution turns features at each position into a T-shirt-membership score, and sigmoid maps it to the range from 0 to 1. These are illustrative sizes with convolutions that preserve spatial boundaries. Original U-Net uses different spatial-size calculations and crops maps before concatenation.
+In a teaching configuration, the grid might pass through `32×32 → 16×16 → 8×8`, then return to `16×16` and `32×32`. At the `16×16` stage, suppose the decoder has 32 channels and the saved encoder map has another 32. Concatenation produces `16×16×64`; subsequent trainable convolutions use both parts. The final convolution outputs a number z for each position. The **sigmoid** function turns it into a score for membership of the item: **p = 1 / (1 + e^(−z))**. At z = 0, the result is 0.5; positive z values give scores above one half, and negative values give scores below it. In this binary task, each position is assessed separately, then a threshold converts the scores into a mask. These are illustrative sizes with convolutions that preserve spatial boundaries. Original U-Net uses different spatial-size calculations and crops maps before concatenation.
 
 A skip connection can help preserve sleeves, but cannot guarantee a perfect edge. Coarse annotated masks teach the model that imprecision. If input preparation removes a thin strap, a deeper decoder cannot magically recover the original pixels. Check source resolution, annotations and behavior on small details.
 
@@ -734,7 +736,7 @@ Then it is the generator's turn. It creates a drawing, which the discriminator e
 
 *Only one model's parameters change in each step. When the generator learns, the other model's computations help determine what to change.*
 
-How can the discriminator's assessment help change the generator? Recall the coefficient from the first-year section. We examined how a small change affected error. This sensitivity can be calculated. For one parameter it is described by a **derivative**; the collection of sensitivities to all parameters is the **gradient**.
+How can the discriminator's assessment help change the generator? Return to the example where the answer is 2w and the target value is 4. We examined how a small change affected error. This sensitivity can be calculated. For one parameter it is described by a **derivative**; the collection of sensitivities to all parameters is the **gradient**.
 
 The generator's computations form a chain. A parameter change affects the drawing; the drawing affects the discriminator's assessment; that assessment affects the loss. Following these relationships, the program calculates how to change the generator's parameters slightly. It uses the discriminator's computations without changing the discriminator's own parameters in this step.
 
@@ -961,6 +963,18 @@ foreach (string method in new[] {
 ```
 
 SGD, Momentum and Nesterov give the same first step because accumulated history is still zero: the weight becomes 1.4. With these settings, AdaGrad and Adam give approximately 1.1, RMSProp gives 1.316228 and AdaDelta gives 1.000316. A difference in one step does not prove one method superior. For a network, compare the entire training process, runtime and results on new data; methods also use different scales and settings.
+
+Continue the manual calculation for one more step, keeping η = 0.1 and μ = 0.9. The methods that accumulate information now have a history, so we can see its effect.
+
+| Method | Weight after the first step | Weight after the second step |
+| --- | ---: | ---: |
+| SGD | 1.4 | 1.64 |
+| Momentum | 1.4 | 2.0 |
+| Nesterov | 1.4 | 1.856 |
+
+For SGD at w = 1.4, the gradient is −2.4, so the next weight is 1.4 − 0.1 × (−2.4) = 1.64. Momentum combines its previous accumulated value, −4, with the new gradient: 0.9 × (−4) − 2.4 = −6. The resulting weight is 2.0. Nesterov first looks at the anticipated position, 1.4 − 0.1 × 0.9 × (−4) = 1.76. Its gradient is −0.96; the new accumulated value is −4.56, and the next weight is 1.856.
+
+“Remembering a direction” now has a precise meaning: a saved number participates in the next update. For this teaching function, Momentum reaches the minimum on the second step; behavior on later steps and on another function needs its own check. Try predicting how Momentum's second step changes if μ becomes zero.
 
 If loss oscillates, one option to test is reducing η. If training slows near a good solution, a **learning-rate schedule** reduces the step according to a chosen rule or after validation improvement stalls. **Early stopping** retains the version with the best validation score and stops further training after a specified waiting period. These do different things: one changes future updates, the other chooses when to stop.
 
@@ -1257,17 +1271,59 @@ The classifier genuinely trains convolutional filters. The box regressor handles
 
 Imagine a new collection arriving at the shop tomorrow. A folder contains photographs of individual items, shared photographs of several products and a designer's drawings. We need separate listings with correct categories and clean white backgrounds; drawings will support discussion of future designs. Examine the decisions one at a time and check the result of each action.
 
-**1. The model correctly names a T-shirt. Can we immediately crop it from a shared photograph?** Consider what information is missing. A category answer describes an image or detected region; it does not specify the item's position. Cropping needs a predicted rectangle. Even an exact rectangle retains background between sleeve and body, requiring a mask to replace it.
+**1. The model correctly names a T-shirt. Can we immediately crop it from a shared photograph?**
 
-**2. Two identical bags appear in the photograph. A pixel map labels both “bag.” Have we produced two listings?** No. The map distinguishes a class from background but may not separate two instances of that class. Separate listings require individual regions for each bag. Check whether items have merged, as well as how many pixels are correctly labeled.
+<details>
+<summary>Check your reasoning</summary>
 
-**3. After fine-tuning, new items are recognized well except in evening photographs. Should we immediately replace the network?** First investigate the cause. Compare input preparation and errors in daylight and evening images. If training lacks similar lighting, adding suitable examples or cautiously varying training brightness has a clear purpose. Compare results on evening photographs held aside in advance. Replacing a model without this investigation does not explain why results changed.
+Consider what information is missing. A category answer describes an image or detected region; it does not specify the item's position. Cropping needs a predicted rectangle. Even an exact rectangle retains background between sleeve and body, requiring a mask to replace it.
 
-**4. We have a hundred sketches and a hundred photographs. Is that enough to train conversion from a sketch to its intended item?** Paired training requires knowing which photograph corresponds to each sketch. A hundred unrelated drawings and photographs do not form a hundred training pairs. Unpaired training requires different constraints, which do not by themselves guarantee agreement in every product detail.
+</details>
 
-**5. A generator produces a beautiful bag but changes its fastening. Can we use the result in the listing of a product for sale?** The picture may help a designer as a proposal. A listing for a specific product must preserve its properties. The same generated output is therefore judged differently depending on what the person does with it. For a catalog, compare fastening, shape, color and other significant details with the original item.
+**2. Two identical bags appear in the photograph. A pixel map labels both “bag.” Have we produced two listings?**
 
-**6. A small program learns to locate rectangles in drawings. Does that establish readiness for clothing photographs?** It has performed a real learning task on those drawings. Photographs require separate checks of input format, suitable annotations, new image complexity and model quality. Learned parameters and a successful run are meaningful within the experiment's conditions.
+<details>
+<summary>Check your reasoning</summary>
+
+No. The map distinguishes a class from background but may not separate two instances of that class. Separate listings require individual regions for each bag. Check whether items have merged, as well as how many pixels are correctly labeled.
+
+</details>
+
+**3. After fine-tuning, new items are recognized well except in evening photographs. Should we immediately replace the network?**
+
+<details>
+<summary>Check your reasoning</summary>
+
+First investigate the cause. Compare input preparation and errors in daylight and evening images. If training lacks similar lighting, adding suitable examples or cautiously varying training brightness has a clear purpose. Compare results on evening photographs held aside in advance. Replacing a model without this investigation does not explain why results changed.
+
+</details>
+
+**4. We have a hundred sketches and a hundred photographs. Is that enough to train conversion from a sketch to its intended item?**
+
+<details>
+<summary>Check your reasoning</summary>
+
+Paired training requires knowing which photograph corresponds to each sketch. A hundred unrelated drawings and photographs do not form a hundred training pairs. Unpaired training requires different constraints, which do not by themselves guarantee agreement in every product detail.
+
+</details>
+
+**5. A generator produces a beautiful bag but changes its fastening. Can we use the result in the listing of a product for sale?**
+
+<details>
+<summary>Check your reasoning</summary>
+
+The picture may help a designer as a proposal. A listing for a specific product must preserve its properties. The same generated output is therefore judged differently depending on what the person does with it. For a catalog, compare fastening, shape, color and other significant details with the original item.
+
+</details>
+
+**6. A small program learns to locate rectangles in drawings. Does that establish readiness for clothing photographs?**
+
+<details>
+<summary>Check your reasoning</summary>
+
+It has performed a real learning task on those drawings. Photographs require separate checks of input format, suitable annotations, new image complexity and model quality. Learned parameters and a successful run are meaningful within the experiment's conditions.
+
+</details>
 
 For your own review, choose ten new photographs and write down the desired outcome of every step in advance. Record wrong categories, missed items, extra boxes, cut-off edges and unacceptable product changes separately. The next improvement can then address an observed problem. Ten photographs provide a manageable starting point for manual review; they do not establish reliability for the entire future catalog.
 
@@ -1304,3 +1360,4 @@ To continue this topic, obtain the English editions of [Machine Learning Bookcam
 Use the [continuation prompt](continue-learning-prompt.md) with your own local books. Begin with the open requirements in the [coverage review](review.md) and [preparation plan](continue-preparation-plan.md). The [training lab](examples/trainable/README.md) includes code and recorded outputs; [execution notes](EXECUTION.md) distinguish the preserved source run from this publication update.
 
 See [references](references.md) for editions and provenance. Full topic acceptance remains open.
+
