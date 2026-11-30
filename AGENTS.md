@@ -1,43 +1,55 @@
 # Working on books-study
 
-The project publishes a reusable way to turn different book collections into learning materials. Read the current user request, the general migration plan and the relevant current files before changing them.
+Read the current request, the [migration plan](docs/migration-plan.md), relevant files and the local skills before changing the project. Public instructions must work from a checkout of this repository.
 
-## Required project skills
+## Load the local skills
 
-Before architecture, planning, plan review, prompt preparation or human-facing explanation, load the mandatory skills named in the [maintainer guide](docs/maintainer-guide.md). They come from the user-designated llm_mvp_core skill directory. Read the actual applicable instructions; a link, a remembered summary or a filename is not evidence that a skill was read. Record any scope or access limitation honestly.
+For architecture, planning or workflow changes, read all five skills below. For a narrower task, read human communication and every skill whose description applies. Read the actual instructions; a link or remembered filename does not establish that they were loaded.
 
-Apply the user's current language, scope and time constraints. Requirements specific to the upstream model-training product do not become book-processing requirements.
+- [Architecture](.agents/skills/books-study-architecture/SKILL.md)
+- [Planning](.agents/skills/books-study-planning/SKILL.md)
+- [Plan review](.agents/skills/books-study-plan-review/SKILL.md)
+- [Prompt design](.agents/skills/books-study-prompt-design/SKILL.md)
+- [Human communication](.agents/skills/books-study-human-communication/SKILL.md), including its local glossary
 
-## Explain the work in human terms
+These are local adaptations. Their public upstream references are provenance, not required reading or runtime dependencies. Preserve their attribution and license notices. Do not add an external mandatory skill link: copy permitted material into this repository, adapt it and review the local result first.
 
-Begin with the person's goal, then describe what happens and what result they can inspect. Someone unfamiliar with the project must understand the plan without knowing file names, internal codes or commit hashes.
+## Organize learning around tasks
 
-Keep exact paths and identifiers in supporting references. They must not replace explanations. In commit subjects and progress messages, name the action and purpose before any identifier.
+Start with an ordinary-world situation and the people affected. State a concrete task, its desired result, constraints and success criteria. Develop solution approaches and explanations at declared depths. Introduce each algorithm, concept and improvement through its role in those tasks. Group chapters by related tasks.
 
-After a readability complaint, check one short corrected passage for meaning before expanding the rewrite. Review whether the change makes the document understandable; a marker scan alone cannot establish that.
+Use the [task-to-solution map](templates/task-to-solution-map.md). Check relevance upward and completeness downward: every method and explanatory unit must serve a named task, and every requirement above it must have actual coverage below it at each promised level. A heading or link is not coverage evidence.
+
+For computational algorithms within scope, require multiple explanation depths and at least three meaningful code complexity levels, with an explicit correspondence between them. A small illustration may cover part of a task; also identify and verify the integrated solution covering the whole task. Preserve constraints and failure cases throughout. Do not mark missing code as optional.
+
+Noncomputational work uses its genuine methods, evidence and procedures. Record why code is inapplicable to a particular task; do not invent algorithms or programming requirements for it.
+
+Each improvement must identify the baseline limitation, affected task requirement, proposed change, expected benefit, tradeoffs and comparison evidence. Do not equate extra complexity with improvement.
 
 ## Keep the method independent of the example
 
-General skills and the main plan must work for different subjects, collection sizes, source formats, audiences and prior knowledge. Put selected book titles, source history, fixed activities, programming choices and example-specific limitations in the example brief.
+Reusable instructions must accept different subjects, collection sizes, formats, audiences and prior knowledge. Put selected books, purchase links, fixed activities, programming-language choices and example-specific limits in the [example brief](docs/examples/first-example-brief.md).
 
-Use the public user's books and goal as inputs. Missing or unreadable sources, unknown editions and unsupported claims must remain explicit. Changing sources invalidates the affected evidence.
+Keep a source inventory for completeness, including relevant algorithms, concepts and improvements. Mark each as covered, deferred, unsupported or outside the agreed scope, with a reason. Do not silently delete difficult material to claim completeness.
 
-Diagrams, games, code, physical activities and child-oriented support are optional methods chosen for a learning purpose. A text-only lesson can be complete. Do not impose a technical subject's categories on other subjects.
-
-The initial migration publishes exactly one completed example, identified in docs/examples/first-example-brief.md. A replacement walkthrough may check a small fragment but must not become a second completed example.
+Publish exactly one completed example in the initial migration. A small replacement walkthrough must not become a second completed lesson.
 
 ## Language and workflow
 
-All public documentation, skills, prompts, captions, alt text, exercises, code comments and new commit messages are English. Preserve accurate names, exact syntax and required notices.
+Public documents, skills, prompts, captions, alt text, exercises, code comments and commit messages are English. Preserve exact names, syntax and required legal notices. Converse with the requester in their chosen language.
 
-Use main. Read the current target state and preserve concurrent work. If direct writes are actually blocked, use the authorized pull-request fallback, merge it and delete the temporary branch afterwards.
+Use main and preserve concurrent work. If direct writes are blocked, use the authorized pull-request fallback, merge and remove the temporary branch.
 
-Use at most five rounds per request, five tool invocations per round, three minutes per round and ten minutes overall. Save each round that changes files as a remote commit and show a concise intermediate result. A direct GitHub write is a remote commit; do not claim a local push occurred.
+Use at most five rounds per request, five tool uses per round, three minutes per round and ten minutes overall. Commit and publish each round with changes, and show a brief meaningful progress update. A direct GitHub commit is already remote; describe it accurately.
 
-## Content and verification
+## Inspect before publishing
 
-Keep necessary explanations, examples, hints and worked answers together. Keep bibliographic details and requested purchase links in the author references and example overview.
+Follow the [publication policy](docs/publication-policy.md). Keep books, extracts, private source links, private paths, credentials and personal records out of public files. Mandatory instructions must resolve locally. Public upstream links may identify provenance.
 
-Before every public commit inspect the content under docs/publication-policy.md. Preserve source permissions and notices. Keep books, extracts, private history, secrets and personal records out.
+Review changed content and resolve relative links. Distinguish source reading, editorial review, rendering, calculation, compilation and execution. A review applies to the inspected version. Never infer learner effectiveness from editorial review.
 
-Review the actual changed files. Distinguish reading, source checking, rendering, visual inspection, calculation, compilation and execution. Do not claim learner outcomes from editorial review. Do not treat a previous review as evidence for a new version.
+When a user identifies a failure, answer the question directly, locate the rule that allowed it, repair that rule and verify the repair before resuming dependent work. Do not substitute a status report for an authorized correction.
+
+## Completeness at each promised level
+
+At each declared explanation depth and code level, collectively cover every applicable parent requirement with an integrated worked solution and evidence at that level. Partial demonstrations support a level but cannot count as a completed level. Postponement may reduce technical detail, not silently remove required outcomes, constraints or failure cases.

@@ -1,33 +1,30 @@
 # books-study
 
-Turn books into learning materials that people can understand, use and discuss.
+Turn books into learning materials that help people understand and solve real problems.
 
-Bring one or more books and a learning goal. The planned workflow helps you find what the books teach, arrange a learning route, write a clear explanation, prepare suitable practice and review the result. It is designed for different subjects and audiences.
+Bring one or more books, a learner profile and a goal. Start with situations people encounter, identify the tasks they need to solve, and build explanations, methods, practice and implementations around those tasks. Group related tasks into chapters. Use the books as sources and check the coverage of their relevant content.
 
 ## Start here
 
-- Read the [general migration plan](docs/migration-plan.md) for the sequence of useful commits.
-- See the [input templates](templates/README.md) for describing your books and learner.
-- Read the [first example brief](docs/examples/first-example-brief.md) for the single lesson selected to demonstrate the method.
+- Read the [migration plan](docs/migration-plan.md) for the sequence of useful commits.
+- Use the [input templates](templates/README.md) and [task-to-solution map](templates/task-to-solution-map.md).
+- Read the [local project skills](.agents/skills/README.md) before maintaining the workflow.
+- See the [first example brief](docs/examples/first-example-brief.md) for the single lesson selected to demonstrate it.
 
-The repository foundation, plan and basic input templates are available. Reusable authoring skills and the completed English example lesson are planned work.
+The repository currently provides the foundation, migration plan, input and coverage templates, and five local skills for architecture, planning, review, prompt design and human communication. The book-processing skills, their operating prompts and the completed English example lesson are planned work.
 
 ## Books are replaceable inputs
 
-The public repository contains book descriptions and placeholders. Supply your own legally obtained source files locally. Changing the books changes their records and the source-dependent learning material, while the reusable instructions stay the same.
+The public repository contains descriptions and placeholders. Supply your own legally obtained books locally. Replacing books changes the collection records, source map and dependent learning material; it does not require rewriting the reusable skills.
 
-A history collection, language textbook or mathematics book may call for different forms of explanation and practice. Diagrams, games, code and hands-on activities are available choices when useful; they are not requirements for every lesson.
+Choose explanation and practice appropriate to the subject. For a computational algorithm taught as a way to solve a task, provide code at multiple declared complexity levels and verify the solution. For a noncomputational subject, use the actual reasoning, evidence or procedure and explain why code is inapplicable. Missing implementation work is a gap.
 
 ## Publication and licensing
 
-All material published here is English. Original project contributions use **AGPL-3.0-only**; see [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+All public material is English. Original project contributions use **AGPL-3.0-only**; see [LICENSE](LICENSE). The local management skills are adapted from [xiigen-open-llm](https://github.com/lubochka/xiigen-open-llm), by **Luba Karpenko, Genie Soft LTD**. Their upstream AGPL-3.0 license includes an additional attribution requirement, preserved in the [upstream license](LICENSES/xiigen-open-llm.txt) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
-Keep books, scans, extracts, private paths and credentials outside public history. Follow the [publication policy](docs/publication-policy.md) before each public commit. Referenced books are not included or relicensed by this project.
+Books are not included or relicensed. Follow the [publication policy](docs/publication-policy.md) before each public commit.
 
 ## Contributing
 
-Work on main. Follow [AGENTS.md](AGENTS.md) and the [maintainer guide](docs/maintainer-guide.md). Describe what a change enables and how its result was checked.
-
-## Project skill attribution
-
-The project is preparing local adaptations of architecture, planning, review and communication skills from [xiigen-open-llm](https://github.com/lubochka/xiigen-open-llm), by **Luba Karpenko, Genie Soft LTD**. The source is licensed under AGPL-3.0 with an additional attribution requirement. The adapted files will include local instructions and preserved notices; no private repository access will be required.
+Work on main. Follow [AGENTS.md](AGENTS.md) and the [maintainer guide](docs/maintainer-guide.md). Explain what a change enables, why it matters and how the actual result was checked.

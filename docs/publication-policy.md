@@ -27,3 +27,7 @@ Publish only the one complete lesson identified in the first example brief for t
 Review the actual final English files and assets. Report compilation, execution, inference or learner testing only when performed. Publication review records exact reviewed hashes or a commit and any remaining limitations.
 
 The final release check repeats these checks across the repository and its reachable history. It never substitutes for reviewing earlier public commits.
+
+## Public instructions must be self-contained
+
+Keep mandatory skills, glossaries and workflow instructions inside this repository and reference them with relative links. External public URLs may record provenance or optional reading. Never require a private repository, unpublished history or private source link to use the public workflow. Review all changed text and local links before publishing, including maintainer documents and example briefs.

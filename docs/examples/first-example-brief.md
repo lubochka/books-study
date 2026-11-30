@@ -4,9 +4,9 @@ This document describes the one example selected for the initial public release.
 
 ## Selected lesson
 
-Adapt the first Studies lesson about recognizing and creating images. The source begins with a small shop organizing photographs, then develops the ideas at several depths. It includes original illustrations, optional activities and small C# demonstrations.
+Adapt the first Studies lesson about recognizing and creating images. The source begins with a small shop organizing photographs, then develops the ideas at several depths. It includes original illustrations, optional activities and small C# demonstrations. Those language and activity choices belong to this example.
 
-Use the [recorded source lesson](https://github.com/lubochka/cs_studies/tree/a16223ebc92c630e42ae99fafe1689460072a331/subjects/deep-learning-and-quantum-algorithms/lessons/01-images) as the migration baseline. This source reference is for maintainers; the final public lesson and skills must be usable without access to Studies.
+The migration input is the owner's existing first image lesson. Before authoring, place an authorized copy and its supporting assets in the ignored local workspace and record its exact version there. The public example must include all original or permitted explanations, activities and assets needed to use it. A contributor without that input can still use the reusable workflow with their own books; reproducing this selected adaptation requires its input to be supplied.
 
 Publish the completed English adaptation under `examples/first-lesson/`. Do not migrate subsequent lessons or the private repository history.
 
@@ -25,7 +25,7 @@ Publisher records were inspected during planning. These are ISBN-based Amazon de
 
 ## How to adapt the example
 
-Translate and edit the explanation for an English reader. Preserve its connected explanation and original learning activities where they still serve the lesson goal. Translate diagram labels, captions, hints, answers and relevant code comments. Keep necessary explanations on the lesson page; place the bibliography and purchase links in the example overview and author references.
+Build its task-to-solution map first: identify the real image-related tasks, every required outcome, explanation depths, algorithms and code levels. Check the full solution, including improvements and their limits. Translate and edit the explanation for an English reader. Preserve its connected explanation and original learning activities where they still serve the lesson goal. Translate diagram labels, captions, hints, answers and relevant code comments. Keep necessary explanations on the lesson page; place the bibliography and purchase links in the example overview and author references.
 
 Do not copy book pages, book illustrations, lengthy passages or source PDFs. Keep the books as local inputs and publish metadata placeholders. Retain required licenses and credits for any permitted third-party material.
 
@@ -40,3 +40,11 @@ Review the English explanation, activities and rendered assets. If code is inclu
 ## Current state
 
 This is a preparation brief and bibliography. The English example lesson has not yet been published.
+
+## Preserve the current curriculum and continuity decisions
+
+Use the latest substantive source lesson and corrections supplied by the owner, rather than a stale snapshot. Keep the broader curriculum as planned work: image tasks; distinct text tasks such as classification, generation, translation and dialogue; representations and restoration; sequential decisions; forecasts and classification; and later speech, music, temporal-data and project options. Connect data preparation, training mechanisms, evaluation and improvements to the tasks that need them. This is not a claim that further lessons have been completed or approved for initial publication.
+
+Preserve the explanation's logical continuity. For example, locating an item in a photograph gives a rectangle; cropping that rectangle can still retain background around the item. Replacing that background motivates a decision for each pixel and then a mask. Coordinates and mask values should develop that same task, with any change of object introduced explicitly. A short operation selecting a supplied score does not by itself demonstrate image recognition.
+
+For computational algorithms, provide three meaningful code complexity levels and verify the complete parent task at each level. Small explanatory fragments support these levels without replacing their integrated results.
