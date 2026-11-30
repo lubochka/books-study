@@ -27,3 +27,7 @@ Keep books, scans, extracts, private paths and credentials outside public histor
 ## Contributing
 
 Work on main. Follow [AGENTS.md](AGENTS.md) and the [maintainer guide](docs/maintainer-guide.md). Describe what a change enables and how its result was checked.
+
+## Project skill attribution
+
+The project is preparing local adaptations of architecture, planning, review and communication skills from [xiigen-open-llm](https://github.com/lubochka/xiigen-open-llm), by **Luba Karpenko, Genie Soft LTD**. The source is licensed under AGPL-3.0 with an additional attribution requirement. The adapted files will include local instructions and preserved notices; no private repository access will be required.
