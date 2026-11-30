@@ -511,9 +511,82 @@ Check this: if an old output meant “animal” and we relabel it “dress,” t
 
 Our small example already obtained an answer from feature maps. For the catalog, we must repeat that work on items with different colors, sizes and positions. Choosing an **architecture** means selecting operations, their connections and the sizes of intermediate arrays. Training then selects numerical parameters within that construction. Changing the architecture and changing learned weights are different actions.
 
-Start with **LeNet**: several convolutional layers extract local features, reducing the grid combines information from a wider region, and the final part chooses a category. This family's original task involved small images of handwritten characters. For our catalog, it provides a useful small teaching construction: simple silhouettes can reveal the whole training path. Distinguishing small silhouettes does not establish recognition of items in complex photographs.
+#### From a small silhouette to a category: a LeNet-style teaching network
 
-Color photographs of varied objects require learning more features and combining them more deeply. **AlexNet** alternates convolutions, ReLU and spatial-size reduction, followed by fully connected layers that combine the features into an answer. ReLU retains positive values and zeroes negative ones; dropout in the final part temporarily disables some activations during training. This encourages the network to distribute useful information across combinations of features. These operations define how AlexNet processes its features.
+For our first experiment, prepare grayscale images of items, all 28 × 28 pixels. Each cell stores one brightness value. Choose three answers: “T-shirt,” “dress” and “bag.” We will follow a LeNet-style teaching network in which two convolutional layers find features and the final part combines them to choose an answer. The configurations below are teaching adaptations; their layer sizes and extra operations should be distinguished from the original historical LeNet and AlexNet architectures. The three-category output adapts the task to our catalog.
+
+To calculate the array sizes, follow this teaching network's main transformations. Dropout can be added during training: we will examine its effect on values later, and it preserves array dimensions.
+
+The first layer applies 32 different 3 × 3 filters. Each filter moves across one image and creates its own response map. We add no cells around the edges. Along a row, the window can start at positions 0 through 25: the last position covers cells 25, 26 and 27. The output width is therefore 28 − 3 + 1 = 26. Height is calculated in the same way. The result is **26 × 26 × 32**: 32 maps of the same photograph.
+
+In the second layer, each filter combines neighboring values across all 32 maps. Choose 64 such filters. Each new map has size 26 − 3 + 1 = 24, giving a result of **24 × 24 × 64**. The second layer can thus combine features that the first layer detected separately.
+
+Now divide each map into non-overlapping 2 × 2 squares and retain the maximum of each square's four values. Both sides of the grid become half as long: **12 × 12 × 64**. The number of maps stays the same. This operation preserves the strongest response within each small square; its exact position inside the square is lost.
+
+The next layer flattens all values into a sequence: 12 × 12 × 64 = **9,216 numbers**. They can then enter a fully connected layer with 128 outputs. Each output is a weighted sum of the input values plus a bias, followed by ReLU. The last layer transforms 128 features into three scores, and the familiar softmax turns those into three numbers summing to 1. During training, the correct category lets us calculate the loss and change the weights of all trainable layers.
+
+| Step | Output shape | What the next step receives |
+| --- | --- | --- |
+| Input | 28 × 28 × 1 | Brightness values of one silhouette |
+| 3 × 3 convolution, 32 filters, ReLU | 26 × 26 × 32 | 32 response maps for local brightness combinations |
+| 3 × 3 convolution, 64 filters, ReLU | 24 × 24 × 64 | Combinations of the previous layer's features |
+| 2 × 2 maximum, stride 2 | 12 × 12 × 64 | A coarser grid of strong responses |
+| Flattening | 9,216 | One sequence containing all responses |
+| Fully connected layer and ReLU | 128 | Learned combinations of detected features |
+| Fully connected layer and softmax | 3 | Scores for the three catalog categories |
+
+Calculate the first trainable layer's size. One filter has nine weights and one bias. For 32 filters, we need (9 + 1) × 32 = **320 parameters**. The fully connected layer after flattening contains 9,216 × 128 + 128 = **1,179,776 parameters**. These numbers explain why a large final component can require considerably more memory than the first convolutions.
+
+**Try changing the input.** Suppose the silhouettes become 32 × 32, while filter sizes and numbers of maps remain unchanged. How many numbers will reach the fully connected layer?
+
+<details>
+<summary>Trace the dimensions</summary>
+
+The first convolution produces 30 × 30 × 32, the second produces 28 × 28 × 64, and grid reduction produces 14 × 14 × 64. Flattening gives 14 × 14 × 64 = **12,544 numbers**. The fully connected layer must be constructed for this new number of inputs. The data's shape therefore determines the shape of the trainable weights.
+
+</details>
+
+#### From silhouettes to color photographs: an AlexNet-style teaching network
+
+The catalog now includes color photographs with backgrounds and small details. Consider a larger network built in the spirit of AlexNet. It repeats familiar actions at several depths: convolutions combine features, ReLU transforms responses, grid reduction lowers spatial resolution, and fully connected layers assemble the final answer. This teaching version takes **224 × 224 × 3** input and again outputs three catalog categories. The particular dimensions and additional operations depend on the selected implementation.
+
+The first filter is 11 × 11 and moves four cells at a time. This distance is the **convolution stride**. The window starts at positions 0, 4, 8 and so on through 212 along the row. The next position, 216, would put the window beyond the image's edge. There are **54 positions**, so 96 filters produce an array of 54 × 54 × 96. Each filter uses all three color channels.
+
+One expression gives the output size: **⌊(n − k) / s⌋ + 1**, where n is the input side length, k is the window size, s is the stride, and ⌊ ⌋ means rounding down to an integer. For this first layer, ⌊(224 − 11) / 4⌋ + 1 = 54. Here the formula describes processing without adding cells at the edges.
+
+Follow the entire spatial path of this version. ReLU follows each convolution and preserves the array's shape.
+
+| Operation | Result |
+| --- | --- |
+| Color input | 224 × 224 × 3 |
+| 11 × 11 convolution, stride 4, 96 filters | 54 × 54 × 96 |
+| Maximum in a 3 × 3 window, stride 2 | 26 × 26 × 96 |
+| 5 × 5 convolution, stride 1, 256 filters | 22 × 22 × 256 |
+| 3 × 3 maximum, stride 2 | 10 × 10 × 256 |
+| 3 × 3 convolution, stride 1, 256 filters | 8 × 8 × 256 |
+| 3 × 3 convolution, stride 1, 384 filters | 6 × 6 × 384 |
+| 3 × 3 convolution, stride 1, 384 filters | 4 × 4 × 384 |
+| 3 × 3 maximum, stride 2 | 1 × 1 × 384 |
+| Flattening | 384 numbers |
+
+In this teaching construction, batch normalization follows each of the three grid-reduction layers. It brings feature values to a consistent scale using batch statistics, then applies a learned scale and shift; array dimensions stay unchanged. We will work through that operation in the section on improving training.
+
+The final part successively produces **384 → 4,096 → 4,096 → 3** values. The two large layers in this version use tanh: it smoothly maps any number into the interval from −1 to 1 and gives 0 for a zero input. Each is followed during training by dropout with a drop rate of 0.5. At each step, approximately half the activations are randomly set to zero; in the usual implementation, the remaining activations are doubled to preserve their expected contribution. Random dropping is disabled when using the trained model. The final softmax converts three scores into a category distribution.
+
+This path shows how a large color grid becomes a small set of features and then an answer. More layers increase the model's possibilities and its demands on data and computation. Their usefulness for the catalog is assessed by comparison on the same new photographs.
+
+**Check the role of stride.** With the same 224 × 224 input, what would the first map be if the 11 × 11 filter moved with stride 1 instead of 4?
+
+<details>
+<summary>Check the calculation</summary>
+
+The result is (224 − 11) / 1 + 1 = **214**, giving 214 × 214 × 96 values. A smaller stride produces a denser grid of responses. Later layers now receive different dimensions, so the entire path must be recalculated. This calculation shows the cost of examining the image more closely in terms of intermediate values.
+
+</details>
+
+We can now compare network designs through a specific question: what filter size and how many consecutive operations are needed to combine the local features already found? VGG is a useful way to examine this aspect of construction.
+
+#### How subsequent architectures combine features
 
 **VGG** makes the construction more uniform: repeat small 3 × 3 convolutions, then reduce the grid. Two such layers with stride 1 let one output value depend on a 5 × 5 region of the original image. The nonlinearity between the layers expands the relationships they can express. With C input and output channels, one 5 × 5 convolution requires 25C² weights and two 3 × 3 convolutions require 18C², excluding biases. Intermediate maps also consume memory. For the catalog, this builds features progressively from edges to clothing parts; model size and latency are measured on the chosen setup.
 
@@ -543,6 +616,8 @@ int separable = kernel * kernel * inputs + inputs * outputs;
 Console.WriteLine($"Ordinary: {ordinary}; separable: {separable}");
 ```
 
+#### Account for relationships between an item's parts
+
 Catalog items can have similar details: a sleeve and a bag handle may produce similar local features. Their positions relative to the whole item matter. A **capsule network** represents a detected part as a vector: its length expresses confidence in its presence, while other properties help represent appearance and position. This is another recognition construction; ordinary CNNs can also account for spatial relationships.
 
 Through trainable matrices, lower-level capsules propose what the whole item could be. Several agreeing proposals receive greater weight during **routing by agreement**. In the technical procedure, routing coefficients are normalized using softmax, weighted proposals are summed, the result's length is constrained by a special function, and connections to agreeing proposals are strengthened. Transformation matrices are learned from category error; routing coefficients are recomputed while processing an example.
@@ -561,6 +636,66 @@ static double Agreement(double[] prediction, double[] capsule)
 }
 Console.WriteLine(Agreement(new[] { 0.8, 0.2 }, new[] { 0.7, 0.3 }));
 ```
+
+##### One routing cycle, step by step
+
+Imagine that two fragments have been detected in a photograph: an edge of fabric and a curved detail. Either fragment can appear in several kinds of item. A capsule network checks whether their representations agree with the same proposed whole item. In this sense, parts “propose” a whole: the program transforms each part's vector into a vector for each possible whole and compares the computed results.
+
+Follow the calculation for two lower capsules, the first and the second, and two upper capsules, A and B. The letters stand for two possible wholes. Use two-dimensional teaching vectors so every action is visible. In a trained network, their components acquire meaning through learning; here they specify directions in feature space. A link between an individual component and an object's rotation or position requires a separate check.
+
+**First obtain the proposals.** Each part–whole pair has a trainable transformation matrix. If the part's vector is `u`, multiplying `W × u` produces its proposal about the whole. The matrix helps express features from different parts in a compatible representation. For example, a bag's handle and body may use different transformations while producing agreeing proposals about the bag.
+
+In our calculation, the outputs of these transformations are supplied:
+
+| Source of the proposal | For A | For B |
+| --- | --- | --- |
+| First lower capsule | (1, 0) | (0, 1) |
+| Second lower capsule | (1, 0) | (0, −1) |
+
+The proposals for A point in the same direction. Those for B point in opposite directions. Follow how the algorithm uses this difference.
+
+**Distribute each part's contribution.** For each pair, keep a number `b` that accumulates agreement. At the beginning of processing an example, set all four numbers to zero. Apply the familiar softmax separately to each lower capsule's two numbers:
+
+`cA = exp(bA) / (exp(bA) + exp(bB))`.
+
+For B, the formula is the same with `exp(bB)` in the numerator. When the `b` values are zero, `cA = cB = 1/2`. Each lower capsule's two coefficients sum to one. Both possibilities initially receive equal weight.
+
+**Combine the proposals.** For each upper capsule, multiply the incoming vectors by their coefficients and add:
+
+`sA = 0.5 × (1, 0) + 0.5 × (1, 0) = (1, 0)`;
+
+`sB = 0.5 × (0, 1) + 0.5 × (0, −1) = (0, 0)`.
+
+The agreeing directions strengthen A's combined result, while the opposite directions cancel for B.
+
+**Constrain the result's length.** A capsule's output vector preserves the sum's direction and has a length below one. Calculate the length of `(x, y)` with the familiar expression `√(x² + y²)`, and call it `n`. The squash operation sets a new length of `n² / (1 + n²)`:
+
+`v = [n² / (1 + n²)] × (s / n)` for `n > 0`; for a zero vector, `v = (0, 0)`.
+
+Dividing `s / n` gives a unit direction; the first factor sets its length. A's sum has length 1, so `vA = (0.5, 0)`. For B, `vB = (0, 0)`. In the original capsule classifier, training connects an output capsule's length to the presence of the corresponding object.
+
+**Measure agreement.** For each pair, calculate the dot product of its proposal and the corresponding upper capsule's output. Both parts receive an A value of `1 × 0.5 + 0 × 0 = 0.5`. Both products for B are zero. Add these values to the accumulated `b` values. Each part now has `bA = 0.5` and `bB = 0`.
+
+One cycle is complete: we distributed contributions, combined vectors, constrained their lengths and updated agreement.
+
+**Begin the next cycle.** Applying softmax again gives:
+
+`cA = exp(0.5) / (exp(0.5) + 1) ≈ 0.62246`;
+
+`cB ≈ 0.37754`.
+
+Each part now directs a larger share of its contribution to A. A's sum becomes `(1.24492, 0)`, and after squash its length is approximately `0.60782`. B's sum is still zero. Several cycles thus refine which parts agree with which whole.
+
+The matrices `W` remain fixed during this calculation. The coefficients `c` adapt to the current image. During network training, backpropagation from the final answer's error changes the matrices and other parameters; the next image goes through its own routing process.
+
+**Try changing one proposal.** Suppose the second part proposes `(0, 1)` for B instead of `(0, −1)`. What lengths follow the first squash? How will the next cycle's coefficients change?
+
+<details>
+<summary>Check the reasoning</summary>
+
+Both sums now have length 1: `sA = (1, 0)` and `sB = (0, 1)`. Squash gives each a length of 0.5. All four dot products equal 0.5, so each part's two accumulated values are equal. The next softmax again gives 0.5 to each. These teaching data support both possibilities equally.
+
+</details>
 
 **Check the choice.** We need a small teaching classifier for silhouettes, then a comparison of pretrained representations for photographs, and finally an investigation of relationships between parts. A small LeNet-style network suits the first task; the second can compare transfer from ResNet and Xception on the same data; the third can use a separate capsule experiment. None of these names establishes an advantage on our catalog in advance.
 
@@ -815,7 +950,30 @@ Now the designer has not drawn the bag, but has written “a blue bag with short
 
 In the original **StackGAN**, the first generator combines the condition and random input to create a small 64 × 64 sketch containing basic shapes and colors. The second receives that sketch and the description, creating a 256 × 256 image by correcting shapes and adding detail. The two stages have their own discriminators. These are two learned transformations; simply enlarging the first output's pixels does not replace the second stage.
 
-A technical detail: the text representation supplies parameters of a distribution of conditions, from which slightly different vectors are sampled. This helps training with a limited collection of descriptions. The condition remains connected to the text, and outputs are assessed for both plausibility and agreement with the description. These stage sizes describe the specific original design, not a universal rule for image generators.
+How can one description provide several variants of the condition? Imagine a point on a map: several nearby points can be chosen around it. In a numerical text representation, a **mean μ** and **standard deviation σ** for each coordinate describe such a neighborhood. The mean sets its center, and the standard deviation sets the scale of its spread. A trainable part of the network calculates these numbers from the description vector.
+
+Work through two coordinates using teaching values. Let μ = (2, −1) and σ = (0.5, 0.2). Take a random deviation ε = (1, −1). For each coordinate, multiply the deviation by its scale and add its center:
+
+**c = μ + σ ⊙ ε = (2 + 0.5 × 1, −1 + 0.2 × (−1)) = (2.5, −1.2).**
+
+The symbol ⊙ means multiplying corresponding coordinates. Taking ε = (−1, 1) instead gives c = (1.5, −0.8). The center stays the same while the generator receives two different conditions nearby. The components of ε are drawn from a standard normal distribution: its center is zero and its standard deviation is one; deviations with small magnitudes occur more frequently than large ones. Here we supplied two possible realizations to make the arithmetic traceable.
+
+This is **conditioning augmentation**: one description provides different numerical inputs. A separate random vector z enters the first generator together with the condition. The second stage receives the first stage's image and a condition computed anew from the same text; its text transformation has its own trainable parameters.
+
+The map analogy helps explain center and spread. Learning determines what the coordinates mean: the first coordinate of our example cannot directly tell us the bag's color or handle length. We check the connection to the description in the generated images.
+
+Training also places a requirement on the condition distribution: it measures the difference from a normal distribution with center 0 and scale 1. This loss term is called **KL divergence**. For one coordinate, it equals ½(μ² + σ² − 1 − ln σ²), where σ > 0 and ln is the natural logarithm, the inverse of the familiar exponential. With μ = 0 and σ = 1, the result is 0; with μ = 1 and σ = 1, it is 0.5. For several coordinates, add these values. The distribution therefore receives its own numerical training signal alongside the assessment of the generated picture. A coefficient in the total loss controls its influence.
+
+**Try changing the condition.** Keep μ = (2, −1) and ε = (1, −1), but halve both σ values. What does c become, and how does its distance from the center change?
+
+<details>
+<summary>Check the reasoning</summary>
+
+The new scales are (0.25, 0.1), giving the condition (2.25, −1.1). Each deviation from the center is halved, so the distance to the center is also halved. This calculation shows a change in the generator's input. How the picture itself changes depends on the generator's learned transformation.
+
+</details>
+
+The 64 × 64 and 256 × 256 sizes belong to the two-stage construction considered here. Its trainable second generator performs the refinement.
 
 In our example, a blue bag with long handles might look beautiful but fail the request. When evaluating a series, record color, handle length, diversity and shape defects separately. Generating a new design cannot replace a photograph of an existing product in its listing.
 
@@ -867,6 +1025,8 @@ Begin with a concrete observation: T-shirts photographed in daylight are classif
 
 If preparation is correct but training contained only bright photographs, we can broaden its conditions. **Data augmentation** creates image variants with permissible changes: moderate rotation, translation or brightness changes. Such a variant usually preserves the correct label “T-shirt.” But a large color change alters the meaning of a task that must determine exact color. For boxes and masks, apply geometric transformations to annotations as well. Rotating only the photograph corrupts the training example.
 
+Follow the annotation change for one cell. Suppose the photograph is 10 pixels wide, with columns numbered from 0 to 9. A horizontal reflection moves column x to **9 − x**. A sleeve pixel in column 2 moves to column 7 in the same row. The mask value of one marking that pixel must move to the same location. The item's category remains unchanged in this example. For a task that reads lettering, mirrored letters would require a different decision about whether the transformation is acceptable: choose transformations according to the meaning of the required answer.
+
 A different situation arises when training loss continues to decrease while validation loss increases. The network fits familiar examples ever more closely. Check leakage between splits and data diversity, then consider ways to limit this fitting.
 
 **L2 regularization** adds a term involving squared weights to the task loss. With λ/2 · Σw², it adds λw to each weight's gradient. Very large weights become more costly, which may reduce reliance on accidental training features. **L1 regularization** adds λ · Σ|w|, contributing λ · sign(w) to the gradient away from zero. It more strongly pushes small weights toward zero. At zero, we can choose a contribution of 0 for the teaching step. Neither method guarantees the removal of overfitting; choose λ using validation data.
@@ -879,17 +1039,25 @@ double nextWeight = weight - learningRate * l2Gradient; // 2.01
 Console.WriteLine(nextWeight);
 ```
 
-Without the additional term, the weight would become 2.02. L2 reduced its growth, but need not reduce every weight's magnitude at every step. With adaptive optimizers, adding L2 to the loss and separately decaying weights can give different updates; specify which is used in the experiment.
+Without the additional term, the weight would become 2.02. L2 reduced its growth, but need not reduce every weight's magnitude at every step.
 
-**Dropout** addresses another part of the problem. During training, it randomly zeros some activations so later layers cannot always rely on one combination of features. With retention probability q, divide surviving values by q, preserving their average across many random masks. Activations (2; 4), q = 0.5 and mask (1; 0) give (4; 0). Ordinary inference switches this random dropping off. A dropout mask is unrelated to a T-shirt's image mask: the first controls network computations; the second marks object pixels.
+Now apply L1 to the same values: weight 2, task-loss derivative −0.4, λ = 0.1 and learning rate 0.05. The added term is 0.1 × sign(2) = 0.1; the total derivative is −0.3, giving the new weight **2 − 0.05 × (−0.3) = 2.015**. For a positive weight of 0.2 and a zero task-loss derivative, L1 gives **0.195**, while L2 gives **0.199**. We can see the source of the difference: away from zero, L1 adds a term of constant magnitude, whereas L2 adds a term proportional to the weight itself. This is an ordinary gradient update; setting weights exactly to zero also depends on the optimization procedure. With adaptive optimizers, adding L2 to the loss and separately decaying weights can give different updates; specify which is used in the experiment.
+
+**Dropout** addresses another part of the problem. During training, it randomly zeros some activations so later layers cannot always rely on one combination of features. With retention probability q, divide surviving values by q, preserving their average across many random masks. Activations (2; 4), q = 0.5 and mask (1; 0) give (4; 0). Ordinary inference switches this random dropping off. A dropout mask selects the participating activations; an object's mask marks the required image pixels.
+
+For two activations retained independently with probability 0.5, there are four equally likely results: (0; 0), (4; 0), (0; 8), (4; 8). Their first-coordinate average is (0 + 4 + 0 + 4) / 4 = **2**; the second-coordinate average is **4**. Dividing by the retention probability preserves the average value, while each individual pass uses its own set of active features.
 
 If values inside a deep network have inconvenient scales, **batch normalization** helps address them. During training, compute batch mean μ and variance v, then transform x into (x − μ) / √(v + ε). Small ε protects division. Trainable γ and β then set scale and shift: γ · normalized value + β. Values (2; 4), with μ = 3 and v = 1, become approximately (−1; 1) when γ = 1 and β = 0. In convolutional layers, statistics are usually collected per channel across spatial positions and batch examples. Inference uses accumulated training statistics. Training and inference modes must therefore be switched correctly; very small batches may produce noisy statistics.
+
+The mean in this example is (2 + 4) / 2 = 3. The deviations are −1 and 1, and their mean square is ((−1)² + 1²) / 2 = 1. This is the variance used above. If the trainable γ and β become 2 and 1, the results are approximately **−1 and 3**. Normalization first establishes a consistent scale; the network then learns a useful scale and shift.
 
 ### When the network learns poorly from its first steps
 
 Before training, weights know nothing about T-shirts, but their initial scale already affects signal flow. Identical zero weights in hidden neurons can make them do identical work; excessive random weights can inflate values. **Xavier, or Glorot, initialization** chooses scale using the layer's input and output counts. A common normal-distribution version has variance 2 / (fan_in + fan_out). **He initialization** for ReLU uses variance 2 / fan_in. Here fan_in counts the input values contributing to one output; convolution includes filter area and input channels.
 
 With 100 inputs and 100 outputs, Xavier gives variance 0.01 and standard deviation 0.1; He gives variance 0.02 and standard deviation approximately 0.1414. These describe the distributions from which different initial weight values are sampled. Appropriate initialization helps training begin; clothing features develop through learning from examples.
+
+Check what changes when there are 400 inputs while the output count remains 100. Xavier gives variance 2 / 500 = **0.004** and standard deviation approximately **0.06325**. He gives 2 / 400 = **0.005** and approximately **0.07071**. As more inputs are summed, the selected weight scale decreases. This rule sets the distribution of initial numbers; item features subsequently develop during training.
 
 We already have the loss gradient, showing local sensitivity to a parameter. An **optimizer** determines how this signal produces the next parameter value. Every method below serves the same job: training the catalog classifier. They set the magnitude and direction of parameter updates while preserving the selected classification task.
 
@@ -976,7 +1144,110 @@ For SGD at w = 1.4, the gradient is −2.4, so the next weight is 1.4 − 0.1 ×
 
 “Remembering a direction” now has a precise meaning: a saved number participates in the next update. For this teaching function, Momentum reaches the minimum on the second step; behavior on later steps and on another function needs its own check. Try predicting how Momentum's second step changes if μ becomes zero.
 
+### How accumulated history changes subsequent steps
+
+When training an image classifier, different weights can receive derivatives of different magnitudes. One weight strongly affects the error, another weakly. The direction of a useful change sometimes persists across several steps and sometimes changes. Adaptive optimizers use the history of derivatives to calculate each weight's update.
+
+Follow this history for one weight. Set three derivatives in advance: **2, 2, −2**. This is a teaching sequence for comparing update rules. In actual training, the derivative is recalculated from the current weights and the next batch of examples, so different optimizers gradually encounter different sequences.
+
+A positive derivative suggests decreasing the weight; a negative derivative suggests increasing it. Write the next change as Δw: the new weight equals the old weight plus Δw. Start every accumulator at zero. For the manual calculation, use η = 0.1, memory coefficients of 0.5 and ε = 0.01. Here ε is deliberately increased to make the arithmetic manageable; in the program above it is 10⁻⁸, and the memory coefficients also differ. The update rules remain the same. Always account for the settings when comparing results.
+
+#### AdaGrad: retain all previous squared derivatives
+
+Let A be the sum of squared derivatives. Squaring retains the magnitude of a contribution whatever its sign. At each step, add g², then calculate:
+
+**A ← A + g²; Δw = −ηg / (√A + ε).**
+
+For our sequence, A takes the values **4, 8, 12**. At the first step, Δw = −0.2 / 2.01 ≈ −0.099502. At the second, the denominator grows to √8 + 0.01, giving a change of approximately −0.070462. The third derivative is negative, so the change is positive: +0.057569.
+
+AdaGrad thus reduces the update scale for a weight that has already received many large derivatives. Even when the next derivative has the same magnitude, the accumulator continues to grow. During long training runs, this can make later changes too small.
+
+#### RMSProp: give recent values more influence
+
+To let old history gradually give way to new information, RMSProp retains an average of squares with decaying weights. In our example, half of the new R comes from the previous R and half from the current square:
+
+**R ← 0.5R + 0.5g²; Δw = −ηg / (√R + ε).**
+
+This gives **R₁ = 2**, **R₂ = 3**, **R₃ = 3.5**. For example, at the second step, R₂ = 0.5 · 2 + 0.5 · 4 = 3. The weight changes are approximately **−0.140428; −0.114807; +0.106336**.
+
+If the magnitude of g stays at 2, R approaches 4. Under the same conditions, AdaGrad's sum continues to increase. This makes the difference visible between retaining the entire history and gradually weakening the influence of older values.
+
+#### AdaDelta: compare derivative scale with the scale of earlier updates
+
+AdaDelta uses two accumulators: R for squared derivatives and H for squared weight changes already made. First update R, then use the **previous** H to calculate the change, and only afterward update H:
+
+**R ← 0.5R + 0.5g²;**
+
+**Δw = −√(H + ε) / √(R + ε) · g;**
+
+**H ← 0.5H + 0.5(Δw)².**
+
+The ratio of square roots compares the typical magnitude of earlier updates with the typical magnitude of derivatives. This version of AdaDelta has no separate η multiplier.
+
+At the first step, R = 2 and the previous H = 0. We obtain Δw = −√0.01 / √2.01 · 2 ≈ **−0.141069**, followed by H ≈ **0.009950**. At the second step, R = 3; the numerator is now √(0.009950 + 0.01), so Δw ≈ **−0.162825**, and H ≈ **0.018231**. At the third step, R = 3.5 and Δw ≈ **+0.179366**.
+
+The added ε keeps the denominators positive. In AdaDelta, it also permits a first nonzero update when the update history is zero. Its magnitude therefore affects the initial steps in this small example.
+
+#### Adam: retain both direction and magnitude
+
+Adam retains an average of the derivatives themselves, m, and an average of their squares, v. With the selected coefficients:
+
+**m ← 0.5m + 0.5g; v ← 0.5v + 0.5g².**
+
+For g = 2, 2, −2, we obtain m = **1; 1.5; −0.25**, and v = **2; 3; 3.5**. The average m accounts for sign: the two positive derivatives partly offset the third, negative derivative.
+
+The accumulators started at zero. After the first step, m = 1, even though the only observed derivative is 2. Adam corrects the influence of this starting point. At step t, divide both accumulators by **1 − 0.5ᵗ**. Write the corrected values as m̂ and v̂. Then:
+
+**Δw = −ηm̂ / (√v̂ + ε).**
+
+At the first step, the divisor is 0.5: m̂ = 2 and v̂ = 4. At the second, the divisor is 0.75, and the corrected values are again 2 and 4. At the third, the divisor is 0.875: m̂ = −0.25 / 0.875 ≈ −0.285714, while v̂ = 4. The third update is therefore approximately **+0.014215**: the accumulated directional history has reduced the reaction to the sign change.
+
+Collect the checked updates for one weight:
+
+| Method | g₁ = 2 | g₂ = 2 | g₃ = −2 |
+| --- | ---: | ---: | ---: |
+| AdaGrad | −0.099502 | −0.070462 | +0.057569 |
+| RMSProp | −0.140428 | −0.114807 | +0.106336 |
+| AdaDelta | −0.141069 | −0.162825 | +0.179366 |
+| Adam | −0.099502 | −0.099502 | +0.014215 |
+
+These numbers show the behavior of the rules with the selected settings. Choosing an optimizer for image recognition requires comparable training runs and performance on new photographs.
+
+**Try changing one step.** What happens if the third derivative is also +2? Which accumulators retain their values, and which one changes?
+
+<details>
+<summary>Check the reasoning</summary>
+
+The derivative's square remains 4, so A, R and v retain their calculated values. AdaGrad, RMSProp and AdaDelta make third updates of the same magnitude with a negative sign. Their histories before the third step are identical in both cases; the square of AdaDelta's third update also stays the same. For Adam, m₃ becomes 0.5 · 1.5 + 0.5 · 2 = 1.75. After correction, m̂₃ = 2, so the third update is approximately −0.099502. This experiment separates memory of direction from memory of squares.
+
+</details>
+
+### When to reduce the step and when to stop training
+
 If loss oscillates, one option to test is reducing η. If training slows near a good solution, a **learning-rate schedule** reduces the step according to a chosen rule or after validation improvement stalls. **Early stopping** retains the version with the best validation score and stops further training after a specified waiting period. These do different things: one changes future updates, the other chooses when to stop.
+
+Examine a stopping decision using an illustrative log. An **epoch** is one pass through the training dataset. After each epoch, calculate the loss on the training data and on a separate validation set; lower values are better.
+
+| Epoch | Training loss | Validation loss |
+| --- | ---: | ---: |
+| 1 | 0.80 | 0.70 |
+| 2 | 0.60 | 0.55 |
+| 3 | 0.50 | 0.52 |
+| 4 | 0.45 | 0.53 |
+| 5 | 0.40 | 0.54 |
+
+Set a rule: any strict decrease in validation loss counts as an improvement, and training stops after two consecutive epochs without improvement. At the third epoch, save the best weights. The fourth produces the first deterioration, and the fifth the second. Stop training and select the saved weights from **the third epoch**. Decreasing training loss by itself does not change this decision: the goal is performance on new photographs.
+
+Now consider a different action using the same log only through the end of the fourth epoch. A schedule with the rule “halve η after one epoch without improvement” changes η = 0.1 to **0.05** for the fifth epoch. Training continues with the new step size. A new run will show the resulting loss; the final value in the original table describes the earlier illustrative experiment.
+
+**Check the decision.** What will the early-stopping rule do if the fifth epoch gives 0.51 instead of 0.54?
+
+<details>
+<summary>Check the decision</summary>
+
+The fifth epoch improves on the previous minimum of 0.52. Save its weights, reset the waiting counter and continue training. Then obtain the final assessment of the selected model on a separate test set that did not participate in these decisions.
+
+</details>
 
 **Choose a correction.** One network recognizes familiar photographs but fails on new ones; another has oscillating loss from its first batches; a third changes its answers when switched to inference mode. Investigate data and overfitting in the first case; input, initial-weight and step scales in the second; and correct dropout and batch-normalization modes in the third. Change one justified component, preserve the evaluation set and inspect concrete catalog errors. Enabling every improvement at once loses the ability to tell what helped.
 
