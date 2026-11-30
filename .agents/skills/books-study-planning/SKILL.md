@@ -21,6 +21,22 @@ Start with people and tasks. Group chapters by related tasks. Keep the source in
 
 For computational algorithms, plan multiple explanation depths and at least three code levels, including an integrated solution. For a noncomputational task, plan its appropriate realization and record why code is inapplicable. Do not hide missing implementation under optional activities.
 
+## Plan the transition from topic to lesson
+
+For every declared depth, record the learner's known operations, the next idea, a concrete representation, a worked calculation or reasoning step, the meaning of any new notation, and a changed case the learner can attempt. Build on demonstrated or stated knowledge. Age labels describe an audience; actual prerequisites determine the next step.
+
+For a mathematical task, plan the bridge from a familiar action to a precise representation, a small computation, notation and the general relationship. Introduce algorithms through their inputs, intermediate actions and outputs from the first explanation level. Increase detail by exposing further steps of the same solution. Keep the corresponding code levels and every applicable parent requirement visible in the coverage map.
+
+For other subjects, use the equivalent progression through observations, evidence, representations, reasoning and a new application. Let the subject determine the form of rigor.
+
+Plan each transition around a question raised by the previous result. Identify the continuing object, data and goal; explain any change of setting. Require concept introductions to state purpose, structure and action, followed by an example, using [human communication](../books-study-human-communication/SKILL.md). Comparisons describe the properties and consequences of each option.
+
+## Carry current evidence into a migration
+
+Pin the actual source version and assign each retained result its own scope: explanation, calculation, implementation, observed run and task-level performance. Preserve executed demonstrations and unsuccessful experiments with their conditions. Record inherited execution evidence as inherited; a new environment or translation receives its own verification when execution is claimed there.
+
+Give each promised method and code level its own work item and acceptance evidence. A shared component can support several methods when the map explains that relationship. Keep synthetic-data evidence, real-input evidence and named-method coverage distinguishable. Update stale completion and missing-tool claims from current evidence while retaining unfinished task outcomes.
+
 ## Resolve design before claiming readiness
 
 Simulate the steps as if implemented. Check normal inputs, unavailable sources, partial solutions, changed books and the expected public result. A future execution check may remain scheduled; an unresolved design choice or missing source must remain a visible dependency.
