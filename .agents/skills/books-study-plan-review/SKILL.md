@@ -23,6 +23,20 @@ For computational algorithms, require multiple explanation depths and at least t
 
 Review improvements against the baseline, affected requirement, comparison cases, benefits, tradeoffs and retained requirements. Higher complexity is not evidence of benefit.
 
+## Inspect knowledge, mathematical progression and continuity
+
+Choose a representative passage at each declared depth and trace its task, input, intermediate operations, result and next question. Identify the knowledge gained in the passage and the worked evidence supporting it. Check prerequisite coverage against the learner profile and previous explanation.
+
+For mathematical content, follow the bridge from a known action through a concrete representation and computation to the notation and general relationship. Recalculate the example. Check that the next attempt changes a meaningful condition. Introductory passages should already expose the method's actions; later passages deepen that same mechanism. For other subjects, inspect the corresponding evidence, reasoning and application.
+
+Read adjacent paragraphs together. Track the continuing object, data and goal, the reason for a changed setting, and the question that motivates each new method. Verify that concept introductions explain purpose, structure and action. Comparisons should describe each option's properties and consequences; mathematical conditions and substantive limitations stay precise.
+
+## Reconcile migrated evidence with its scope
+
+Compare source revisions, code, saved results and their stated conditions. Preserve the status of an observed successful or unsuccessful experiment. Distinguish inherited run evidence from a fresh run of the migrated version.
+
+Trace each named method and promised code level to its actual implementation and checks. Evaluate synthetic examples under their documented data conditions and assess real-input claims separately. Check an adversarial case in which one working miniature model is offered as proof for several named architectures: the coverage map must expose every remaining method-specific obligation.
+
 ## Challenge the plan with concrete cases
 
 Simulate an ordinary task, a different subject, a missing-source case and a solution that meets one requirement while missing another. Check that the instructions expose the gap. Keep the scope bounded; do not claim exhaustive validation.
