@@ -1,32 +1,58 @@
-# Translation and package review
+# Review of the corrected image topic
 
-Reviewed on 30 November 2026. This review describes the English publication package, not a complete implementation of the future curriculum.
+Updated on 30 November 2026 against the supplied source revision. The English lesson and lab are being synchronized to this review.
 
-## Material preserved
+## Current result
 
-The English lesson retains all 34 original headings, 11 expandable hint/answer sections, two C# snippets, four illustrations and the full sequence of activities. An additional final navigation section directs readers to the books and continuation prompt.
+The corrected lesson explains how models produce boxes and masks, the differences between classification architectures, image-to-image GANs, and training improvements tied to concrete problems. Its source project now includes an executed C# lab that trains a CNN, a box regressor, a pixel classifier, a conditional generator and a small GAN. The previous statement that the source has no trainable model or .NET environment is obsolete.
 
-The translation preserves the connected product-photo example: category, object location, cropping and pixel selection serve different parts of one workflow. It also preserves the distinction between training and using a trained model, the numerical demonstrations, the GAN explanation and the restoration exercise.
+**Full acceptance of the topic remains open.** Explaining a mechanism and running a small operation do not establish that every named architecture has been implemented and checked on photographs. The synthetic lab does not automatically close those requirements.
 
-The continuation plan retains all eight substantive sections of the supplied revision. Its sequence is reconciled with the current twelve migration stages and eight planned book-processing skills. It remains a preparation plan.
+## Task and method coverage
 
-## Checks performed
+| Human task | Explanation now present | Code and remaining boundary |
+| --- | --- | --- |
+| Classify an image; methods C001–C008 | Pixels, features, CNN computation and training; LeNet, AlexNet, VGG, residual connections/ResNet, separable convolution/Xception, transfer and fine-tuning. | Traceable operations and a trained small CNN. Separate runs of LeNet, AlexNet, VGG, ResNet, Xception and transfer learning on photographs remain missing. |
+| Find objects; methods C009–C012 | Object annotations, learned output heads, box encoding, R-CNN, Fast/Faster R-CNN, YOLO, IoU, NMS, misses, duplicates and AP/mAP. | Box decoding, IoU and a trained regressor for one synthetic rectangle. None of the four complete detectors is implemented; the regressor does not handle multiple objects. |
+| Preserve contours and replace backgrounds; methods C013–C014 | Predicted mask scores, pixel loss, U-Net, semantic versus instance segmentation, Mask R-CNN, RoIAlign, Dice and boundary errors. | Mask-loss calculations and a trained pixel classifier. U-Net and Mask R-CNN have not been run on photographs. |
+| Represent part positions; method C015 | Capsule vectors, part proposals, agreement routing and limitations. | A checkable dot product. Full routing, capsule training and a rotation experiment remain missing. |
+| Generate an image; method C016 | Two models with different objectives; fixed discriminator weights while derivatives reach the generator; diversity. | A small GAN was built and run. Its saved outputs are unsatisfactory, so generation quality is not accepted. |
+| Transform an image; methods C017–C019 | Paired data and conditional discrimination in pix2pix; unpaired collections and cycle consistency in CycleGAN; text conditioning and two stages in StackGAN. | L1 and cycle-error calculations plus a separate supervised conditional generator. Full pix2pix, CycleGAN and StackGAN implementations remain missing. |
+| Improve training; requirements I19–I20 | Augmentation, L1/L2, dropout, batch normalization, Xavier/He, SGD, Momentum, Nesterov, AdaGrad, RMSProp, AdaDelta, Adam, schedules and early stopping. | Formulas and C# updates of one weight. Controlled comparisons of each technique on the catalog task remain missing. |
 
-- Inspected the translated opening, code snippets, later evaluation and restoration sections, and the plan's architecture and stage mapping.
-- Preserved the source's structural counts and checked the translated lesson, plan and SVG labels for remaining Cyrillic.
-- Parsed all four SVG files as XML, rendered them with Inkscape and visually inspected the combined preview. English labels fit the diagrams without visible clipping.
-- Inspected the two C# snippets. Their expected outputs are the selected T-shirt category and an absolute error of 1.8, with culture-dependent number formatting noted.
-- Checked the book identities against publisher records and the print identifier for Deep Learning from Scratch against its catalog record.
-- Checked local package navigation and the absence of private repository URLs in the publication candidate.
+The source's twenty learning requirements map as follows: I01–I04 cover tasks and answer forms; I05–I10 cover data, input, categories, features and transfer; I11–I16 cover generation, transformations, training and inference; I17–I18 cover errors and assessment; I19–I20 cover improvements. This content mapping does not replace the implementation requirements for methods C001–C019.
 
-## Boundaries
+## Recorded execution
 
-No .NET compiler was available in the checked environment. The C# snippets were not compiled or executed in this pass, and their outputs remain described as expected.
+The source review records .NET SDK 8.0.428 on Linux x64, a Release build and a successful exit code. The lab preserves code, settings, a saved input/output example and numerical results.
 
-No image classifier, detector, segmentation model or generator was run or trained. The lesson's small calculations and diagrams do not establish those implementations. Real photo datasets and generated image outputs were not added.
+The dataset contains 700 training and 200 evaluation images of noisy horizontal and vertical rectangles on an 8×8 grid. Geometry can repeat across the splits.
 
-The full set of multi-level implementations required by the continuation plan remains future work. Publishing this faithful teaching example does not close those gaps or complete every migration stage.
+| Check | Recorded result |
+| --- | ---: |
+| CNN accuracy before / after training | 0.49 / 0.99 |
+| Mean predicted-box IoU | 0.6584440020 |
+| Mean mask Dice | 1.0 |
+| Mean supervised-generation Dice | 0.9976666667 |
+| GAN training steps | 18,000 |
 
-The books themselves were not republished. This pass did not verify every technical statement against the full English editions or establish their page mappings. Direct Amazon pages could not be retrieved, so no live availability or price claim is made.
+The mask task is unusually easy: background brightness lies between 0 and 0.3, while shape brightness lies between 0.7 and 1. Its score does not establish clothing segmentation on a complex background. The evaluation comes from the same synthetic process as training.
 
-Editorial and technical inspection do not establish learning gains with real students. Future revisions must refresh the checks affected by their changes.
+The four saved GAN outputs resemble blotchy shapes; their quality is not accepted. A mean difference of approximately 0.0381 between the first two outputs does not, by itself, establish mode collapse.
+
+The source executor rendered and inspected the two new result SVGs and checked numerical examples for boxes, IoU, Dice, losses and initial optimizer steps. Those are source-run records. This publication update imports the evidence without claiming a fresh training run. The full project's successful build does not establish compilation of every separate instructional snippet.
+
+## Coherence and self-contained explanation
+
+The lesson preserves the sequence from one item to a shared photograph, boxes and masks. Architecture comparisons build on the explained convolution. Detection addresses the insufficiency of a single category; segmentation addresses the insufficiency of a rectangle. Generation begins when a required image does not exist. The availability of paired data motivates the differences between transformation methods. Improvements follow observed problems.
+
+The lesson includes the complete lab code, saved-result illustrations and final activities. Book and edition information remains in the separate references.
+
+## Requirements still open
+
+1. Separate implementations and verified results for LeNet, AlexNet, VGG, ResNet, Xception and transfer learning; R-CNN, Fast/Faster R-CNN and YOLO; U-Net and instance segmentation; capsule networks; pix2pix, CycleGAN and StackGAN.
+2. Appropriate real-image evaluation with selected annotations, model contracts and held-out data.
+3. Useful generation and controlled comparisons of improvements on the same task, including content and diversity.
+4. Independent verification of each required programming level and review of the expanded lesson. Learning by real students has not been evaluated.
+
+These requirements remain required. They have not been reclassified as optional reading.
