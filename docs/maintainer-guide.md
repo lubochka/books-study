@@ -24,11 +24,27 @@ Use the [coverage template](../templates/task-to-solution-map.md) while planning
 
 Computational algorithms require multiple explanation depths and multiple code complexity levels. Distinguish a deliberately partial illustration from the integrated solution. A noncomputational task needs an explicit applicability decision and its own appropriate way to demonstrate the result.
 
+## Develop mechanisms and mathematics from the first explanation
+
+Establish what the learner can already do from the stated profile and earlier material. Age labels describe an audience; actual prerequisites determine the next step. Connect familiar actions to the subject's formal ideas: an operation, an exact representation, a small calculation, notation, a general statement and a changed case.
+
+For a computational task, introduce the algorithm through its input, intermediate actions and useful output at every declared depth. Let each additional step reveal one meaningful relationship. Support mathematical notation with its interpretation and an inspectable calculation. Other subjects use their own reasoning, evidence and representations.
+
+Use the human-communication skill when drafting. Introduce a concept through its meaning, purpose, actions and example. Compare the properties of alternatives in the task. Preserve exact mathematical negation and domain conditions where needed. Read adjacent paragraphs together and make every change of object, data or goal explicit.
+
+## Carry evidence through a migration
+
+Separate the source material's checked state, the imported implementation and the adapted explanation. Record the source version, available commands, data and stored outputs. Identify which evidence is inherited and which checks were performed on the adapted files. Changes to code, dependencies, data or execution conditions require the appropriate fresh check.
+
+Track each method independently: a worked operation, a trained teaching model, a named architecture and its use on representative real inputs have distinct acceptance claims. Record successful and unsuccessful experiments with their conditions. Use measured limitations to plan the next improvement.
+
+Keep first-example versions, runtime details and metrics in its brief and execution records. Refresh those records from current evidence as migration proceeds. Reusable skills describe this process without fixed book titles, datasets or environment assumptions.
+
 ## Review the changed result
 
-First read one representative passage for meaning. Then inspect the changed documents and simulate the workflow with a different subject. Include a missing-source case and a case where an example satisfies only part of a task.
+First read one representative passage for meaning. Then inspect the changed documents and simulate the workflow with a different subject. Include a missing-source case and a case where an example satisfies only part of a task. Also inspect an introductory fragment containing actual mechanism and a formal idea, a transition between paragraphs, and a later fragment that deepens the same solution.
 
-Check source support, constraints, explanation levels, implementations, practice and evidence. Links and file counts establish navigation or presence, not correctness. Record the inspected version and any remaining gap. Previous reviews do not validate new content.
+Check source support, constraints, explanation levels, implementations, practice and evidence. For every required level, identify the learner's starting operation, the new knowledge, a worked trace and an independent application. Use the local plan-review skill to check these requirements before authoring. Links and file counts establish navigation or presence, not correctness. Record the inspected version and any remaining gap. Previous reviews do not validate new content.
 
 ## Keep public dependencies usable
 
