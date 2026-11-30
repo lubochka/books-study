@@ -26,7 +26,7 @@ These content identifiers record the inspected inputs for maintainers. The publi
 
 | Input | Inspected Git blob |
 | --- | --- |
-| Original image lesson | `abdfa83e2304327cb5af1ad51a40368f0e306195` |
+| Current original image lesson | `014ef3a2a8b116e39533d675166d28bf86ef5993` |
 | Original continuation architecture plan | `5e866d3d3ffe544503613dc94f692afdc6f34ce5` |
 | Three image answers illustration | `dd4cad6081cda5cc4594e28c8857817f109909ae` |
 | Pixels and values illustration | `a923b4cd77b1769687eb9b8857426871aaf8fa6d` |
@@ -58,3 +58,11 @@ The three numerical JSON files retain their source Git blob hashes. Program chan
 The additional source correction is `ee9c814b4834273a744c8944b76f2551dc8753f6`. The inspected lesson blob is `abdfa83e2304327cb5af1ad51a40368f0e306195`; the new pixel-to-table illustration blob is `c6dc6e38c2d5f4550b61255009068d33f56a151e`; the updated source review blob is `31909cc022eb50fcca7758f6f34fdc5c67dcc118`. The source references blob is `1bb6571d58e596c4b4f1618c78a408244bb60962`.
 
 This correction supplies the early mathematical explanations, affirmative concept introductions and two additional embedded C# examples. The local communication rule is a project editorial requirement; it is not presented as evidence of learning gains. The English illustration was rendered and inspected. Execution of the new snippets is attributed to the source review, with the available evidence described in [EXECUTION.md](EXECUTION.md). The earlier lab revision and its numerical results remain unchanged.
+
+## Selective explanation validation and correction
+
+The latest report revision is `92fa39ef0ea96b17fe20051eb20e8fe8a2f9fc10`, review blob `4716a0a50c10b6a42a81bae13c379a97cdd5ca56`. The corrected lesson revision is `4d797717ee44851d82de7c8d59a404b3389a2060`, lesson blob `014ef3a2a8b116e39533d675166d28bf86ef5993`. The source-reference blob is `ea1630928ff790742e72805d28176ead5452912c`.
+
+The [English validation report](explanation-validation.md) preserves its selective reading, numerical checks, corrections and outstanding method/depth requirements. Its page locators refer to the inspected Russian editions; they are not relabeled as English-edition pages. The source-supported mechanisms, original educational examples and observed lab results are distinct evidence categories. The English adaptation preserves existing code and measurements without a new execution claim.
+
+[Learning-evidence notes](../../docs/skills/learning-evidence.md) contain the pedagogical references and the available reading scope, including abstract-only access to the analogy article and inherited MIT, EEF and gamification summaries. Research sources inform the locally adapted project instructions.

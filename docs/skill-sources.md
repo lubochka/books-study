@@ -33,3 +33,13 @@ The source files are large. Relevant architectural, planning, review, prompt and
 ## Maintaining the copies
 
 Review updates against these recorded source versions, preserve attribution and license terms, and adapt only what the project needs. Keep supporting references local. Check the resulting instructions against real project tasks and inspect for private links before publishing. Updating a provenance URL alone does not update a skill.
+
+## Teaching and lesson-validation adaptations
+
+The [child-learning](../.agents/skills/books-study-child-learning/SKILL.md) and [lesson-validation](../.agents/skills/books-study-validate-lesson/SKILL.md) skills adapt the owner's Studies author instructions under this repository's AGPL-3.0-only license. They are original project contributions, distinct from the five xiigen-derived management adaptations above. Required working instructions have been copied and adapted locally.
+
+Inspected source revision: `92fa39ef0ea96b17fe20051eb20e8fe8a2f9fc10`. Source blobs: child learning `ead035dc2a4fd45420eb34288c12786e6af5b7f7`; lesson validation `f4001d058ba08ba705a59ce7a24c1ba367609808`; author methodology `e6a932018664829c4a3285eaba9d85da64b1c818`.
+
+The adaptations retain source fidelity, substantive explanations at each depth, worked examples, gradually reduced assistance, self-explanation, changed cases, explicit analogy correspondences and separate evidence categories. Source-only dependencies are replaced by the local communication, architecture, planning and coverage instructions. Book names, programming choices and fixed image tasks remain example inputs. Historical lesson counts are kept out of current acceptance rules.
+
+[Learning-evidence notes](skills/learning-evidence.md) preserve public research references and their reading limits. The article summaries inform the project's original instructions and are not presented as complete articles or as proof of learner outcomes. The existing upstream notices for the management skills remain in force.

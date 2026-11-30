@@ -31,6 +31,24 @@ Do not substitute one generic model for every architecture in a row. Keep each a
 
 The imported source execution and a fresh execution in a reader's environment are different evidence records. Do not retrain merely to republish existing results. When the next task actually changes an implementation, verify the affected behavior and record its new outputs.
 
+## Explanatory work identified by the latest validation
+
+Read the [detailed explanation validation](explanation-validation.md) alongside the coverage review. Both explanatory depth and method-specific implementation remain acceptance requirements. Use the local [lesson-validation skill](../../.agents/skills/books-study-validate-lesson/SKILL.md), [child-learning guidance](../../.agents/skills/books-study-child-learning/SKILL.md) and [learning-evidence notes](../../docs/skills/learning-evidence.md).
+
+The following are planned continuation commits, not completed work. Select a bounded task from them; keep the other requirements visible.
+
+| Planned commit | Real task and required work | Acceptance evidence |
+| --- | --- | --- |
+| Trace classification architectures through a worked input | Categorize a product: show LeNet and AlexNet layer actions and changing shapes on consistent, explicitly educational inputs. | Intermediate values or shapes, reasons for the operations, meaningful architectural differences and a changed case. |
+| Explain one capsule routing cycle | Understand how parts support recognizing a whole: calculate proposals, routing weights, sums and agreement updates. | Every intermediate quantity and its task meaning, followed by an independent variation. |
+| Explain how a text condition guides generation | Create a design from a description: verify the StackGAN condition formula and develop mean, spread and sampled deviation. | Inspected primary support, a small calculation and a clear connection to both generation stages. |
+| Compare adaptive optimizer histories | Improve a training update: use the same gradient sequence for AdaGrad, RMSProp, AdaDelta and Adam. | Several steps, accumulated quantities, method differences and a changed sequence; broader superiority is not inferred from one case. |
+| Check each proposed training improvement | Address an observed catalog error or resource limit through a specific mechanism. | Baseline problem, worked mechanism, fair comparison, benefit, tradeoffs and retained task requirements. |
+| Align explanations, practice and code depths | Help the learner follow each method from familiar actions to application; clarify what repeated explanations add. | A method-by-depth map with prerequisites, mechanism, worked result, independent case and corresponding code evidence. |
+| Complete the assigned architecture paths | Produce the required classification, detection, segmentation or generation result on suitable photographs. | Separate implementation evidence for each assigned method and level, appropriate data and actual task outcomes. |
+
+These commits use the general direction from the task to reasoning, algorithm, code and evidence. The synthetic lab retains the scope of its own data and does not close named-architecture or real-photo requirements.
+
 ## 1. The result we want to create
 
 A reader arrives with a question from ordinary life: how to find an item in a photograph, understand a review, translate a message, choose a route or estimate materials. The learning book helps the reader understand the task progressively, examine ways to solve it, follow the algorithm and implement it in code at the chosen depth.

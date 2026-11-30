@@ -47,6 +47,14 @@ Start a concept with its meaning, purpose and actions. Follow with an example an
 
 The review examines both substantive coverage and the continuity of reading. Each paragraph must follow from a goal, question or result already introduced; every changed object or setting receives a clear transition. A small step adds knowledge while keeping the assigned task's outcomes and conditions visible.
 
+## Validate the teaching relationship at each depth
+
+Use the local [lesson-validation skill](../.agents/skills/books-study-validate-lesson/SKILL.md) and, when preparing scaffolded explanations, [child learning](../.agents/skills/books-study-child-learning/SKILL.md). Their [research notes](skills/learning-evidence.md) describe the sources and reading limits.
+
+For each task–method–depth combination, require prerequisites, intermediate actions, a worked example, interpretation, independent application and corresponding realization with evidence. Progress from a demonstrated solution to a partly completed attempt and a changed independent case. Inspect analogy correspondences and limits. Compare methods on enough steps for their different behavior to be visible.
+
+Keep source-supported claims, original educational examples and observed run results distinct. Assign missing explanatory steps concrete work, alongside implementation gaps. These supporting skills are available now; they do not by themselves complete the remaining processing stages.
+
 ## How the commits work
 
 Each step adds a reusable capability and produces a reviewable result for a collection. The commit subjects below describe the planned migration sequence, not a claim that all steps are already implemented. After the workflow exists, a new collection reuses these capabilities and records its own processing stages.
@@ -141,7 +149,7 @@ For a noncomputational task, produce the appropriate worked reasoning, procedure
 
 Add `books-study-practice`. Let the learner attempt the task with suitable support, then with more independence. Include hints, worked answers or clear assessment criteria and another attempt after a mistake.
 
-Choose activities that test the required understanding, decisions and constraints. Vary the situation so success does not depend on copying a worked example. For open-ended tasks, assess reasoning and evidence rather than requiring one arbitrary answer.
+Use a worked example with reasons, a partially supported attempt and a changed independent case. Ask for self-explanation and assess whether the learner recognizes the same relationship in the changed setting. Choose activities that test the required understanding, decisions and constraints. Vary the situation so success does not depend on copying a worked example. For open-ended tasks, assess reasoning and evidence rather than requiring one arbitrary answer.
 
 **Useful result:** the learner can apply the method and understand feedback.
 
@@ -151,7 +159,7 @@ Choose activities that test the required understanding, decisions and constraint
 
 ### Commit 9 — Review relevance and completeness in both directions
 
-Add `books-study-review-publication`. Review the actual lesson, source map, code or procedures, activities and task-to-solution map. Trace every explanation, method and improvement upward to a task. Trace every task requirement downward to actual coverage at each promised level.
+Add `books-study-review-publication`, using the available local lesson-validation skill for its explanatory checks. Inspect every required method at each promised depth and record explained, partial, mentioned, absent or not-checked status with supporting passages. Review the actual lesson, source map, code or procedures, activities and task-to-solution map. Trace every explanation, method and improvement upward to a task. Trace every task requirement downward to actual coverage at each promised level.
 
 Check the learner's actual prerequisites, the introductory mechanism, mathematical bridges, causal transitions, source support and the implementation of each promised method. Read the opening as a route into the subject's formal reasoning, then verify that later depths extend the same solution. Verify output types actually used: recalculate answers, inspect reasoning, execute programs, or render and view assets. Treat a changed explanation, source or implementation as invalidating the affected earlier evidence.
 

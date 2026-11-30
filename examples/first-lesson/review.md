@@ -1,8 +1,10 @@
 # Review of the corrected image topic
 
-Updated on 30 November 2026 against the supplied source revision. The English lesson and lab now reflect this source revision.
+Updated on 30 November 2026 against source review revision `92fa39ef0ea96b17fe20051eb20e8fe8a2f9fc10`. The latest prose corrections are included; earlier lab results retain their original execution scope.
 
 ## Current result
+
+The [detailed explanation validation](explanation-validation.md) identifies uneven depth within the methods listed below. LeNet and AlexNet need complete small layer walkthroughs; capsules need a numerical routing cycle; StackGAN needs intermediate steps for condition preparation; adaptive optimizers need shared multi-step examples. Complete explanatory coverage at every assigned depth remains open alongside the implementation requirements.
 
 The corrected lesson explains how models produce boxes and masks, the differences between classification architectures, image-to-image GANs, and training improvements tied to concrete problems. Its source project now includes an executed C# lab that trains a CNN, a box regressor, a pixel classifier, a conditional generator and a small GAN. The previous statement that the source has no trainable model or .NET environment is obsolete.
 
@@ -44,6 +46,8 @@ The source executor rendered and inspected the two new result SVGs and checked n
 
 ## Coherence and self-contained explanation
 
+The latest review identifies dense passages and repeated explanations whose added depth needs clearer signposting. Its specific repairs include qualified claims about generator diversity, background dependence and shared filters, the missing sigmoid step, a distinguishing second optimizer step and six expandable worked answers. These are local corrections; complete continuity remains an open review item.
+
 The lesson preserves the sequence from one item to a shared photograph, boxes and masks. Architecture comparisons build on the explained convolution. Detection addresses the insufficiency of a single category; segmentation addresses the insufficiency of a rectangle. Generation begins when a required image does not exist. The availability of paired data motivates the differences between transformation methods. Improvements follow observed problems.
 
 The lesson includes the complete lab code, saved-result illustrations and final activities. Book and edition information remains in the separate references.
@@ -54,11 +58,13 @@ The opening develops a product-listing task through familiar actions: locating a
 
 The derivative example develops the ratios −3.8 and −3.98 before the limit −4. The associated update changes the weight from 1 to 1.4 and the loss from 2 to 0.72. The English text was checked for this numerical continuity. Section headings now state a question or depth of explanation. Concept introductions state meaning, purpose and actions, followed by an example and its result, under the local human-communication skill.
 
-The new `pixels-as-data.svg` preserves the source geometry and values, was rendered with Inkscape and visually inspected. Its highlighted cell and numerical grid agree. The previous four teaching diagrams are unchanged.
+During the earlier mathematical-opening update, `pixels-as-data.svg` preserves the source geometry and values, was rendered with Inkscape and visually inspected. Its highlighted cell and numerical grid agree. The previous four teaching diagrams are unchanged.
 
 The source review reports compilation and execution of the two new embedded C# examples under .NET 8, with exit code 0: cell access and normalization print `0` and `0.5019607843137255`; the filter prints `0` and `160`. The source correction contains no separate project, compiler log or raw stdout artifact for those snippets. This is attributed source-report evidence; this publication did not compile them again. It does not extend the build claim to every other snippet.
 
 ## Requirements still open
+
+The [explanatory follow-up list](explanation-validation.md#specific-next-tasks-for-completing-explanatory-coverage) is part of these requirements: architecture walkthroughs, capsule routing, StackGAN conditioning, multi-step optimizers, task-based improvement examples and alignment of repeated explanations with the depth map.
 
 1. Separate implementations and verified results for LeNet, AlexNet, VGG, ResNet, Xception and transfer learning; R-CNN, Fast/Faster R-CNN and YOLO; U-Net and instance segmentation; capsule networks; pix2pix, CycleGAN and StackGAN.
 2. Appropriate real-image evaluation with selected annotations, model contracts and held-out data.
@@ -67,12 +73,18 @@ The source review reports compilation and execution of the two new embedded C# e
 
 These requirements remain required. They have not been reclassified as optional reading.
 
-## Checks of this English publication
+## Earlier publication checks and current correction
 
-The updated translation preserves all 60 source headings, 17 expandable sections and 16 C# blocks. A final navigation section adds links to the books and continuation materials.
+The updated translation preserves all 60 source headings, 23 expandable sections and 16 C# blocks. A final navigation section adds links to the books and continuation materials.
 
 The complete program embedded in the lesson matches the separate English Program.cs. A comparison with the source program, excluding comments and string-literal text, found no differences in the executable structure. Comments, console messages and diagram labels were translated.
 
-Git blob hashes of metrics.json, prediction.json and gan.json match the source exactly. The two translated result SVGs parse as XML, were rendered with Inkscape and visually inspected. Their labels fit, and the failed GAN outputs remain visible. The four unchanged teaching diagrams retain their earlier review; that is not described as a fresh check.
+Git blob hashes of metrics.json, prediction.json and gan.json match the source exactly. During the earlier lab publication, the two translated result SVGs parsed as XML, were rendered with Inkscape and visually inspected. Their labels fit, and the failed GAN outputs remain visible. The four unchanged teaching diagrams retain their earlier review; that is not described as a fresh check.
 
 Local links and the absence of private repository URLs and Cyrillic in changed public files were checked before publication. No build, training or model evaluation was repeated for this translation. The execution results above are preserved source evidence, not a new measurement in this environment.
+
+## Checks specific to this correction
+
+The English adaptation transfers all nine changed source areas and preserves every C# block and the public navigation footer. Direct arithmetic confirms sigmoid at zero and the second SGD, Momentum and Nesterov weights, respectively `1.64`, `2.0` and `1.856`. The six new answer sections explain their reasoning.
+
+The source audit read selected book passages and recalculated selected examples. This migration inspected the changed English prose, unchanged code boundaries, local links and public-source boundaries. It did not reread the books, rerun code or training, render the unchanged figures again, or assess learners. Earlier runs and visual checks remain historical evidence with their original scope.

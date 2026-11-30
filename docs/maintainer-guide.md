@@ -12,9 +12,11 @@ A contributor should be able to understand and maintain this project from a publ
 | Authoring or repairing prompts | [Prompt design](../.agents/skills/books-study-prompt-design/SKILL.md) | Clear inputs, behavior, outputs, examples and checks. |
 | Every human-facing explanation | [Human communication](../.agents/skills/books-study-human-communication/SKILL.md) and [glossary](../.agents/skills/books-study-human-communication/references/terms.md) | A readable account of the goal, action, result and evidence limits. |
 
-Load all five for a workflow or migration-plan change. These management skills are available now; the book-processing skills listed in the migration plan are separate planned deliverables.
+For instructional support, use [child learning](../.agents/skills/books-study-child-learning/SKILL.md). For complete lesson review, use [lesson validation](../.agents/skills/books-study-validate-lesson/SKILL.md). Their [research notes](skills/learning-evidence.md) record the available sources and reading scope. These authoring and review skills supplement the management skills; they do not complete the planned processing pipeline.
 
-The adaptations come from the public xiigen-open-llm library. [Source records](skill-sources.md) document the inspected upstream files, preserved terms and adaptation choices. Upstream links serve attribution and maintenance; all required working instructions are local.
+Load all five management skills for a workflow or migration-plan change. These management skills are available now; the book-processing skills listed in the migration plan are separate planned deliverables.
+
+The five management adaptations come from the public xiigen-open-llm library. The teaching and lesson-validation additions adapt the owner's Studies instructions. [Source records](skill-sources.md) document the inspected upstream files, preserved terms and adaptation choices. Upstream links serve attribution and maintenance; all required working instructions are local.
 
 ## Preserve the direction of explanation
 
@@ -45,6 +47,12 @@ Keep first-example versions, runtime details and metrics in its brief and execut
 First read one representative passage for meaning. Then inspect the changed documents and simulate the workflow with a different subject. Include a missing-source case and a case where an example satisfies only part of a task. Also inspect an introductory fragment containing actual mechanism and a formal idea, a transition between paragraphs, and a later fragment that deepens the same solution.
 
 Check source support, constraints, explanation levels, implementations, practice and evidence. For every required level, identify the learner's starting operation, the new knowledge, a worked trace and an independent application. Use the local plan-review skill to check these requirements before authoring. Links and file counts establish navigation or presence, not correctness. Record the inspected version and any remaining gap. Previous reviews do not validate new content.
+
+## Check explanation, practice and evidence together
+
+For every method at each declared depth, inspect the task, prerequisites, actions, worked example, meaning of the result, changed independent case and corresponding realization. Use a complete example, a partially supported attempt and an independent attempt with a meaningful change. Inspect the correspondence and limits of analogies and require comparisons that expose differences in behavior.
+
+Record source-supported claims, author-created teaching examples and observed execution results separately. Match each to the appropriate check. Update explanatory gaps as well as code gaps; successful arithmetic or a teaching model cannot establish all named architectures or every depth.
 
 ## Keep public dependencies usable
 

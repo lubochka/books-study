@@ -23,15 +23,19 @@ Prepare the requested lesson or correction from the supplied books, using the [E
 
 Load the local skills for [architecture](../../.agents/skills/books-study-architecture/SKILL.md), [planning](../../.agents/skills/books-study-planning/SKILL.md), [plan review](../../.agents/skills/books-study-plan-review/SKILL.md), [prompt design](../../.agents/skills/books-study-prompt-design/SKILL.md) and [human communication](../../.agents/skills/books-study-human-communication/SKILL.md), including the local glossary.
 
+Load [lesson validation](../../.agents/skills/books-study-validate-lesson/SKILL.md) for the review and [child learning](../../.agents/skills/books-study-child-learning/SKILL.md) when preparing introductory or scaffolded explanations. Read the applicable [learning-evidence notes](../../docs/skills/learning-evidence.md).
+
 The example is a teaching reference, not evidence that every algorithm in it has a complete runnable implementation. Preserve its good explanations and inspect its stated limits. Do not inherit an omission as an acceptable completion rule.
 
 Proceed with the supplied choices. Ask a focused question only when a missing decision prevents useful work. If books are unavailable, prepare the task brief and an explicit source-gap list; do not claim to have read or taught their contents.
 
 ## Start from the current evidence
 
-Read [review.md](review.md), [EXECUTION.md](EXECUTION.md) and the [training lab](examples/trainable/README.md) before choosing the next task. The source now contains an executed C#/.NET lab with five trainable models and preserved numerical outputs. Do not repeat the obsolete claim that there is no model or .NET execution.
+Read [review.md](review.md), the [detailed explanation validation](explanation-validation.md), [EXECUTION.md](EXECUTION.md) and the [training lab](examples/trainable/README.md) before choosing the next task. The source now contains an executed C#/.NET lab with five trainable models and preserved numerical outputs. Do not repeat the obsolete claim that there is no model or .NET execution.
 
 Distinguish the lab's small CNN, single-box regressor, pixel classifier, supervised conditional generator and GAN from the named full architectures. The GAN ran but its generation quality was unsatisfactory. The high synthetic mask and generation scores do not establish performance on real photographs.
+
+Explanatory coverage also remains uneven: complete layer walkthroughs, capsule routing, StackGAN condition preparation and multi-step adaptive-optimizer examples are tracked in the detailed validation. Choose an explanation gap or an implementation gap explicitly, and preserve all other obligations.
 
 Default continuation is one open image-topic requirement: identify its real task, required method, explanation depths, code levels, appropriate data and acceptance checks. Keep every other assigned method in the coverage record. A successful toy model must not silently close LeNet, ResNet, YOLO, U-Net or any other distinct architecture requirement.
 

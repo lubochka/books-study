@@ -31,10 +31,14 @@ Read the [lab instructions](examples/trainable/README.md), [program](examples/tr
 
 The recorded [metrics](examples/trainable/verified/metrics.json), [input and predictions](examples/trainable/verified/prediction.json), and [GAN outputs](examples/trainable/verified/gan.json) were copied without byte changes. See the [coverage review](review.md) for task-by-task limits.
 
-The expanded English lesson preserves 60 source headings, 17 expandable sections and 16 C# blocks. The full embedded program matches the standalone file. Two new result figures were rendered and visually inspected during publication. The separate instructional snippets are not all certified by the lab's source build.
+The expanded English lesson preserves 60 source headings, 23 expandable sections and 16 C# blocks. The full embedded program matches the standalone file. Two result figures were rendered and visually inspected during the earlier lab publication. The separate instructional snippets are not all certified by the lab's source build.
 
 ## Two new mathematical examples
 
 The correction identified by source revision `ee9c814b4834273a744c8944b76f2551dc8753f6` adds two embedded C# examples. Its review reports .NET 8 compilation and execution with exit code 0. Cell access and normalization produce `0` and `0.5019607843137255`; the neighboring-brightness filter produces `0` and `160`. No standalone project, compiler log or raw stdout file for these snippets accompanies that revision. This record preserves the source report and makes no claim of a new compilation here.
 
-The other fourteen C# blocks, including the complete training program, retain their previous code. The new pixel-to-table illustration was rendered and visually inspected during this update. The lab measurements above are unchanged.
+The other fourteen C# blocks, including the complete training program, retain their previous code. The pixel-to-table illustration was rendered and visually inspected during the earlier mathematical-opening update. The lab measurements above are unchanged.
+
+## Latest explanation review and corrections
+
+The [detailed explanation validation](explanation-validation.md), based on source report revision `92fa39ef0ea96b17fe20051eb20e8fe8a2f9fc10`, records a selective prose, source and arithmetic review. It adds sigmoid reasoning, a second step distinguishing three optimizers and six worked answers, and qualifies several claims. All sixteen embedded C# blocks and the lab files are unchanged. This correction introduces no new compilation, model run, illustration rendering or learner-study result. The recorded lab values above retain their original provenance and conditions.

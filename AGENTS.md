@@ -12,6 +12,8 @@ For architecture, planning or workflow changes, read all five skills below. For 
 - [Prompt design](.agents/skills/books-study-prompt-design/SKILL.md)
 - [Human communication](.agents/skills/books-study-human-communication/SKILL.md), including its local glossary
 
+For lesson authoring, also load [child learning](.agents/skills/books-study-child-learning/SKILL.md) when its description applies. For a completeness or publication review, load [lesson validation](.agents/skills/books-study-validate-lesson/SKILL.md) and its [learning-evidence notes](docs/skills/learning-evidence.md).
+
 These are local adaptations. Their public upstream references are provenance, not required reading or runtime dependencies. Preserve their attribution and license notices. Do not add an external mandatory skill link: copy permitted material into this repository, adapt it and review the local result first.
 
 ## Organize learning around tasks
@@ -32,9 +34,15 @@ Lesson writing, explanation review and support for younger learners must apply t
 
 Introduce what a concept is, why it is useful and what a person or program does with it. Follow with a concrete example, its result and the next question. For comparisons, describe each option's properties and contribution to the task.
 
-Build introductory mathematics on familiar operations. Connect tables and coordinates to matrices and indices, color components to vectors and tensors, weighted sums to filters, shares to probability, and changes in error to derivatives and gradients. Include notation, intermediate calculations and an action the learner can try.
+Build introductory formal reasoning on familiar operations relevant to the actual task and learner. For example, a quantitative lesson can connect tables and coordinates to matrices and indices, weighted sums to filters, shares to probability, and changes in error to derivatives. Other subjects use their own observations, representations and reasoning. Include the meaning of notation, intermediate steps and an action the learner can try.
 
 Choose headings by the question and depth of explanation. Preserve precise mathematical conditions and meaningful method limits alongside the relevant operation. Review section openings for a substantive introduction rather than an anticipatory rebuttal of an unexpressed misconception.
+
+## Check each method and explanation depth
+
+Trace the real task, prerequisites, intermediate actions, worked example, interpretation, independent changed case and corresponding implementation evidence. Use a worked solution, then gradually reduce support. Check analogy correspondences and limits. Compare methods through enough steps to reveal their different behavior.
+
+Distinguish source-supported claims, original teaching examples and observed run results. Preserve selective-reading limits and inherited execution provenance. Keep explanatory gaps visible alongside missing implementations.
 
 ## Keep the method independent of the example
 
