@@ -55,6 +55,14 @@ Include necessary examples, instructions, hints and worked answers where they ar
 
 After a readability failure, write and inspect one short corrected passage before expanding. Check meaning and factual accuracy, not just prohibited words.
 
+## Distinguish explanations, teaching examples and observed results
+
+Keep three kinds of content clear. A source-based claim must preserve the source's actual mechanism, assumptions and scope. An original teaching example may use invented small values or situations; label it as an example and verify its calculations. A reported program or experiment result requires an observed run with its input, version, conditions and outcome.
+
+For an analogy, identify the familiar situation, the correspondence to the real quantities and actions, and the boundary where the comparison stops helping. Follow with a question or changed case that asks the learner to use the actual mechanism.
+
+Compare methods using an example that exposes their different actions. When the first step happens to be identical, continue far enough to show the distinction and interpret the intermediate values. A convenient result in one example supports that example's conclusion; broader claims need broader evidence.
+
 ## Report what actually changed
 
 State what is available, what the change enables, why it was needed and how it was checked. Separate proposed behavior, written material, inspected sources and executed results. Name material limits without burying the useful outcome in machine logs.
