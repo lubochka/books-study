@@ -39,6 +39,12 @@ The correction identified by source revision `ee9c814b4834273a744c8944b76f2551dc
 
 The other fourteen C# blocks, including the complete training program, retain their previous code. The pixel-to-table illustration was rendered and visually inspected during the earlier mathematical-opening update. The lab measurements above are unchanged.
 
-## Latest explanation review and corrections
+## Earlier explanation review and corrections
 
 The [detailed explanation validation](explanation-validation.md), based on source report revision `92fa39ef0ea96b17fe20051eb20e8fe8a2f9fc10`, records a selective prose, source and arithmetic review. It adds sigmoid reasoning, a second step distinguishing three optimizers and six worked answers, and qualifies several claims. All sixteen embedded C# blocks and the lab files are unchanged. This correction introduces no new compilation, model run, illustration rendering or learner-study result. The recorded lab values above retain their original provenance and conditions.
+
+## Evidence scope of the worked-method continuation
+
+Source lesson revision `7ed76875b5300a22fcd847a812db51d5d5aed3cb` and review revision `8f167bcbec27b0b59e9d63b0089b7de5a351d427` add worked layer dimensions, capsule routing, StackGAN conditioning, adaptive-optimizer histories and training-improvement calculations. These are explanatory and numerical additions. The source review reports recalculation with Python and preservation of the existing C# blocks and seven image insertions.
+
+The supplied continuation contains no new C# execution, model training, real-photo evaluation, visual inspection of SVGs or learner study. The manual optimizer history uses explicitly chosen gradients and coefficients; it is a separate calculation from the earlier C# demonstration and from an observed training trajectory. Existing lab measurements keep their original versions and conditions.
